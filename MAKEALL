@@ -538,11 +538,15 @@ LIST_au1xx0="		\
 	gth2		\
 "
 
+LIST_mips24k="ar7100"
+
 LIST_mips="		\
 	${LIST_mips4kc}	\
 	${LIST_mips5kc}	\
-	${LIST_au1xx0}	\
+	${LIST_au1xx0}  \
+	${LIST_mips24k}	\
 "
+
 
 #########################################################################
 ## MIPS Systems		(little endian)
