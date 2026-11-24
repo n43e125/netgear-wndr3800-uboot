@@ -221,7 +221,14 @@ void	reset_cmd_timeout(void);
 /* lib_$(ARCH)/board.c */
 void	board_init_f  (ulong) __attribute__ ((noreturn));
 void	board_init_r  (gd_t *, ulong) __attribute__ ((noreturn));
+#ifdef COMPRESSED_UBOOT
+void    bootstrap_board_init_r (gd_t *id, ulong dest_addr) __attribute__ ((noreturn));
+#endif
+#ifdef COMPRESSED_UBOOT
+int	checkboard    (char *);
+#else
 int	checkboard    (void);
+#endif
 int	checkflash    (void);
 int	checkdram     (void);
 int	last_stage_init(void);
@@ -268,7 +275,11 @@ int env_complete(char *var, int maxv, char *cmdv[], int maxsz, char *buf);
 #endif
 
 void	pci_init      (void);
+#ifdef  COMPRESSED_UBOOT
+int	pci_init_board(void);
+#else
 void	pci_init_board(void);
+#endif /* #ifdef COMPRESSED_UBOOT */
 void	pciinfo	      (int, int);
 
 #if defined(CONFIG_PCI) && (defined(CONFIG_4xx) && !defined(CONFIG_AP1000))
@@ -292,6 +303,18 @@ void	pciinfo	      (int, int);
 
 int	misc_init_f   (void);
 int	misc_init_r   (void);
+
+int	board_reset_button_is_press   (void);
+void	board_reset_default_LedSet   (void);
+void	board_power_led   (int);
+void	board_test_led   (int);
+void	board_reset_default   (void);
+
+#ifdef NETGEAR_BOARD_ID_SUPPORT
+int board_match_image_hw_id (ulong);
+int board_match_image_model_id (ulong);
+void board_update_image_model_id (ulong);
+#endif
 
 /* common/exports.c */
 void	jumptable_init(void);
@@ -404,6 +427,9 @@ int	dcache_status (void);
 void	dcache_enable (void);
 void	dcache_disable(void);
 void	relocate_code (ulong, gd_t *, ulong) __attribute__ ((noreturn));
+#if defined(CONFIG_AR7240)
+void 	ar7240_ddr_tap_init(void);
+#endif
 ulong	get_endaddr   (void);
 void	trap_init     (ulong);
 #if defined (CONFIG_4xx)	|| \

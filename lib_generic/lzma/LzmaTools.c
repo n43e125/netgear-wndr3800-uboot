@@ -60,9 +60,18 @@ int lzmaBuffToBuffDecompress (unsigned char *outStream, SizeT *uncompressedSize,
 	SizeT outProcessed;
 	SizeT outSize;
 	SizeT outSizeHigh;
+	SizeT outputCapacity;
 	CLzmaDecoderState state;  /* it's about 24-80 bytes structure, if int is 32-bit */
 	unsigned char properties[LZMA_PROPERTIES_SIZE];
-	SizeT compressedSize = (SizeT)(length - LZMA_DATA_OFFSET);
+	SizeT compressedSize;
+
+	if (inStream == 0 || uncompressedSize == 0 ||
+	    length < LZMA_DATA_OFFSET) {
+		return LZMA_RESULT_DATA_ERROR;
+	}
+
+	outputCapacity = *uncompressedSize;
+	compressedSize = length - LZMA_DATA_OFFSET;
 
 	debug ("LZMA: Image address............... 0x%lx\n", inStream);
 	debug ("LZMA: Properties address.......... 0x%lx\n", inStream + LZMA_PROPERTIES_OFFSET);
@@ -109,6 +118,11 @@ int lzmaBuffToBuffDecompress (unsigned char *outStream, SizeT *uncompressedSize,
 	        return LZMA_RESULT_DATA_ERROR;
 	}
 
+	if (outSizeFull > outputCapacity) {
+		debug ("LZMA: Output size exceeds destination buffer.\n");
+		return LZMA_RESULT_DATA_ERROR;
+	}
+
 	debug ("LZMA: Uncompresed size............ 0x%lx\n", outSizeFull);
 	debug ("LZMA: Compresed size.............. 0x%lx\n", compressedSize);
 	debug ("LZMA: Dynamic memory needed....... 0x%lx", LzmaGetNumProbs(&state.Properties) * sizeof(CProb));
@@ -131,7 +145,13 @@ int lzmaBuffToBuffDecompress (unsigned char *outStream, SizeT *uncompressedSize,
 		inStream + LZMA_DATA_OFFSET, compressedSize, &inProcessed,
 		outStream, outSizeFull,  &outProcessed);
 	if (res != LZMA_RESULT_OK)  {
+		free(state.Probs);
 		return res;
+	}
+
+	if (outProcessed != outSizeFull) {
+		free(state.Probs);
+		return LZMA_RESULT_DATA_ERROR;
 	}
 
 	*uncompressedSize = outProcessed;
