@@ -21,7 +21,7 @@
 # MA 02111-1307 USA
 #
 v=$(shell $(AS) --version |grep "GNU assembler" |cut -d. -f2)
-MIPSFLAGS=$(shell \
+#MIPSFLAGS=$(shell \
 if [ "$v" -lt "14" ]; then \
 	echo "-mcpu=4kc"; \
 else \
@@ -30,10 +30,11 @@ fi)
 
 ifneq (,$(findstring 4KCle,$(CROSS_COMPILE)))
 ENDIANNESS = -EL
-else
-ENDIANNESS = -EB
+#else
+#ENDIANNESS = -EB
 endif
 
-MIPSFLAGS += $(ENDIANNESS)
+# ToDo: '-mabicalls' removed from v1.3.0, to be verified.
+MIPSFLAGS += $(ENDIANNESS) -march=mips32r2
 
 PLATFORM_CPPFLAGS += $(MIPSFLAGS)
