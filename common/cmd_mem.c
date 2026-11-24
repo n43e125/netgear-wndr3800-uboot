@@ -300,7 +300,7 @@ int do_mem_mwc ( cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 	return 0;
 }
 #endif /* CONFIG_MX_CYCLIC */
-
+#ifndef COMPRESSED_UBOOT
 int do_mem_cmp (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
 	ulong	addr1, addr2, count, ngood;
@@ -385,6 +385,7 @@ int do_mem_cmp (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 		ngood == 1 ? "" : "s");
 	return rcode;
 }
+#endif /* #ifndef COMPRESSED_UBOOT  */
 
 int do_mem_cp ( cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
@@ -534,6 +535,7 @@ int do_mem_cp ( cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 	return 0;
 }
 
+#ifndef COMPRESSED_UBOOT
 int do_mem_base (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
 	if (argc > 1) {
@@ -691,6 +693,7 @@ int do_mem_loopw (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 	}
 }
 #endif /* CONFIG_LOOPW */
+#endif /* #ifndef COMPRESSED_UBOOT */
 
 /*
  * Perform a memory test. A more complete alternative test can be
@@ -1110,7 +1113,8 @@ mod_mem(cmd_tbl_t *cmdtp, int incrflag, int flag, int argc, char *argv[])
 	mm_last_size = size;
 	return 0;
 }
-
+// ToDo: To be reviewed, uptill v1.3.0, this is not completely verified.
+#ifndef COMPRESSED_UBOOT
 #ifndef CONFIG_CRC32_VERIFY
 
 int do_mem_crc (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
@@ -1197,6 +1201,7 @@ int do_mem_crc (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 
 }
 #endif	/* CONFIG_CRC32_VERIFY */
+#endif	/* #ifndef COMPRESSED_UBOOT  */
 
 /**************************************************/
 #if defined(CONFIG_CMD_MEMORY)
@@ -1231,7 +1236,10 @@ U_BOOT_CMD(
 	"cp      - memory copy\n",
 	"[.b, .w, .l] source target count\n    - copy memory\n"
 );
+#endif /* CONFIG_CMD_MEMORY */
 
+#ifndef COMPRESSED_UBOOT
+#if defined(CONFIG_CMD_MEMORY)
 U_BOOT_CMD(
 	cmp,    4,     1,     do_mem_cmp,
 	"cmp     - memory compare\n",
@@ -1279,6 +1287,8 @@ U_BOOT_CMD(
 	"    - loop on a set of addresses\n"
 );
 #endif /* CONFIG_LOOPW */
+#endif /* CONFIG_CMD_MEMORY */
+#endif /* #ifndef COMPRESSED_UBOOT  */
 
 U_BOOT_CMD(
 	mtest,    4,    1,     do_mem_mtest,
@@ -1287,6 +1297,7 @@ U_BOOT_CMD(
 	"    - simple RAM read/write test\n"
 );
 
+#ifndef COMPRESSED_UBOOT
 #ifdef CONFIG_MX_CYCLIC
 U_BOOT_CMD(
 	mdc,     4,     1,      do_mem_mdc,
@@ -1301,5 +1312,5 @@ U_BOOT_CMD(
 );
 #endif /* CONFIG_MX_CYCLIC */
 
-#endif
-#endif
+#endif /* #ifndef COMPRESSED_UBOOT  */
+#endif /* CONFIG_CMD_MEMORY */

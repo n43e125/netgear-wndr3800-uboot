@@ -224,6 +224,13 @@ NESTED(mips_cache_reset, 0, ra)
 2:	PTR_ADDIU	a0, 64
 	f_fill64	a0, -64, zero
 	bne		a0, a1, 2b
+/* ToDo: Consistency of below section to be checked. */
+#ifdef CONFIG_WASP_SUPPORT
+	mtc0	zero, $29	# C0_TagHi
+	mtc0	zero, $28, 2	# C0_DTagLo
+	mtc0	zero, $29, 2	# C0_DTagHi
+#endif
+
 
 	/*
 	 * The caches are probably in an indeterminate state,
@@ -316,9 +323,7 @@ LEAF(dcache_enable)
 #else
 # define	CACHE_LOCK_SIZE	(CFG_DCACHE_SIZE)
 #endif
-	.globl	mips_cache_lock
-	.ent	mips_cache_lock
-mips_cache_lock:
+LEAF(mips_cache_lock)
 	li	a1, K0BASE - CACHE_LOCK_SIZE
 	addu	a0, a1
 	li	a2, CACHE_LOCK_SIZE
@@ -327,6 +332,5 @@ mips_cache_lock:
 	icacheop(a0,a1,a2,a3,0x1d)
 
 	jr	ra
-
-	.end	mips_cache_lock
+	END(mips_cache_lock)
 #endif /* CFG_INIT_RAM_LOCK_MIPS */

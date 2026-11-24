@@ -277,7 +277,7 @@ flash_fill_sect_ranges (ulong addr_first, ulong addr_last,
 	return rcode;
 }
 #endif /* CFG_NO_FLASH */
-
+#ifndef COMPRESSED_UBOOT
 int do_flinfo ( cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
 #ifndef CFG_NO_FLASH
@@ -309,6 +309,7 @@ int do_flinfo ( cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 #endif /* CFG_NO_FLASH */
 	return 0;
 }
+#endif /* #ifndef COMPRESSED_UBOOT */
 
 int do_flerase (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
@@ -451,7 +452,7 @@ int flash_sect_erase (ulong addr_first, ulong addr_last)
 	return rcode;
 }
 #endif /* CFG_NO_FLASH */
-
+#ifndef COMPRESSED_UBOOT
 int do_protect (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
 #ifndef CFG_NO_FLASH
@@ -686,7 +687,7 @@ int flash_sect_protect (int p, ulong addr_first, ulong addr_last)
 	return rcode;
 }
 #endif /* CFG_NO_FLASH */
-
+#endif /* #ifndef COMPRESSED_UBOOT */
 
 /**************************************************/
 #if defined(CONFIG_CMD_JFFS2) && defined(CONFIG_JFFS2_CMDLINE)
@@ -699,12 +700,14 @@ int flash_sect_protect (int p, ulong addr_first, ulong addr_last)
 # define TMP_PROT_OFF	/* empty */
 #endif
 
+#ifndef COMPRESSED_UBOOT
 U_BOOT_CMD(
 	flinfo,    2,    1,    do_flinfo,
 	"flinfo  - print FLASH memory information\n",
 	"\n    - print information for all FLASH memory banks\n"
 	"flinfo N\n    - print information for FLASH memory bank # N\n"
 );
+#endif /* #ifndef COMPRESSED_UBOOT */
 
 U_BOOT_CMD(
 	erase,   3,   0,  do_flerase,
@@ -720,6 +723,7 @@ U_BOOT_CMD(
 	"erase all\n    - erase all FLASH banks\n"
 );
 
+#ifndef COMPRESSED_UBOOT
 U_BOOT_CMD(
 	protect,  4,  0,   do_protect,
 	"protect - enable or disable FLASH write protection\n",
@@ -744,6 +748,8 @@ U_BOOT_CMD(
 	TMP_PROT_OFF
 	"protect off all\n    - make all FLASH banks writable\n"
 );
+
+#endif /* #ifndef COMPRESSED_UBOOT */
 
 #undef	TMP_ERASE
 #undef	TMP_PROT_ON
