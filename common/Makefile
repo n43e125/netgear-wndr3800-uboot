@@ -28,53 +28,77 @@ LIB	= $(obj)libcommon.a
 AOBJS	=
 
 COBJS-y += main.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += ACEX1K.o
 COBJS-y += altera.o
 COBJS-y += bedbug.o
+endif
 COBJS-y += circbuf.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += cmd_autoscript.o
 COBJS-$(CONFIG_CMD_BDI) += cmd_bdinfo.o
 COBJS-$(CONFIG_CMD_BEDBUG) += cmd_bedbug.o
 COBJS-$(CONFIG_CMD_BMP) += cmd_bmp.o
+endif
 COBJS-y += cmd_boot.o
 COBJS-y += cmd_bootm.o
 COBJS-$(CONFIG_CMD_CACHE) += cmd_cache.o
 COBJS-$(CONFIG_CMD_CONSOLE) += cmd_console.o
 COBJS-$(CONFIG_CMD_DATE) += cmd_date.o
+ifeq ($(COMPRESSED_UBOOT),1)
+COBJS-$(CONFIG_CMD_DCR) += cmd_dcr.o
+else
 ifdef CONFIG_4xx
 COBJS-$(CONFIG_CMD_SETGETDCR) += cmd_dcr.o
 endif
+endif
+ifneq ($(COMPRESSED_UBOOT),1)
 ifdef CONFIG_POST
 COBJS-$(CONFIG_CMD_DIAG) += cmd_diag.o
 endif
+endif
 COBJS-$(CONFIG_CMD_DISPLAY) += cmd_display.o
 COBJS-$(CONFIG_CMD_DOC) += cmd_doc.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-$(CONFIG_CMD_DTT) += cmd_dtt.o
+endif
 COBJS-y += cmd_eeprom.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-$(CONFIG_CMD_ELF) += cmd_elf.o
 COBJS-$(CONFIG_CMD_EXT2) += cmd_ext2.o
 COBJS-$(CONFIG_CMD_FAT) += cmd_fat.o
 COBJS-y += cmd_fdc.o
-COBJS-$(CONFIG_OF_LIBFDT) += cmd_fdt.o fdt_support.o
+COBJS-$(CONFIG_OF_LIBFDT) += cmd_fdt.o
+ifneq ($(COMPRESSED_UBOOT),1)
+COBJS-$(CONFIG_OF_LIBFDT) += fdt_support.o
+endif
 COBJS-$(CONFIG_CMD_FDOS) += cmd_fdos.o
+endif
 COBJS-$(CONFIG_CMD_FLASH) += cmd_flash.o
+ifneq ($(COMPRESSED_UBOOT),1)
 ifdef CONFIG_FPGA
 COBJS-$(CONFIG_CMD_FPGA) += cmd_fpga.o
 endif
 COBJS-$(CONFIG_CMD_I2C) += cmd_i2c.o
 COBJS-$(CONFIG_CMD_IDE) += cmd_ide.o
+endif
 COBJS-$(CONFIG_CMD_IMMAP) += cmd_immap.o
 COBJS-$(CONFIG_CMD_ITEST) += cmd_itest.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-$(CONFIG_CMD_JFFS2) += cmd_jffs2.o
 COBJS-y += cmd_load.o
 COBJS-$(CONFIG_LOGBUFFER) += cmd_log.o
+endif
 COBJS-y += cmd_mem.o
 COBJS-$(CONFIG_CMD_MII) += cmd_mii.o
 COBJS-$(CONFIG_CMD_MISC) += cmd_misc.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-$(CONFIG_CMD_MMC) += cmd_mmc.o
+endif
 COBJS-y += cmd_nand.o
 COBJS-$(CONFIG_CMD_NET) += cmd_net.o
 COBJS-y += cmd_nvedit.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += cmd_onenand.o
 COBJS-$(CONFIG_CMD_OTP) += cmd_otp.o
 ifdef CONFIG_PCI
@@ -82,45 +106,65 @@ COBJS-$(CONFIG_CMD_PCI) += cmd_pci.o
 endif
 COBJS-y += cmd_pcmcia.o
 COBJS-$(CONFIG_CMD_PORTIO) += cmd_portio.o
+endif
 COBJS-$(CONFIG_CMD_REGINFO) += cmd_reginfo.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-$(CONFIG_CMD_REISER) += cmd_reiser.o
 COBJS-y += cmd_sata.o
 COBJS-$(CONFIG_CMD_SCSI) += cmd_scsi.o
+endif
 COBJS-$(CONFIG_CMD_SPI) += cmd_spi.o
 COBJS-$(CONFIG_CMD_STRINGS) += cmd_strings.o
 COBJS-$(CONFIG_CMD_TERMINAL) += cmd_terminal.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-$(CONFIG_CMD_UNIVERSE) += cmd_universe.o
 COBJS-$(CONFIG_CMD_USB) += cmd_usb.o
 COBJS-y += cmd_vfd.o
+COBJS-$(CONFIG_CMD_ETHREG) += cmd_ethreg.o
+COBJS-$(CONFIG_CMD_DDR) += cmd_ddr.o
+endif
 COBJS-y += command.o
 COBJS-y += console.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += cyclon2.o
+endif
 COBJS-y += devices.o
 COBJS-y += dlmalloc.o
 COBJS-y += docecc.o
 COBJS-y += environment.o
 COBJS-y += env_common.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += env_nand.o
 COBJS-y += env_dataflash.o
 COBJS-y += env_flash.o
 COBJS-y += env_eeprom.o
 COBJS-y += env_onenand.o
 COBJS-y += env_nvram.o
+endif
 COBJS-y += env_nowhere.o
 COBJS-y += exports.o
 COBJS-y += flash.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += fpga.o
 COBJS-y += ft_build.o
+endif
 COBJS-y += hush.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += kgdb.o
+endif
 COBJS-y += lcd.o
 COBJS-y += lists.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += lynxkdi.o
+endif
 COBJS-y += memsize.o
 COBJS-y += miiphybb.o
 COBJS-y += miiphyutil.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += s_record.o
+endif
 COBJS-y += serial.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += soft_i2c.o
 COBJS-y += soft_spi.o
 COBJS-y += spartan2.o
@@ -130,10 +174,22 @@ COBJS-y += usb_kbd.o
 COBJS-y += usb_storage.o
 COBJS-y += virtex2.o
 COBJS-y += xilinx.o
+endif
 COBJS-y += crc16.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += xyzModem.o
 COBJS-y += cmd_mac.o
 COBJS-$(CONFIG_CMD_MFSL) += cmd_mfsl.o
+ifeq ($(BOARD), db12x)
+COBJS-$(CONFIG_CMD_PLL) += cmd_pll_db12x.o
+else
+ifeq ($(BOARD), wndr3700v3)
+COBJS-$(CONFIG_CMD_PLL) += cmd_pll_db12x.o
+else
+COBJS-$(CONFIG_CMD_PLL) += cmd_pll.o
+endif
+endif
+endif
 
 COBJS	:= $(COBJS-y)
 SRCS	:= $(AOBJS:.o=.S) $(COBJS:.o=.c)

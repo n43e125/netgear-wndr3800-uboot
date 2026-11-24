@@ -25,20 +25,32 @@ include $(TOPDIR)/config.mk
 
 LIB	= $(obj)libgeneric.a
 
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += bzlib.o
 COBJS-y += bzlib_crctable.o
 COBJS-y += bzlib_decompress.o
 COBJS-y += bzlib_randtable.o
 COBJS-y += bzlib_huffman.o
+endif
 COBJS-y += crc32.o
 COBJS-y += ctype.o
 COBJS-y += display_options.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += div64.o
+endif
 COBJS-y += ldiv.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += sha1.o
+endif
 COBJS-y += string.o
 COBJS-y += vsprintf.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += zlib.o
+endif
+COBJS-y += LzmaWrapper.o
+COBJS-y += LzmaDecode.o
+
+CFLAGS += -DCONFIG_LZMA=1
 
 COBJS	:= $(COBJS-y)
 SRCS 	:= $(COBJS:.o=.c)
