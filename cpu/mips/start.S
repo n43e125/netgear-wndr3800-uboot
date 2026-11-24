@@ -25,6 +25,18 @@
 #include <config.h>
 #include <asm/regdef.h>
 #include <asm/mipsregs.h>
+#if defined(CONFIG_WASP)
+#include <asm/addrspace.h>
+#endif
+#if defined(CONFIG_WNDR3700U) || defined(CONFIG_WNDR3700V1H2) || defined(CONFIG_HW29763654P16P128)
+#include <ar7100_soc.h>
+#elif defined(CONFIG_WNR1000V2) || defined(CONFIG_WNR1100) || defined(CONFIG_WNR612) || defined(CONFIG_WNR2200) || defined(CONFIG_WNR2000V3) || defined(CONFIG_WASP)
+#include <ar7240_soc.h>
+#endif
+#define AR7100_SPI_CLOCK  0xbf000004
+#if !defined(CONFIG_WASP)
+#define AR7240_SPI_CLOCK  0x1f000004
+#endif
 
 	/*
 	 * For the moment disable interrupts, mark the kernel mode and
@@ -57,10 +69,14 @@
    li k0,bev
 
 	.set noreorder
+#ifdef COMPRESSED_UBOOT
+	.align 4
+#endif
 
 	.globl _start
 	.text
 _start:
+#ifndef COMPRESSED_UBOOT
 	RVECENT(reset,0)	/* U-boot entry point */
 	RVECENT(reset,1)	/* software reboot */
 #if defined(CONFIG_INCA_IP)
@@ -228,16 +244,68 @@ _start:
 #endif /* CONFIG_PURPLE */
 	.align 4
 reset:
-
-	/* Clear watch registers.
+	/*
+	 * Clearing CP0 registers - This is generally required for the MIPS-24k
+     * core used by Atheros.
 	 */
+	mtc0	zero, $0
+	mtc0	zero, $1
+	mtc0	zero, $2
+	mtc0	zero, $3
+	mtc0	zero, $4
+	mtc0	zero, $5
+	mtc0	zero, $6
+	mtc0	zero, $7
+	mtc0	zero, $8
+	mtc0	zero, $9
+	mtc0	zero, $10
+	mtc0	zero, $11
+	li	t0, 0x10000004
+	mtc0	t0, $12 
+	mtc0	zero, $13 
+	mtc0	zero, $14
+	mtc0	zero, $15
+	mtc0	zero, $16
+#if !defined(CONFIG_WASP_SUPPORT)
+	mtc0	zero, $17
+#endif
+	mtc0	zero, $18
+	mtc0	zero, $19
+#if !defined(CONFIG_WASP_SUPPORT)
+	mtc0	zero, $20
+	mtc0	zero, $21
+	mtc0	zero, $22
+#endif
+	mtc0	zero, $23
+	mtc0	zero, $24
+	mtc0	zero, $25
+	mtc0	zero, $26
+	mtc0	zero, $27
+	mtc0	zero, $28
+#ifdef CONFIG_WASP_SUPPORT
+	mtc0	zero, $29	# C0_TagHi
+	mtc0	zero, $28, 2	# C0_DTagLo
+	mtc0	zero, $29, 2	# C0_DTagHi
+#endif
+
+	
+    /*
+    ** Clear watch registers.
+	*/
 	mtc0	zero, CP0_WATCHLO
 	mtc0	zero, CP0_WATCHHI
 
 	/* WP(Watch Pending), SW0/1 should be cleared. */
-	mtc0	zero, CP0_CAUSE
 
-	setup_c0_status_reset
+	/* setup_c0_status_reset */
+
+	mfc0	k0, CP0_STATUS
+	li	k1, ~ST0_IE
+	and	k0, k1
+	mtc0	k0, CP0_STATUS
+
+	/* CAUSE register */
+	mtc0	zero, CP0_CAUSE
 
 	/* Init Timer */
 	mtc0	zero, CP0_COUNT
@@ -247,32 +315,164 @@ reset:
 	li	t0, CONF_CM_UNCACHED
 	mtc0	t0, CP0_CONFIG
 
-	/* Initialize $gp.
-	 */
+
+#endif /* #ifndef COMPRESSED_UBOOT */
+    /* Initialize $gp. */
 	bal	1f
 	nop
 	.word	_gp
 1:
 	lw	gp, 0(ra)
 
+#ifndef COMPRESSED_UBOOT
+
+#if defined(CONFIG_AP121) || defined(CONFIG_WNR1000V4) || defined(CONFIG_HW29763847P16P64)
+#if defined(CONFIG_MACH_HORNET) && defined(CONFIG_HORNET_1_1_WAR)
+/**************************************************************************/
+/*
+ * WAR: Hornet 1.1 currently need a reset once we boot to let the resetb has
+ *      enough time to stable, so that trigger reset at 1st boot, system team
+ *      is investigaing the issue, will remove in short
+ */
+
+do_reset_normal:
+
+    li  t7, 0xbd000000
+    lw  t8, 0(t7)            // t8 : value of 0xb8050024
+    li  t9, 0x12345678
+    sw  t9, 0(t7)
+    bne t8, t9, do_reset      // if 0xb8050024 == 0x19 , go to do_cpld
+    nop
+    b normal_path
+
+do_reset:
+    li t7, 0xb806001c       // load reset register 0x1806001c
+    lw t8, 0(t7)
+    li t9, 0x1000000        // bit24, fullchip reset
+    or t8, t8, t9         // t8:  set bit 18 
+    sw t8, 0(t7)
+
+normal_path:
+#endif /* CONFIG_MACH_HORNET */
+#endif /* CNOFIG_AP121 || CONFIG_WNR1000V4 || CONFIG_HW29763847P16P64 */
+
+/**************************************************************************/
+
 	/* Initialize any external memory.
 	 */
-	la	t9, lowlevel_init
-	jalr	t9
+	la      t9, lowlevel_init
+	jalr    t9
+	nop
+#if defined(CONFIG_AR7100) || defined(CONFIG_AR7240)
+#if defined(CONFIG_AP121) || defined(CONFIG_WNR1000V4) || defined(CONFIG_HW29763847P16P64) || defined(CONFIG_WASP)
 	nop
 
+#if defined(CONFIG_MACH_HORNET)
+	la      t9, hornet_ddr_init
+	jalr    t9
+	nop
+	nop
+#endif
+#endif /* CNOFIG_AP121 || CONFIG_WNR1000V4 || CONFIG_HW29763847P16P64 */
+
+	la	t0, rel_start
+	j	t0
+	nop
+#endif
+
+rel_start:
+
+#if defined(CONFIG_AR7100) || defined(CONFIG_AR7240)
+	/* REMAP_DISABLE */
+#if defined(CONFIG_WNR1000V2) || defined(CONFIG_WNR1100) || defined(CONFIG_WNR612)
+	li	a0, AR7240_SPI_CLOCK
+	li	t0, 0x43
+	sw      t0, 0(a0)
+
+	/* Disable clock obs */
+	li	a0, AR7240_GPIO_FUNC
+	li	t0, 0x48002
+	sw	t0, 0(a0)
+
+	/* Enable eth Switch LEDs */
+	li      a0, AR7240_GPIO_FUNC
+	li      t0, 0x480fa
+	sw      t0, 0(a0)
+
+	/* Turn on test led (GPIO1)*/
+        li      a0, AR7240_GPIO_OE
+        lw      t8, 0(a0)
+        li      t0, 0x20803
+        /* enable bit 0,1,11,17*/
+        or      t0, t0, t8
+        sw      t0, 0(a0)      
+        li      a0, AR7240_GPIO_OUT
+        /* set bit 0,11,17 to 1 and bit 1 to 0 */
+        li      t0, 0x20801
+        sw      t0, 0(a0)
+#else
+	li	a0, AR7100_SPI_CLOCK
+#ifdef CONFIG_WASP_SUPPORT
+	li	t0, 0x243
+#else
+	li	t0, 0x43
+#endif
+	sw	t0, 0(a0)
+#endif
+#if defined(CONFIG_WNDR3700U) || defined(CONFIG_WNDR3700V1H2) || defined(CONFIG_HW29763654P16P128)
+	li      a0, AR7100_GPIO_OE
+	li      t0, 0xffffffff
+	sw      t0, 0(a0)
+	li      a0, AR7100_GPIO_OUT
+	li      t0, 0xfffd
+	sw      t0, 0(a0)
+#endif
+#endif
+
+#if defined(CONFIG_AR9100) && defined(CFG_HOWL_1_2)
+    /* Disable remap for parallel flash */
+    li  t7, AR9100_FLASH_CONFIG;
+    lw  t8, 0(t7);
+    li  t9, 0xffbf0000;
+    and t8, t8, t9;
+    li  t9, 0x22fc;
+    or  t8, t8, t9;
+    li  t9, 0xffcfffff; /* scale = 0 */
+    and t8, t8, t9;
+    sw  t8, 0(t7);
+
+#endif
+
 	/* Initialize caches...
-	 */
-	la	t9, mips_cache_reset
-	jalr	t9
+	 Changed back to official mips_cache_reset from simple_mips_cache_reset since 1.3.3 */
+	la      t9, mips_cache_reset
+	jalr    t9
 	nop
 
 	/* ... and enable them.
 	 */
+#if defined(CONFIG_WASP_SUPPORT)
+	li	t7,	KSEG1ADDR(AR7240_REV_ID)
+	lw	t7,	0(t7)
+	andi	t9,	t7,	0xf
+	bne	zero,	t9,	1f
+	nop
+
+	li	t0,	CONF_CM_UNCACHED
+	j	2f
+	nop
+
+1:	li	t0,	CONF_CM_CACHABLE_NONCOHERENT
+2:	mtc0	t0,	CP0_CONFIG
+#else
 	li	t0, CONF_CM_CACHABLE_NONCOHERENT
 	mtc0	t0, CP0_CONFIG
+#endif
 
+#if !defined(CONFIG_AR7100) && !defined(CONFIG_AR7240)
 	/* Set up temporary stack.
+	 * Be careful. This section shall not be applied to
+	 * AR7100 or AR7240 chipset.
 	 */
 #ifdef CFG_INIT_RAM_LOCK_MIPS
 	li	a0, CFG_INIT_SP_OFFSET
@@ -280,8 +480,18 @@ reset:
 	jalr	t9
 	nop
 #endif
+#else
+	la      t9, mips_cache_lock_24k
+	jalr    t9    
+	nop
+#endif
+#endif /* #ifndef COMPRESSED_UBOOT */
 
+#ifdef CONFIG_WASP_SUPPORT
+	li	t0, 0xbd007000	/* Setup stack in SRAM */
+#else
 	li	t0, CFG_SDRAM_BASE + CFG_INIT_SP_OFFSET
+#endif
 	la	sp, 0(t0)
 
 	la	t9, board_init_f
@@ -332,6 +542,7 @@ relocate_code:
 	sw	t3, 0(t1)
 	addu	t0, 4
 	ble	t0, t2, 1b
+
 	addu	t1, 4		/* delay slot			*/
 #endif
 
@@ -394,6 +605,7 @@ in_ram:
 
 	.end	relocate_code
 
+#ifndef COMPRESSED_UBOOT
 	/* Exception handlers.
 	 */
 romReserved:
@@ -401,3 +613,4 @@ romReserved:
 
 romExcHandle:
 	b	romExcHandle
+#endif /* #ifndef COMPRESSED_UBOOT */

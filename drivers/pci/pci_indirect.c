@@ -18,6 +18,15 @@
 #include <asm/io.h>
 #include <pci.h>
 
+#if defined(CONFIG_MIPS)
+#define in_8(addr)		readb(addr)
+#define in_le16(addr)		readw(addr)
+#define in_le32(addr)		readl(addr)
+#define out_8(addr, val)	writeb(val, addr)
+#define out_le16(addr, val)	writew(val, addr)
+#define out_le32(addr, val)	writel(val, addr)
+#endif
+
 #define cfg_read(val, addr, type, op)	*val = op((type)(addr))
 #define cfg_write(val, addr, type, op)	op((type *)(addr), (val))
 

@@ -25,7 +25,12 @@ include $(TOPDIR)/config.mk
 
 LIB	= $(obj)lib$(CPU).a
 
-SOBJS-y	= cache.o
+START	= start.o
+ifeq ($(COMPRESSED_UBOOT),1)
+START	+= start_bootstrap.o
+endif
+
+SOBJS-y	= cache.o ath79_cache.o
 COBJS-y	= cpu.o interrupts.o
 
 SOBJS-$(CONFIG_INCA_IP)	+= incaip_wdt.o

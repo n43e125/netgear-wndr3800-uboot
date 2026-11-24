@@ -29,11 +29,17 @@ LIB	= $(obj)libnet.a
 
 COBJS-y += net.o
 COBJS-y += tftp.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += bootp.o
+endif
 COBJS-y += rarp.o
 COBJS-y += eth.o
+ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += nfs.o
 COBJS-y += sntp.o
+endif
+
+COBJS-y += nmrp.o
 
 COBJS	:= $(COBJS-y)
 SRCS	:= $(COBJS:.o=.c)

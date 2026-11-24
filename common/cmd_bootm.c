@@ -32,12 +32,25 @@
 #include <malloc.h>
 #include <zlib.h>
 #include <bzlib.h>
+#include <LzmaWrapper.h>
 #include <environment.h>
 #include <lmb.h>
 #include <asm/byteorder.h>
 
 #if defined(CONFIG_CMD_USB)
 #include <usb.h>
+#endif
+
+#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+#include <net.h>
+#endif
+
+#if defined(CONFIG_AR7100) || defined(CONFIG_AR7240)
+extern void mips_cache_flush(void);
+#endif
+
+#if defined(CONFIG_TIMESTAMP) || defined(CONFIG_CMD_DATE)
+#include <rtc.h>
 #endif
 
 #ifdef CFG_HUSH_PARSER
@@ -154,6 +167,9 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 			&images, &os_data, &os_len);
 	if (os_len == 0) {
 		puts ("ERROR: can't get kernel image!\n");
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+		StartTftpServerToRecoveFirmware();
+	#endif
 		return 1;
 	}
 
@@ -173,6 +189,9 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 					images.fit_noffset_os, &type)) {
 			puts ("Can't get image type!\n");
 			show_boot_progress (-109);
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+			StartTftpServerToRecoveFirmware();
+	#endif
 			return 1;
 		}
 
@@ -180,6 +199,9 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 					images.fit_noffset_os, &comp)) {
 			puts ("Can't get image compression!\n");
 			show_boot_progress (-110);
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+			StartTftpServerToRecoveFirmware();
+	#endif
 			return 1;
 		}
 
@@ -187,6 +209,9 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 					images.fit_noffset_os, &os)) {
 			puts ("Can't get image OS!\n");
 			show_boot_progress (-111);
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+			StartTftpServerToRecoveFirmware();
+	#endif
 			return 1;
 		}
 
@@ -196,12 +221,18 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 					&load_start)) {
 			puts ("Can't get image load address!\n");
 			show_boot_progress (-112);
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+			StartTftpServerToRecoveFirmware();
+	#endif
 			return 1;
 		}
 		break;
 #endif
 	default:
 		puts ("ERROR: unknown image format type!\n");
+#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+		StartTftpServerToRecoveFirmware();
+#endif
 		return 1;
 	}
 
@@ -241,6 +272,19 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 	dcache_disable();
 #endif
 
+#if defined(CONFIG_AR7100) || defined(CONFIG_AR7240)
+    /*
+     * Flush everything, restore caches for linux
+     */
+    flush_cache(CFG_SDRAM_BASE, CFG_ICACHE_SIZE); // Changed from mips_cache_flush() since 1.3.3
+#if defined(CONFIG_AP121) || defined(CONFIG_WNR1000V4) || defined(CONFIG_HW29763847P16P64) || defined(CONFIG_WASP)
+    mips_icache_flush_ix();
+#endif
+
+    /* XXX - this causes problems when booting from flash */
+    /* dcache_disable(); */
+#endif
+
 	switch (comp) {
 	case IH_COMP_NONE:
 		if (load_start == (ulong)os_hdr) {
@@ -254,6 +298,7 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 		load_end = load_start + os_len;
 		puts("OK\n");
 		break;
+#ifndef COMPRESSED_UBOOT
 	case IH_COMP_GZIP:
 		printf ("   Uncompressing %s ... ", type_name);
 		if (gunzip ((void *)load_start, unc_len,
@@ -287,6 +332,24 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 		load_end = load_start + unc_len;
 		break;
 #endif /* CONFIG_BZIP2 */
+#endif /* #ifndef COMPRESSED_UBOOT */
+#ifdef CONFIG_LZMA
+	case IH_COMP_LZMA:
+		printf ("   Uncompressing %s ... ", type_name);
+#ifdef CONFIG_HW29763654P16P128
+		int i = lzma_unzip((unsigned char *)os_data, os_len, (unsigned char *)load_start);
+		if (i == 0)
+#else
+		int i = lzma_inflate ((unsigned char *)os_data, os_len, (unsigned char*)load_start, &unc_len);
+		if (i != LZMA_RESULT_OK)
+#endif
+		{
+			printf ("LZMA ERROR %d - must RESET board to recover\n", i);
+			show_boot_progress (-6);
+			do_reset (cmdtp, flag, argc, argv);
+		}
+		break;
+#endif /* CONFIG_LZMA */
 	default:
 		if (iflag)
 			enable_interrupts();
