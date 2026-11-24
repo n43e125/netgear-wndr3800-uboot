@@ -40,6 +40,18 @@
 #include <usb.h>
 #endif
 
+#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+#include <net.h>
+#endif
+
+#if defined(CONFIG_AR7100) || defined(CONFIG_AR7240)
+extern void mips_cache_flush(void);
+#endif
+
+#if defined(CONFIG_TIMESTAMP) || defined(CONFIG_CMD_DATE)
+#include <rtc.h>
+#endif
+
 #ifdef CFG_HUSH_PARSER
 #include <hush.h>
 #endif
@@ -180,6 +192,9 @@ static int bootm_start(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 			&images, &images.os.image_start, &images.os.image_len);
 	if (images.os.image_len == 0) {
 		puts ("ERROR: can't get kernel image!\n");
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+		StartTftpServerToRecoveFirmware();
+	#endif
 		return 1;
 	}
 
@@ -199,6 +214,9 @@ static int bootm_start(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 					images.fit_noffset_os, &images.os.type)) {
 			puts ("Can't get image type!\n");
 			show_boot_progress (-109);
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+			StartTftpServerToRecoveFirmware();
+	#endif
 			return 1;
 		}
 
@@ -206,6 +224,9 @@ static int bootm_start(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 					images.fit_noffset_os, &images.os.comp)) {
 			puts ("Can't get image compression!\n");
 			show_boot_progress (-110);
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+			StartTftpServerToRecoveFirmware();
+	#endif
 			return 1;
 		}
 
@@ -213,6 +234,9 @@ static int bootm_start(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 					images.fit_noffset_os, &images.os.os)) {
 			puts ("Can't get image OS!\n");
 			show_boot_progress (-111);
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+			StartTftpServerToRecoveFirmware();
+	#endif
 			return 1;
 		}
 
@@ -222,12 +246,18 @@ static int bootm_start(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 					&images.os.load)) {
 			puts ("Can't get image load address!\n");
 			show_boot_progress (-112);
+	#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+			StartTftpServerToRecoveFirmware();
+	#endif
 			return 1;
 		}
 		break;
 #endif
 	default:
 		puts ("ERROR: unknown image format type!\n");
+#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+		StartTftpServerToRecoveFirmware();
+#endif
 		return 1;
 	}
 
@@ -293,6 +323,19 @@ static int bootm_load_os(image_info_t os, ulong *load_end, int boot_progress)
 
 	const char *type_name = genimg_get_type_name (os.type);
 
+#if defined(CONFIG_AR7100) || defined(CONFIG_AR7240)
+    /*
+     * Flush everything, restore caches for linux
+     */
+    flush_cache(CFG_SDRAM_BASE, CFG_ICACHE_SIZE); // Changed from mips_cache_flush() since 1.3.3
+#if defined(CONFIG_AP121) || defined(CONFIG_WNR1000V4) || defined(CONFIG_HW29763847P16P64) || defined(CONFIG_WASP)
+    mips_icache_flush_ix();
+#endif
+
+    /* XXX - this causes problems when booting from flash */
+    /* dcache_disable(); */
+#endif
+
 	switch (comp) {
 	case IH_COMP_NONE:
 		if (load == blob_start) {
@@ -306,6 +349,7 @@ static int bootm_load_os(image_info_t os, ulong *load_end, int boot_progress)
 		*load_end = load + image_len;
 		puts("OK\n");
 		break;
+#ifndef COMPRESSED_UBOOT
 	case IH_COMP_GZIP:
 		printf ("   Uncompressing %s ... ", type_name);
 		if (gunzip ((void *)load, unc_len,
@@ -341,20 +385,25 @@ static int bootm_load_os(image_info_t os, ulong *load_end, int boot_progress)
 		*load_end = load + unc_len;
 		break;
 #endif /* CONFIG_BZIP2 */
+#endif /* #ifndef COMPRESSED_UBOOT */
 #ifdef CONFIG_LZMA
 	case IH_COMP_LZMA:
 		printf ("   Uncompressing %s ... ", type_name);
-
-		int ret = lzmaBuffToBuffDecompress(
-			(unsigned char *)load, &unc_len,
-			(unsigned char *)image_start, image_len);
-		if (ret != LZMA_RESULT_OK) {
-			printf ("LZMA: uncompress or overwrite error %d "
-				"- must RESET board to recover\n", ret);
-			show_boot_progress (-6);
-			return BOOTM_ERR_RESET;
+		{
+			SizeT lzma_unc_len = CFG_BOOTM_LEN;
+			int ret = lzmaBuffToBuffDecompress(
+				(unsigned char *)load, &lzma_unc_len,
+				(unsigned char *)image_start, image_len);
+			if (ret != LZMA_RESULT_OK || lzma_unc_len == 0) {
+				printf ("LZMA: uncompress or overwrite error %d "
+					"- must RESET board to recover\n",
+					ret != LZMA_RESULT_OK ? ret :
+					LZMA_RESULT_DATA_ERROR);
+				show_boot_progress (-6);
+				return BOOTM_ERR_RESET;
+			}
+			*load_end = load + lzma_unc_len;
 		}
-		*load_end = load + unc_len;
 		break;
 #endif /* CONFIG_LZMA */
 	default:
