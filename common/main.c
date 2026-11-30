@@ -40,6 +40,10 @@
 
 #include <post.h>
 
+#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+#include <net.h>
+#endif
+
 #ifdef CONFIG_SILENT_CONSOLE
 DECLARE_GLOBAL_DATA_PTR;
 #endif

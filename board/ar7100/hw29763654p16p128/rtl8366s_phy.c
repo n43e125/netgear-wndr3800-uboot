@@ -102,6 +102,7 @@ int32 smi_write(uint32 mAddrs, uint32 rData);
 */
 
 
+#include <common.h>
 #include <ar7100_soc.h>
 
 
@@ -271,11 +272,11 @@ int32 smi_reset(uint32 port, uint32 pinRST)
 	GpioSet(AR7100_GPIO_OE, smi_SCK, 1);
 	GpioSet(AR7100_GPIO_OE, smi_SDA, 1);
 	
+	/* Initialize GPIO port A, pin 7 as SMI RESET */
+	#if 0
 	gpioID gpioId;
 	int32 res;
 
-	/* Initialize GPIO port A, pin 7 as SMI RESET */
-	#if 0
 	gpioId = GPIO_ID(port, pinRST);
 	res = _rtl865x_initGpioPin(gpioId, GPIO_PERI_GPIO, GPIO_DIR_OUT, GPIO_INT_DISABLE);
 	if (res != SUCCESS)
@@ -328,6 +329,8 @@ int32 smi_init(uint32 port, uint32 pinSCK, uint32 pinSDA)
 	GpioSet(AR7100_GPIO_OE, smi_SDA, 1);
 	GpioSet(AR7100_GPIO_OE, smi_RST, 1);
 	//GpioSet(AR7100_GPIO_OE,(smi_SCK | smi_SDA | smi_RST))
+
+	return SUCCESS;
 }
 
 

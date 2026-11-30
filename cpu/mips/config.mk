@@ -31,10 +31,11 @@ fi)
 ifneq (,$(findstring 4KCle,$(CROSS_COMPILE)))
 ENDIANNESS = -EL
 #else
+# mips-linux-gcc 3.4.4 does not support -EB option.
 #ENDIANNESS = -EB
 endif
 
-# ToDo: '-mabicalls' removed from v1.3.0, to be verified.
+# '-mabicalls' removed from v1.3.0.
 MIPSFLAGS += $(ENDIANNESS) -march=mips32r2
 
 PLATFORM_CPPFLAGS += $(MIPSFLAGS)

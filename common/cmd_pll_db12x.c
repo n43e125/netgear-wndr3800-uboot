@@ -27,7 +27,7 @@
 #include <config.h>
 #include <ar7240_soc.h>
 
-#if (CONFIG_COMMANDS & CFG_CMD_PLL)
+#if defined(CONFIG_CMD_PLL)
 #ifdef CONFIG_WASP_SUPPORT
 #include <asm/addrspace.h>
 

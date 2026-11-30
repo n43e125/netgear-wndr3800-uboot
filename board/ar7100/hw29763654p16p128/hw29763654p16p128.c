@@ -12,6 +12,7 @@
 
 #include <common.h>
 #include <command.h>
+#include <net.h>
 #include <asm/mipsregs.h>
 #include <asm/addrspace.h>
 #include <config.h>
@@ -19,11 +20,9 @@
 #include <linux/string.h>
 #include "ar7100_soc.h"
 #ifdef CFG_NMRP
-extern int NmrpState;
-extern ulong NmrpAliveTimerStart;
-extern ulong NmrpAliveTimerBase;
-extern int NmrpAliveTimerTimeout;
+#include "../../../net/nmrp.h"
 #endif
+extern int do_reset(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[]);
 
 extern flash_info_t flash_info[];
 
@@ -199,7 +198,8 @@ void board_upgrade_string_table(unsigned char *load_addr, int table_number, unsi
     /* Read whole string table partition from Flash to RAM(load_addr+128k) */
     string_table_addr = load_addr + 0x20000;
     memset(string_table_addr, 0, CFG_STRING_TABLE_TOTAL_LEN);
-    memcpy(string_table_addr, CFG_STRING_TABLE_ADDR_BEGIN, CFG_STRING_TABLE_TOTAL_LEN);
+    memcpy(string_table_addr, (const void *)CFG_STRING_TABLE_ADDR_BEGIN,
+           CFG_STRING_TABLE_TOTAL_LEN);
 
     /* Save string table checksum to (100K - 1) */
     memcpy(load_addr + CFG_STRING_TABLE_LEN - 1, load_addr + file_size- 1, 1);
@@ -292,7 +292,7 @@ void board_get_image_info(ulong fw_image_addr, char *item_name_want, char *buf)
     char *parsing_string;
 
     memset(image_header, 0, HEADER_LEN);
-    memcpy(image_header, fw_image_addr, HEADER_LEN);
+    memcpy(image_header, (const void *)fw_image_addr, HEADER_LEN);
 
     parsing_string = strtok(image_header, "\n");
     while (parsing_string != NULL) {

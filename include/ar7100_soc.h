@@ -501,6 +501,10 @@ typedef enum {
     AR7100_DDR_32B,
 }ar7100_ddr_width_t;
 
+int ar7100_ddr_find_size(void);
+void GpioSet(unsigned long regoffs, unsigned long mask, unsigned long value);
+unsigned long GpioGet(unsigned long regoffs, unsigned long mask);
+
 #define ar7100_reg_rd(_phys)    (*(volatile unsigned int *)KSEG1ADDR(_phys))
 #define ar7100_reg_wr_nf(_phys, _val) \
                     ((*(volatile unsigned int *)KSEG1ADDR(_phys)) = (_val))

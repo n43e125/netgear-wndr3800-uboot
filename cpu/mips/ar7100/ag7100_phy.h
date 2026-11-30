@@ -50,13 +50,15 @@ if(!unit) \
 #endif
 
 #ifdef CFG_RTL8366S_PHY
-#define ag7100_phy_setup(unit)          rtl8366s_phy_setup ()
+void rtl8366s_phy_setup(int mac);
+#define ag7100_phy_setup(unit)          rtl8366s_phy_setup (unit)
 #define ag7100_rtl_get_tx(Port)	      rtl8366s_get_mib(Port)
 
 // {"down" = 0, "up" = 1}
 // {"half duplex" = 0, "full duplex" = 1}
 // {"10Mbps" = 0, "100Mbps" = 1, "1000Mbps" = 2}
-int ag7100_get_link_status(int unit, int *link, int *fdx, int *speed)
+int ag7100_get_link_status(int unit, int *link, int *fdx,
+                           ag7100_phy_speed_t *speed)
 {
   if (1==unit)  // WAN is Giga PHY 4
   {

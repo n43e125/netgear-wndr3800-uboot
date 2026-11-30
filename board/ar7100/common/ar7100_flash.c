@@ -10,8 +10,6 @@
  */
 flash_info_t flash_info[CFG_MAX_FLASH_BANKS];
 
-#define display(x)  ;
-
 #if (defined(CONFIG_WNDR3700U_LED) || defined(CONFIG_WNDR3700V1H2_LED) || defined(CONFIG_HW29763654P16P128)) && defined(FIRMWARE_RECOVER_FROM_TFTP_SERVER)
 typedef void thand_f(void);
 extern thand_f *timeHandler;
@@ -33,10 +31,10 @@ static void ar7100_spi_write_enable(void);
 static void ar7100_spi_poll(void);
 static void ar7100_spi_write_page(uint32_t addr, uint8_t *data, int len);
 static void ar7100_spi_sector_erase(uint32_t addr);
-static void ar7100_spi_flash_unblock();
+static void ar7100_spi_flash_unblock(void);
 
 static void
-ar7100_spi_flash_unblock()
+ar7100_spi_flash_unblock(void)
 {
     ar7100_spi_write_enable();
     ar7100_spi_bit_banger(AR7100_SPI_CMD_WRITE_SR);
@@ -46,7 +44,7 @@ ar7100_spi_flash_unblock()
 }
 
 static void
-read_id()
+read_id(void)
 {
     u32 rd = 0x777777;
 
@@ -64,9 +62,10 @@ read_id()
 unsigned long 
 flash_init (void)
 {
+/*
     int i;
     u32 rd = 0x666666;
-
+*/
     ar7100_reg_wr_nf(AR7100_SPI_CLOCK, 0x43);
     ar7100_spi_flash_unblock();
     read_id();
@@ -80,7 +79,7 @@ flash_init (void)
     /*
      * hook into board specific code to fill flash_info
      */
-    return (flash_get_geom(&flash_info));
+    return (flash_get_geom(flash_info));
 }
 
 
@@ -196,7 +195,7 @@ write_buff(flash_info_t *info, uchar *source, ulong addr, ulong len)
 }
 
 static void
-ar7100_spi_write_enable()  
+ar7100_spi_write_enable(void)
 {
     ar7100_reg_wr_nf(AR7100_SPI_FS, 1);                  
     ar7100_reg_wr_nf(AR7100_SPI_WRITE, AR7100_SPI_CS_DIS);     
@@ -205,7 +204,7 @@ ar7100_spi_write_enable()
 }
 
 static void
-ar7100_spi_poll()   
+ar7100_spi_poll(void)
 {
     int rd;                                                 
 

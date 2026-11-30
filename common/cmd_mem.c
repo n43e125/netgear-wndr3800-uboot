@@ -1064,7 +1064,7 @@ mod_mem(cmd_tbl_t *cmdtp, int incrflag, int flag, int argc, char *argv[])
 	mm_last_size = size;
 	return 0;
 }
-// ToDo: To be reviewed
+// ToDo: To be reviewed, uptill v1.3.0, this is not completely verified.
 #ifndef COMPRESSED_UBOOT
 #ifndef CONFIG_CRC32_VERIFY
 

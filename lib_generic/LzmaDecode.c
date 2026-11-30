@@ -21,6 +21,10 @@
 
 #include "LzmaDecode.h"
 
+#include <common.h>
+#include <linux/string.h>
+#include <malloc.h>
+
 #define kNumTopBits 24
 #define kTopValue ((UInt32)1 << kNumTopBits)
 
@@ -660,7 +664,9 @@ int lzma_unzip(unsigned char *inputstream,unsigned int inputlength,unsigned char
 	if (LzmaDecodeProperties(&state.Properties, properties, 5) != 0)
 		error( "Incorrect stream properties");
 
-	state.Probs = (UInt32 *)malloc((1846 + (768 << ((&state.Properties)->lc + (&state.Properties)->lp))) * sizeof(UInt32));
+	state.Probs = (CProb *)malloc((LZMA_BASE_SIZE +
+		(LZMA_LIT_SIZE << (state.Properties.lc + state.Properties.lp))) *
+		sizeof(*state.Probs));
 
 
 	if(state.Probs == 0 || internal_input == 0 || outstream == 0 || inputlength == 0)

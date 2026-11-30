@@ -456,17 +456,19 @@ rel_start:
 	mtc0	t0, CP0_CONFIG
 #endif
 
+#if !defined(CONFIG_AR7100) && !defined(CONFIG_AR7240)
 	/* Set up temporary stack.
+	 * Be careful. This section shall not be applied to
+	 * AR7100 or AR7240 chipset.
 	 */
 	li	a0, CFG_INIT_SP_OFFSET
 	la	t9, mips_cache_lock
 	jalr	t9
 	nop
-
-#if defined(CONFIG_AR7100) || defined(CONFIG_AR7240)
-    la      t9, mips_cache_lock_24k
-    jalr    t9    
-    nop
+#else
+	la      t9, mips_cache_lock_24k
+	jalr    t9    
+	nop
 #endif
 #endif /* #ifndef COMPRESSED_UBOOT */
 

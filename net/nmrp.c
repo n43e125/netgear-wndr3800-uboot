@@ -8,6 +8,10 @@
 #include "bootp.h"
 #include "nmrp.h"
 
+#if defined(REGION_NUMBER_OFFSET) && defined(REGION_NUMBER_LENGTH)
+extern int set_region(u16 host_region_number);
+#endif
+
 typedef void nmrp_thand_f(void);
 ulong NmrpOuripaddr;
 ulong NmrpOuripSubnetMask;
@@ -48,7 +52,7 @@ void NmrpStart(void);
 
 void NmrpSetTimeout(unchar, ulong, nmrp_thand_f *);
 
-void Nmrp_Led_Flashing_Timeout();
+void Nmrp_Led_Flashing_Timeout(void);
 
 static int MyNetSetEther(volatile uchar * xet, uchar * addr, uint prot)
 {
@@ -88,7 +92,7 @@ static void Nmrp_Conf_Timeout(void)
 	}
 }
 
-void Nmrp_Closing_Timeout()
+void Nmrp_Closing_Timeout(void)
 {
 
 	if (++Nmrp_Closing_TimeoutCount > NMRP_MAX_RETRY_CLOSE) {
@@ -118,7 +122,7 @@ void Nmrp_Closing_Timeout()
 	}
 }
 
-void Nmrp_Led_Flashing_Timeout()
+void Nmrp_Led_Flashing_Timeout(void)
 {
 	static int NmrpLedCount = 0;
 	while (1) {
@@ -338,9 +342,8 @@ static void Nmrp_Listen_Timeout(void)
 	}
 }
 
-static NMRP_PARSED_OPT *Nmrp_Parse(uchar * pkt, ushort optType)
+static NMRP_PARSED_OPT *Nmrp_Parse(NMRP_PARSED_MSG *msg, ushort optType)
 {
-	NMRP_PARSED_MSG *msg = (NMRP_PARSED_MSG *) pkt;
 	NMRP_PARSED_OPT *opt, *optEnd;
 	optEnd = &msg->options[msg->numOptions];
 	for (opt = msg->options; opt != optEnd; opt++)
@@ -383,7 +386,7 @@ static int Nmrp_Parse_Opts(uchar *pkt, NMRP_PARSED_MSG *nmrp_parsed)
 	while (remain_len > 0){
 		memcpy(&nmrp_parsed->options[opt_index], nmrp_opt, nmrp_opt->len);
 		remain_len -= nmrp_opt->len;
-		nmrp_opt = ((uchar *)nmrp_opt) + nmrp_opt->len;
+		nmrp_opt = (NMRP_OPT *)((uchar *)nmrp_opt + nmrp_opt->len);
 		opt_index++;
 	}
 	nmrp_parsed->numOptions=opt_index;
@@ -391,7 +394,7 @@ static int Nmrp_Parse_Opts(uchar *pkt, NMRP_PARSED_MSG *nmrp_parsed)
 }
 
 #if defined(CFG_SINGLE_FIRMWARE)
-void string_table_bitmask_check()
+void string_table_bitmask_check(void)
 {
 	int update_bit;
 
@@ -410,8 +413,6 @@ void NmrpHandler(uchar * pkt, unsigned dest, unsigned src, unsigned type)
 {
 	nmrp_t *nmrphdr= (nmrp_t*) pkt;
 	uchar proto;
-	unchar *xp = pkt;
-	int fwUpgrade;
 	NMRP_PARSED_MSG nmrp_parsed;
 	NMRP_PARSED_OPT *opt;
 	proto = nmrphdr->code;

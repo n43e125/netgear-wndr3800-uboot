@@ -10,7 +10,7 @@
 #include "ag7240.h"
 #include "ag7240_phy.h"
 
-#if (CONFIG_COMMANDS & CFG_CMD_MII)
+#if defined(CONFIG_CMD_MII)
 #include <miiphy.h>
 #endif
 #define ag7240_unit2mac(_unit)     ag7240_macs[(_unit)]
@@ -560,7 +560,7 @@ int ag7240_enet_initialize(bd_t * bis)
 
     eth_register(dev[i]);
 
-#if (CONFIG_COMMANDS & CFG_CMD_MII)
+#if defined(CONFIG_CMD_MII)
     miiphy_register(dev[i]->name, ag7240_miiphy_read, ag7240_miiphy_write);
 #endif
 
@@ -631,7 +631,7 @@ int ag7240_enet_initialize(bd_t * bis)
     return 1;
 }
 
-#if (CONFIG_COMMANDS & CFG_CMD_MII)
+#if defined(CONFIG_CMD_MII)
 uint16_t
 ag7240_miiphy_read(char *devname, uint32_t phy_addr, uint8_t reg)
 {
@@ -716,4 +716,4 @@ ag7240_miiphy_write(char *devname, uint32_t phy_addr, uint8_t reg, uint16_t data
         printf("Error!!! Leave ag7240_miiphy_write without polling correct status!\n");
 #endif
 }
-#endif		/* CONFIG_COMMANDS & CFG_CMD_MII */
+#endif		/* CONFIG_CMD_MII */

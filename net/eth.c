@@ -28,6 +28,13 @@
 
 #if defined(CONFIG_CMD_NET) && defined(CONFIG_NET_MULTI)
 
+#if defined(CONFIG_AR7100)
+extern int ag7100_enet_initialize(bd_t *bis);
+#endif
+#if defined(CONFIG_AR7240)
+extern int ag7240_enet_initialize(bd_t *bis);
+#endif
+
 #ifdef CFG_GT_6426x
 extern int gt6426x_eth_initialize(bd_t *bis);
 #endif

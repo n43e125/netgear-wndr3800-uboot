@@ -74,6 +74,8 @@ extern ulong timeDelta;
 
 extern thand_f *timeHandler;
 
+#if defined(CONFIG_WNR1000V2) || defined(CONFIG_WNR612) || \
+    defined(CONFIG_WNR2200) || defined(CONFIG_WNR2000V3)
 uint32_t GetMagicNumberOfBoard(void)
 {
 #if defined(CONFIG_WNR1000V2)
@@ -86,6 +88,7 @@ uint32_t GetMagicNumberOfBoard(void)
 	return get_magic_number_of_wnr2000v3();
 #endif
 }
+#endif
 
 #if defined(CONFIG_WNDR3700U)||defined(CONFIG_WNR1000V2)||defined(CONFIG_WNR1100)
 /*return value 0:not pressed, 1:pressed*/
@@ -150,7 +153,7 @@ void test_led(int ledstat)
 }
 #endif
 
-void start_tftp_recovery_mode()
+void start_tftp_recovery_mode(void)
 {
 #if defined(CONFIG_WNDR3700U)||defined(CONFIG_WNR1000V2)||defined(CONFIG_WNR1100)
     power_led(0);

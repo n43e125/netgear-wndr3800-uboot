@@ -39,7 +39,7 @@
 #include <common.h>
 #include <config.h>
 
-#if (CONFIG_FS & CFG_FS_SQUASHFS)
+#if defined(CONFIG_FS_SQUASHFS)
 
 #include <linux/types.h>
 #include <squashfs/squashfs_fs.h>
@@ -671,4 +671,4 @@ int squashfs_check(struct part_info *info)
 }
 
 
-#endif /* (CONFIG_FS & CFG_FS_SQUASHFS) */
+#endif /* CONFIG_FS_SQUASHFS */

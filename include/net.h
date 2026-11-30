@@ -362,6 +362,7 @@ extern void ResetTftpServer(void);
 #endif
 
 #define IP_ADDR_LEN 4
+#ifdef CFG_NMRP
 typedef struct{
         ushort type;
 
@@ -379,8 +380,11 @@ extern int NmrpState;
 extern IPaddr_t NmrpClientIP;
 extern uchar NmrpClientEther[6];
 extern uchar NmrpServerEther[6];
+extern void StartNmrpClient(void);
+
 #define NMRP_HDR_LEN (sizeof(nmrp_t) - sizeof(NMRP_OPT))
 #define MIN_ETHER_NMRP_LEN (sizeof(Ethernet_t) + NMRP_HDR_LEN)
+#endif
 
 #if defined(CFG_ATHRS26_PHY) && defined(CFG_ATHRHDR_EN)
 typedef enum { BOOTP, RARP, ARP, TFTP, DHCP, PING, DNS, NFS, CDP, NETCONS, SNTP, ATHRHDR, NMRP } proto_t;

@@ -35,6 +35,10 @@
 #include <environment.h>
 #include <asm/byteorder.h>
 
+#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+#include <net.h>
+#endif
+
 #if defined(CONFIG_OF_LIBFDT)
 #include <fdt.h>
 #include <libfdt.h>
@@ -48,6 +52,10 @@ DECLARE_GLOBAL_DATA_PTR;
 
 /*cmd_boot.c*/
 extern int do_reset (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[]);
+
+#if defined(CONFIG_AR7100) || defined(CONFIG_AR7240)
+extern void mips_cache_flush(void);
+#endif
 
 #if defined(CONFIG_TIMESTAMP) || defined(CONFIG_CMD_DATE)
 #include <rtc.h>
@@ -149,7 +157,6 @@ image_header_t header;
 
 ulong load_addr = CFG_LOAD_ADDR;		/* Default Load Address */
 
-#define CONFIG_LZMA 1
 
 int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
@@ -400,7 +407,7 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 	case IH_COMP_LZMA:
 		printf ("   Uncompressing %s ... ", name);
 #ifdef CONFIG_HW29763654P16P128
-		i = lzma_unzip((char *)data,len,(char*)ntohl(hdr->ih_load));
+		i = lzma_unzip((unsigned char *)data, len, (unsigned char *)ntohl(hdr->ih_load));
 		if (i == 0)
 #else
 		i = lzma_inflate ((unsigned char *)data, len, (unsigned char*)ntohl(hdr->ih_load), &unc_len);

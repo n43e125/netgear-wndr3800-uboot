@@ -10,7 +10,7 @@
 #include "ag7100.h"
 #include "ag7100_phy.h"
 
-#if (CONFIG_COMMANDS & CFG_CMD_MII)
+#if defined(CONFIG_CMD_MII)
 #include <miiphy.h>
 #endif
 char *mii_str[2][4] = {
@@ -456,8 +456,6 @@ static void ag7100_halt(struct eth_device *dev)
 unsigned char *
 ag7100_mac_addr_loc(void)
 {
-	extern flash_info_t flash_info[];
-
 #ifdef BOARDCAL
     /*
     ** BOARDCAL environmental variable has the address of the cal sector
@@ -466,6 +464,8 @@ ag7100_mac_addr_loc(void)
     return ((unsigned char *)BOARDCAL);
     
 #else
+	extern flash_info_t flash_info[];
+
 	/* MAC address is store in the 2nd 4k of last sector */
 	return ((unsigned char *)
 		(KSEG1ADDR(AR7100_SPI_BASE) + (4 * 1024) +
@@ -597,7 +597,7 @@ int ag7100_enet_initialize(bd_t * bis)
 #if defined(CFG_ATHRS26_PHY) && defined(CFG_ATHRHDR_EN)
     athrs26_reg_dev(dev[i]);
 #endif
-#if (CONFIG_COMMANDS & CFG_CMD_MII)
+#if defined(CONFIG_CMD_MII)
     miiphy_register(dev[i]->name, ag7100_miiphy_read, ag7100_miiphy_write);
 #endif
         /*
@@ -668,7 +668,7 @@ int ag7100_enet_initialize(bd_t * bis)
     return 1;
 }
 
-#if (CONFIG_COMMANDS & CFG_CMD_MII)
+#if defined(CONFIG_CMD_MII)
 int ag7100_miiphy_read(char *devname, unsigned char phaddr,
 	       unsigned char reg, unsigned short *value)
 {
@@ -743,5 +743,5 @@ U_BOOT_CMD(
     );
 #endif
 
-#endif		/* CONFIG_COMMANDS & CFG_CMD_MII */
+#endif		/* CONFIG_CMD_MII */
 

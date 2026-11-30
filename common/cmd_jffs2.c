@@ -94,12 +94,15 @@
 #include <linux/list.h>
 #include <linux/ctype.h>
 
+#ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
+#include <net.h>
+#endif
+
 #if defined(CONFIG_CMD_JFFS2)
 
 #include <cramfs/cramfs_fs.h>
 
-# ToDo: Check the name of the configuration 
-#if (CONFIG_FS_SQUASHFS)
+#if defined(CONFIG_FS_SQUASHFS)
 #include <squashfs/squashfs_fs.h>
 #endif
 
@@ -181,7 +184,7 @@ extern int cramfs_ls (struct part_info *info, char *filename);
 extern int cramfs_info (struct part_info *info);
 
 
-#if (CONFIG_FS & CFG_FS_SQUASHFS)
+#if defined(CONFIG_FS_SQUASHFS)
 extern int squashfs_check(struct part_info *info);
 extern int squashfs_load (char *loadoffset, struct part_info *info, char *filename);
 extern int squashfs_ls (struct part_info *info, char *filename);
@@ -1895,7 +1898,7 @@ int do_jffs2_fsload(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 			printf("### %s loading '%s' to 0x%lx\n", fsname, filename, offset);
 			size = cramfs_load ((char *) offset, part, filename);
 		}
-#if (CONFIG_FS & CFG_FS_SQUASHFS)
+#if defined(CONFIG_FS_SQUASHFS)
 		else if (squashfs_check(part))
 		{
 			fsname = "SQUASHFS";
@@ -1957,7 +1960,7 @@ int do_jffs2_ls(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 		if (cramfs_check(part)) {
 			ret = cramfs_ls (part, filename);
 		}
-#if (CONFIG_FS & CFG_FS_SQUASHFS)
+#if defined(CONFIG_FS_SQUASHFS)
 		else if(squashfs_check(part))
 		{
 			ret = squashfs_ls (part, filename);
@@ -2000,7 +2003,7 @@ int do_jffs2_fsinfo(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 			printf("### filesystem type is %s\n", fsname);
 			ret = cramfs_info (part);
 		}
-#if (CONFIG_FS & CFG_FS_SQUASHFS)
+#if defined(CONFIG_FS_SQUASHFS)
 		else if(squashfs_check(part))
 		{
 			fsname = "SQUASHFS";
