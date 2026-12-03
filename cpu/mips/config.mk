@@ -20,8 +20,7 @@
 # Foundation, Inc., 59 Temple Place, Suite 330, Boston,
 # MA 02111-1307 USA
 #
-v=$(shell \
-$(CROSS_COMPILE)as --version|grep "GNU assembler"|awk '{print $$3}'|awk -F . '{print $$2}')
+v=$(shell $(AS) --version |grep "GNU assembler" |cut -d. -f2)
 #MIPSFLAGS=$(shell \
 if [ "$v" -lt "14" ]; then \
 	echo "-mcpu=4kc"; \
@@ -32,9 +31,11 @@ fi)
 ifneq (,$(findstring 4KCle,$(CROSS_COMPILE)))
 ENDIANNESS = -EL
 #else
+# mips-linux-gcc 3.4.4 does not support -EB option.
 #ENDIANNESS = -EB
 endif
 
-MIPSFLAGS += $(ENDIANNESS) -mabicalls -march=mips32r2
+# '-mabicalls' removed from v1.3.0.
+MIPSFLAGS += $(ENDIANNESS) -march=mips32r2
 
 PLATFORM_CPPFLAGS += $(MIPSFLAGS)

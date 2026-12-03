@@ -29,7 +29,7 @@
 #include <command.h>
 
 #ifndef COMPRESSED_UBOOT
-#if (CONFIG_COMMANDS & CFG_CMD_MII)
+#if defined(CONFIG_CMD_MII)
 #include <miiphy.h>
 
 extern flash_info_t flash_info[];	/* info for FLASH chips */
@@ -115,9 +115,11 @@ int do_mii (cmd_tbl_t * cmdtp, int flag, int argc, char *argv[])
 					"OUI = 0x%04X, "
 					"Model = 0x%02X, "
 					"Rev = 0x%02X, "
-					"%3dbaseT, %s\n",
+					"%3dbase%s, %s\n",
 					j, oui, model, rev,
 					miiphy_speed (devname, j),
+					miiphy_is_1000base_x (devname, j)
+						? "X" : "T",
 					(miiphy_duplex (devname, j) == FULL)
 						? "FDX" : "HDX");
 			}
@@ -441,7 +443,7 @@ int do_mii (cmd_tbl_t * cmdtp, int flag, int argc, char *argv[])
 	int		rcode = 0;
 	char		*devname;
 
-#ifdef CONFIG_8xx
+#if defined(CONFIG_8xx) || defined(CONFIG_MCF532x)
 	mii_init ();
 #endif
 
@@ -499,9 +501,11 @@ int do_mii (cmd_tbl_t * cmdtp, int flag, int argc, char *argv[])
 					"OUI = 0x%04X, "
 					"Model = 0x%02X, "
 					"Rev = 0x%02X, "
-					"%3dbaseT, %s\n",
+					"%3dbase%s, %s\n",
 					j, oui, model, rev,
 					miiphy_speed (devname, j),
+					miiphy_is_1000base_x (devname, j)
+						? "X" : "T",
 					(miiphy_duplex (devname, j) == FULL)
 						? "FDX" : "HDX");
 			}
@@ -695,6 +699,7 @@ int set_board_data(int offset, int len, u8 *buf)
 	memcpy(sectorBuff + offset, buf, len);
 	flash_erase(flash_info, CAL_SECTOR, CAL_SECTOR);
 	write_buff(flash_info, sectorBuff, BOARDCAL, CFG_FLASH_SECTOR_SIZE);
+	return 0;
 }
 
 #if defined(LAN_MAC_OFFSET) && defined(WAN_MAC_OFFSET) && defined(WLAN_MAC_OFFSET) && (defined(CONFIG_WNDR3700U) || defined(CONFIG_WNDR3700V1H2) || defined(CONFIG_WNDR3700V3) || defined(CONFIG_HW29763654P16P128))
@@ -770,7 +775,7 @@ U_BOOT_CMD(
     "                               <address> should be the format as 00:03:7F:EF:77:87\n"
 );
 
-void do_wndr3700_macshow()
+int do_wndr3700_macshow(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
     unsigned char mac[CFG_FLASH_SECTOR_SIZE];
 
@@ -778,6 +783,7 @@ void do_wndr3700_macshow()
     printf("lan mac: %02x:%02x:%02x:%02x:%02x:%02x\n",mac[LAN_MAC_OFFSET],mac[LAN_MAC_OFFSET+1],mac[LAN_MAC_OFFSET+2],mac[LAN_MAC_OFFSET+3],mac[LAN_MAC_OFFSET+4],mac[LAN_MAC_OFFSET+5]);
     printf("wan mac: %02x:%02x:%02x:%02x:%02x:%02x\n",mac[WAN_MAC_OFFSET],mac[WAN_MAC_OFFSET+1],mac[WAN_MAC_OFFSET+2],mac[WAN_MAC_OFFSET+3],mac[WAN_MAC_OFFSET+4],mac[WAN_MAC_OFFSET+5]);
     printf("wlan5g mac: %02x:%02x:%02x:%02x:%02x:%02x\n",mac[WLAN_MAC_OFFSET],mac[WLAN_MAC_OFFSET+1],mac[WLAN_MAC_OFFSET+2],mac[WLAN_MAC_OFFSET+3],mac[WLAN_MAC_OFFSET+4],mac[WLAN_MAC_OFFSET+5]);
+    return 0;
 }
 
 U_BOOT_CMD(
@@ -977,7 +983,6 @@ int set_region(u16 host_region_number)
 {
 	char sectorBuff[CFG_FLASH_SECTOR_SIZE];
 
-	int rn_len = 0, i = 0;
 	/* Always save region number as network order */
 	u16 region_number = htons(host_region_number);
 
@@ -1008,7 +1013,7 @@ int set_region(u16 host_region_number)
 int do_rnset(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
 	char rn[REGION_NUMBER_LENGTH] = {0};
-	unsigned short region;
+	unsigned short region = 0;
 
 	int rn_len = 0, i = 0;
 
@@ -1057,13 +1062,13 @@ U_BOOT_CMD(
 	" For instance: rnset 01\n"
 );
 
-void do_rnshow()
+int do_rnshow(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
 	u16 rn;
 
 	memcpy(&rn, (void *)(BOARDCAL + REGION_NUMBER_OFFSET), sizeof(rn));
 	printf("region on board: 0x%04x\n", rn);
-
+	return 0;
 }
 
 U_BOOT_CMD(
@@ -1386,5 +1391,5 @@ U_BOOT_CMD(
 
 #endif /* BOARDCAL */
 
-#endif /* CFG_CMD_MII */
+#endif /* CONFIG_CMD_MII */
 #endif /* #ifndef COMPRESSED_UBOOT */

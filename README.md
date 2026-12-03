@@ -4,8 +4,8 @@ A playground for U-Boot on the Netgear WNDR3800 router.
 
 | | |
 | --- | --- |
-| **Version** | 1.1.5 |
-| **Binary** | Merge Netgear changes to U-Boot 1.1.5. |
+| **Version** | 1.3.0 |
+| **Binary** | U-Boot 1.3.0 with Netgear-specific changes merged.<br>Converted Netgear's `CFG_CMD_XXX` definitions to the upstream U-Boot 1.3.0 format.<br>Fixed several compiler warnings in Netgear-specific code. |
 
 ## Contents
 
@@ -79,61 +79,64 @@ The repository also includes the prebuilt image, `netgear-wndr3800-uboot.bin`, a
 
 If a working U-Boot is available, it can be used to flash the new image. The following is an example session; it assumes the router is `192.168.1.1` and the TFTP server is `192.168.1.2`:
 
-```text
-ar7100> setenv ipaddr 192.168.1.1
-ar7100> setenv serverip 192.168.1.2
-ar7100> ping ${serverip}
+<pre><code>ar7100> <strong>setenv ipaddr 192.168.1.1</strong>
+ar7100> <strong>setenv serverip 192.168.1.2</strong>
+ar7100> <strong>ping ${serverip}</strong>
 Trying eth0
 : unit 0 phy is up...RGMii 1000Mbps full duplex
 #259:ag7100_set_mac_from_link
-: pll reg 0x18050010: 0x11110000
+: pll reg 0x18050010: 0x11110000  
 : cfg_1: 0x1ff0000
 : cfg_2: 0x3ff
 : cfg_3: 0x8001ff
 : cfg_4: 0xffff
 : cfg_5: 0x2fffef
-: done cfg2 0x7215 ifctl 0x40605060 miictrl 0x22
+: done cfg2 0x7215 ifctl 0x40605060 miictrl 0x22 
 Using eth0 device
+checksum bad
+checksum bad
 host 192.168.1.2 is alive
-ar7100> tftp 0x80060000 netgear-wndr3800-uboot.bin
+ar7100> <strong>tftp 0x80060000 netgear-wndr3800-uboot.bin</strong>
 Trying eth0
 : unit 0 phy is up...RGMii 1000Mbps full duplex
 #259:ag7100_set_mac_from_link
-: pll reg 0x18050010: 0x11110000
+: pll reg 0x18050010: 0x11110000  
 : cfg_1: 0x1ff0000
 : cfg_2: 0x3ff
 : cfg_3: 0x8001ff
 : cfg_4: 0xffff
 : cfg_5: 0x2fffef
-: done cfg2 0x7215 ifctl 0x40605060 miictrl 0x22
+: done cfg2 0x7215 ifctl 0x40605060 miictrl 0x22 
 Using eth0 device
 TFTP from server 192.168.1.2; our IP address is 192.168.1.1
 Filename 'netgear-wndr3800-uboot.bin'.
 Load address: 0x80060000
-Loading: #################################################################
+Loading: #######################
 done
 Bytes transferred = 327680 (50000 hex)
-ar7100> erase 0xbf000000 +50000
-Erase Flash from 0xbf000000 to 0xbf04ffff in Bank # 1
+ar7100> <strong>erase 0xbf000000 +50000</strong>
+Erase Flash from 0xbf000000 to 0xbf04ffff in Bank # 1 
 First 0x0 last 0x4 sector size 0x10000
    4
 Erased 5 sectors
-ar7100> cp.b 0x80060000 0xbf000000 0x50000
+ar7100> <strong>cp.b 0x80060000 0xbf000000 0x50000</strong>
 Copy to Flash... write addr: bf000000
 done
-ar7100> reset
-```
+ar7100> <strong>reset</strong>
+
+Resetting...
+</code></pre>
 
 ## Boot log
 
 ```text
-U-Boot 1.1.5-g11451fbe (Nov 26 2026 - 22:27:50)
+U-Boot 1.3.0-g47efe2bf (Dec  3 2026 - 22:50:45)
 
 DNI HW ID: 29763654 flash 16MB RAM 128MB (ar7100) U-boot dni25 V0.1
 DRAM:  b8050000: 0xc0140180
 128 MB
 Top of RAM usable for U-Boot at: 88000000
-Reserving 265k for U-Boot at: 87fbc000
+Reserving 266k for U-Boot at: 87fbc000
 Reserving 192k for malloc() at: 87f8c000
 Reserving 44 Bytes for Board Info at: 87f8bfd4
 Reserving 36 Bytes for Global Data at: 87f8bfb0
@@ -150,14 +153,14 @@ Net:   ag7100_enet_initialize...
 CHH:mac: 0 if: 2
 CHH:mac:verify: 0 if: 00000002
 : cfg1 0xf cfg2 0x7014
-in rtl8366s_phy_setup mac=-1476803788
+in rtl8366s_phy_setup mac=0
 after rtl8366s_initChip ret=0
 eth0: 04:a1:51:b7:67:7b
 eth0 up
 CHH:mac: 1 if: 1
 CHH:mac:verify: 1 if: 00000001
 : cfg1 0xf cfg2 0x7014
-in rtl8366s_phy_setup mac=-1476803308
+in rtl8366s_phy_setup mac=1
 eth1: 04:a1:51:b7:67:7c
 eth1 up
 eth0, eth1
@@ -177,5 +180,5 @@ Retry count exceeded; boot the image as usual
 
  nmrp server is stopped or failed !
 Hit any key to stop autoboot:  0 
-ar7100>
+ar7100> 
 ```

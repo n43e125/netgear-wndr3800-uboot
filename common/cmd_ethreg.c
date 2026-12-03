@@ -28,7 +28,7 @@
 #include <common.h>
 #include <command.h>
 
-#if (CONFIG_COMMANDS & CFG_CMD_ETHREG)
+#if defined(CONFIG_CMD_ETHREG)
 
 /*-----------------------------------------------------------------------
  * Definitions

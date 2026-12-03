@@ -15,7 +15,7 @@
 #include <malloc.h>
 #include <watchdog.h>
 
-#if (CONFIG_FS & CFG_FS_SQUASHFS)
+#if defined(CONFIG_FS_SQUASHFS)
 
 #ifdef CONFIG_SQUASHFS_LZMA
 #include "LzmaDecode.h"
@@ -121,4 +121,4 @@ int squashfs_uncompress_exit (void)
 	return 0;
 }
 
-#endif /* CFG_FS_SQUASHFS */
+#endif /* CONFIG_FS_SQUASHFS */

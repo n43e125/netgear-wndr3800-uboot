@@ -31,7 +31,7 @@
 #include <config.h>
 #include <ar7240_soc.h>
 
-#if (CONFIG_COMMANDS & CFG_CMD_PLL)
+#if (ONFIG_CMD_PLL)
 
 /*-----------------------------------------------------------------------
  * Definitions

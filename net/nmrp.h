@@ -3,6 +3,19 @@
  */
 
 extern void NmrpConfig(void);
+extern void NmrpStart(void);
+extern void NmrpSend(void);
+#ifdef CFG_NMRP
+extern void ResetBootup_usual(void);
+#endif
+#if defined(CFG_NMRP) && (defined(CFG_SINGLE_FIRMWARE) || \
+	defined(CONFIG_WNR1000V2) || defined(CONFIG_WNR612) || \
+	defined(CONFIG_WNR2200) || defined(CONFIG_WNR2000V3))
+extern void UpgradeFirmwareFromNmrpServer(void);
+#endif
+#if defined(CFG_NMRP) && defined(CFG_SINGLE_FIRMWARE)
+extern void UpgradeStringTableFromNmrpServer(int table_num);
+#endif
 
 extern void NmrpHandler(uchar * pkt, unsigned dest, unsigned src, unsigned type);
 extern int NmrpState;

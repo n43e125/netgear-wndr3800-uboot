@@ -128,12 +128,22 @@
 #define CONFIG_MEMSIZE_IN_BYTES
 #define CONFIG_PCI
 
+#include <config_cmd_default.h>
 /*-----------------------------------------------------------------------
  * Cache Configuration
  */
-#define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CFG_CMD_PCI   | CFG_CMD_MII | CFG_CMD_PING | \
-			               CFG_CMD_NET    | CFG_CMD_ENV   |	CMD_FLASH   | CFG_CMD_ELF  | \
-			               CFG_CMD_RUN    | CFG_CMD_ETHREG ))
+// #define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CONFIG_CMD_PCI   | CONFIG_CMD_MII | CONFIG_CMD_PING | \
+// 			               CONFIG_CMD_NET    | CONFIG_CMD_ENV   |	CONFIG_CMD_FLASH   | CONFIG_CMD_ELF  | \
+// 			               CONFIG_CMD_RUN    | CONFIG_CMD_ETHREG ))
+// #define CONFIG_CMD_DFL    CONFIG_CMD_DFL is replaced by defines from include/config_cmd_default.h
+#define CONFIG_CMD_PCI
+#define CONFIG_CMD_MII
+#define CONFIG_CMD_PING
+#define CONFIG_CMD_NET
+#define CONFIG_CMD_ENV
+#define CONFIG_CMD_FLASH
+#define CONFIG_CMD_RUN
+#define CONFIG_CMD_ETHREG
 
 
 #define CONFIG_IPADDR   192.168.1.10
@@ -168,6 +178,6 @@
 /* For Kite, only PCI-e interface is valid */
 #define AR7240_ART_PCICFG_OFFSET        3
 
-#include <cmd_confdefs.h>
+
 
 #endif	/* __CONFIG_H */

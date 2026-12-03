@@ -32,5 +32,6 @@
 #endif
 
 extern int lzma_inflate(unsigned char *source, int s_len, unsigned char *dest, int *d_len);
+extern int lzma_unzip(unsigned char *inputstream, unsigned int inputlength, unsigned char *outstream);
 
 #endif /*__LZMA_WRAPPER_H__*/

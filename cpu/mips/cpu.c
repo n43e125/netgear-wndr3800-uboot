@@ -36,6 +36,8 @@
 #include <ar7240_soc.h>
 #endif
 
+extern void dcache_flush_range(ulong start, ulong end);
+
 int do_reset(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
 #if defined(CONFIG_INCA_IP)
@@ -81,10 +83,9 @@ int do_reset(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 	return 0;
 }
 
-void flush_cache (ulong start_addr, ulong size)
+void flush_cache(ulong start_addr, ulong size)
 {
 	u32 end, a;
-    int i;
 
     a = start_addr & ~(CFG_CACHELINE_SIZE - 1);
     size = (size + CFG_CACHELINE_SIZE - 1) & ~(CFG_CACHELINE_SIZE - 1);
@@ -93,7 +94,8 @@ void flush_cache (ulong start_addr, ulong size)
     dcache_flush_range(a, end);
 }
 
-void write_one_tlb( int index, u32 pagemask, u32 hi, u32 low0, u32 low1 ){
+void write_one_tlb(int index, u32 pagemask, u32 hi, u32 low0, u32 low1)
+{
 	write_32bit_cp0_register(CP0_ENTRYLO0, low0);
 	write_32bit_cp0_register(CP0_PAGEMASK, pagemask);
 	write_32bit_cp0_register(CP0_ENTRYLO1, low1);

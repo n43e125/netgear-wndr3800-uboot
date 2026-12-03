@@ -62,6 +62,11 @@ static ulong mem_malloc_start;
 static ulong mem_malloc_end;
 static ulong mem_malloc_brk;
 
+/*
+ * mips_io_port_base is the begin of the address space to which x86 style
+ * I/O ports are mapped.
+ */
+unsigned long mips_io_port_base = -1;
 #ifdef FIRMWARE_RECOVER_FROM_TFTP_SERVER
 static int factory_default = 0;
 extern ulong timeStart;
@@ -69,6 +74,8 @@ extern ulong timeDelta;
 
 extern thand_f *timeHandler;
 
+#if defined(CONFIG_WNR1000V2) || defined(CONFIG_WNR612) || \
+    defined(CONFIG_WNR2200) || defined(CONFIG_WNR2000V3)
 uint32_t GetMagicNumberOfBoard(void)
 {
 #if defined(CONFIG_WNR1000V2)
@@ -81,6 +88,7 @@ uint32_t GetMagicNumberOfBoard(void)
 	return get_magic_number_of_wnr2000v3();
 #endif
 }
+#endif
 
 #if defined(CONFIG_WNDR3700U)||defined(CONFIG_WNR1000V2)||defined(CONFIG_WNR1100)
 /*return value 0:not pressed, 1:pressed*/
@@ -145,7 +153,7 @@ void test_led(int ledstat)
 }
 #endif
 
-void start_tftp_recovery_mode()
+void start_tftp_recovery_mode(void)
 {
 #if defined(CONFIG_WNDR3700U)||defined(CONFIG_WNR1000V2)||defined(CONFIG_WNR1100)
     power_led(0);
@@ -527,18 +535,18 @@ void board_init_r (gd_t *id, ulong dest_addr)
 	if ((s = getenv ("loadaddr")) != NULL) {
 		load_addr = simple_strtoul (s, NULL, 16);
 	}
-#if (CONFIG_COMMANDS & CFG_CMD_NET)
+#if defined(CONFIG_CMD_NET)
 	if ((s = getenv ("bootfile")) != NULL) {
 		copy_filename (BootFile, s, sizeof (BootFile));
 	}
-#endif	/* CFG_CMD_NET */
+#endif
 
 #if defined(CONFIG_MISC_INIT_R)
 	/* miscellaneous platform dependent initialisations */
 	misc_init_r ();
 #endif
 
-#if (CONFIG_COMMANDS & CFG_CMD_NET)
+#if defined(CONFIG_CMD_NET)
 #if defined(CONFIG_NET_MULTI)
 	puts ("Net:   ");
 #endif

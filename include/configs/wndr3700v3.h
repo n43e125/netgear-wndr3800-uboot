@@ -51,8 +51,7 @@
 /********************/
 /* squashfs &lzma   */
 /********************/
-#define CONFIG_FS		1
-#define CFG_FS_SQUASHFS	1
+#define CONFIG_FS_SQUASHFS
 #define CONFIG_SQUASHFS_LZMA
 #define CONFIG_LZMA
 
@@ -302,12 +301,29 @@
 #define CONFIG_MEMSIZE_IN_BYTES
 #define CONFIG_PCI 1
 
+#include <config_cmd_default.h>
 /*-----------------------------------------------------------------------
  * Cache Configuration
  */
-#define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CFG_CMD_DHCP | CFG_CMD_ELF | CFG_CMD_PCI |\
-	CFG_CMD_MII | CFG_CMD_PING | CFG_CMD_NET | CFG_CMD_JFFS2 | CFG_CMD_ENV | CFG_CMD_PLL| \
-	CFG_CMD_FLASH | CFG_CMD_LOADS | CFG_CMD_RUN | CFG_CMD_LOADB | CFG_CMD_ELF | CFG_CMD_ETHREG))
+// #define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CONFIG_CMD_DHCP | CONFIG_CMD_ELF | CONFIG_CMD_PCI |\
+// 	CONFIG_CMD_MII | CONFIG_CMD_PING | CONFIG_CMD_NET | CONFIG_CMD_JFFS2 | CONFIG_CMD_ENV | CONFIG_CMD_PLL| \
+// 	CONFIG_CMD_FLASH | CONFIG_CMD_LOADS | CONFIG_CMD_RUN | CONFIG_CMD_LOADB | CONFIG_CMD_ELF | CONFIG_CMD_ETHREG))
+// #define CONFIG_CMD_DFL    CONFIG_CMD_DFL is replaced by defines from include/config_cmd_default.h
+#define CONFIG_CMD_DHCP
+#define CONFIG_CMD_ELF
+#define CONFIG_CMD_PCI
+#define CONFIG_CMD_MII
+#define CONFIG_CMD_PING
+#define CONFIG_CMD_NET
+#define CONFIG_CMD_JFFS2
+#define CONFIG_CMD_ENV
+#define CONFIG_CMD_PLL
+#define CONFIG_CMD_FLASH
+#define CONFIG_CMD_LOADS
+#define CONFIG_CMD_RUN
+#define CONFIG_CMD_LOADB
+#define CONFIG_CMD_ETHREG
+
 
 #define CONFIG_IPADDR   192.168.1.1
 #define CONFIG_SERVERIP 192.168.1.10
@@ -345,7 +361,7 @@
 /* For Merlin, both PCI, PCI-E interfaces are valid */
 #define AR7240_ART_PCICFG_OFFSET        12
 
-#include <cmd_confdefs.h>
+
 
 /*12(lan/wan) + 6 (wlan5g) + 8(wpspin)=26 0x1a */
 #define SERIAL_NUMBER_OFFSET		0x1a

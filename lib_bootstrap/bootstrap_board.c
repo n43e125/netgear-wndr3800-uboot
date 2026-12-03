@@ -48,7 +48,7 @@ DECLARE_GLOBAL_DATA_PTR;
 
 #undef DEBUG
 
-#if (CONFIG_COMMANDS & CFG_CMD_NAND)
+#if defined(CONFIG_CMD_NAND)
 extern unsigned long nand_init(void);
 #endif
 

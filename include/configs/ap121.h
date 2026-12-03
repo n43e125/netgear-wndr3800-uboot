@@ -264,18 +264,43 @@
 #	define ATH_NO_PCI_INIT
 #endif /* #ifndef COMPRESSED_UBOOT */
 
+#include <config_cmd_default.h>
 /*-----------------------------------------------------------------------
  * Cache Configuration
  */
 #ifndef COMPRESSED_UBOOT
-#define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CFG_CMD_DHCP | CFG_CMD_ELF | CFG_CMD_PCI |	\
-	CFG_CMD_MII | CFG_CMD_PING | CFG_CMD_NET | CFG_CMD_JFFS2 | CFG_CMD_ENV |	\
-	CFG_CMD_FLASH | CFG_CMD_LOADS | CFG_CMD_RUN | CFG_CMD_LOADB | CFG_CMD_ELF | CFG_CMD_ETHREG ))
+// #define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CONFIG_CMD_DHCP | CONFIG_CMD_ELF | CONFIG_CMD_PCI |	\
+// 	CONFIG_CMD_MII | CONFIG_CMD_PING | CONFIG_CMD_NET | CONFIG_CMD_JFFS2 | CONFIG_CMD_ENV |	\
+// 	CONFIG_CMD_FLASH | CONFIG_CMD_LOADS | CONFIG_CMD_RUN | CONFIG_CMD_LOADB | CONFIG_CMD_ELF | CONFIG_CMD_ETHREG ))
+// #define CONFIG_CMD_DFL    CONFIG_CMD_DFL is replaced by defines from include/config_cmd_default.h
+#define CONFIG_CMD_DHCP
+#define CONFIG_CMD_ELF
+#define CONFIG_CMD_PCI
+#define CONFIG_CMD_MII
+#define CONFIG_CMD_PING
+#define CONFIG_CMD_NET
+#define CONFIG_CMD_JFFS2
+#define CONFIG_CMD_ENV
+#define CONFIG_CMD_FLASH
+#define CONFIG_CMD_LOADS
+#define CONFIG_CMD_RUN
+#define CONFIG_CMD_LOADB
+#define CONFIG_CMD_ETHREG
 #elif defined(VXWORKS_UBOOT)
-#define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CFG_CMD_PING | CFG_CMD_NET | CFG_CMD_MII | CFG_CMD_ELF))
+// #define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CONFIG_CMD_PING | CONFIG_CMD_NET | CONFIG_CMD_MII | CONFIG_CMD_ELF))
+// #define CONFIG_CMD_DFL    CONFIG_CMD_DFL is replaced by defines from include/config_cmd_default.h
+#define CONFIG_CMD_PING
+#define CONFIG_CMD_NET
+#define CONFIG_CMD_MII
+#define CONFIG_CMD_ELF
 #else
-#define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CFG_CMD_PING | CFG_CMD_NET | CFG_CMD_MII))
+// #define CONFIG_COMMANDS	(( CONFIG_CMD_DFL | CONFIG_CMD_PING | CONFIG_CMD_NET | CONFIG_CMD_MII))
+// #define CONFIG_CMD_DFL    CONFIG_CMD_DFL is replaced by defines from include/config_cmd_default.h
+#define CONFIG_CMD_PING
+#define CONFIG_CMD_NET
+#define CONFIG_CMD_MII
 #endif /* #ifndef COMPRESSED_UBOOT */
+
 
 #define CFG_ATHRS26_PHY  1
 
@@ -323,7 +348,7 @@
 
 
 
-#include <cmd_confdefs.h>
+
 
 #endif	/* __CONFIG_H */
 

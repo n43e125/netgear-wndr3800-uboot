@@ -42,7 +42,7 @@ U_BOOT_CMD(
 	NULL
 );
 
-#if (CONFIG_COMMANDS & CFG_CMD_ECHO)
+#if defined(CONFIG_CMD_ECHO)
 
 int
 do_echo (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
@@ -76,7 +76,7 @@ U_BOOT_CMD(
 	"    - echo args to console; \\c suppresses newline\n"
 );
 
-#endif	/*  CFG_CMD_ECHO */
+#endif
 
 #ifndef COMPRESSED_UBOOT
 #ifdef CFG_HUSH_PARSER
@@ -411,7 +411,7 @@ void install_auto_complete(void)
 {
 	install_auto_complete_handler("printenv", var_complete);
 	install_auto_complete_handler("setenv", var_complete);
-#if (CONFIG_COMMANDS & CFG_CMD_RUN)
+#if defined(CONFIG_CMD_RUN)
 	install_auto_complete_handler("run", var_complete);
 #endif
 }
@@ -671,24 +671,26 @@ typedef struct{
     unsigned char wps_pin[9];
     unsigned char sn[SERIAL_NUMBER_LENGTH +1];
 }dni_info_t;
-void do_dnishow()
+int do_dnishow(cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
 {
-	dni_info_t *dni_info;
+	dni_info_t dni_data;
+	dni_info_t *dni_info = &dni_data;
 
-	memset(dni_info,0,sizeof(dni_info_t));
+	memset(dni_info, 0, sizeof(*dni_info));
 	memcpy(dni_info, (void *)BOARDCAL, 18);
 
 	memcpy(dni_info->wps_pin, (void *)(BOARDCAL + WPSPIN_OFFSET),8);
-	dni_info->wps_pin[9]='\0';
+	dni_info->wps_pin[8] = '\0';
 
 	memcpy(dni_info->sn, (void *)(BOARDCAL + SERIAL_NUMBER_OFFSET),SERIAL_NUMBER_LENGTH);
-	dni_info->sn[SERIAL_NUMBER_LENGTH +1]='\0';
+	dni_info->sn[SERIAL_NUMBER_LENGTH] = '\0';
 
 	printf("eth0   mac: %02x:%02x:%02x:%02x:%02x:%02x\n",dni_info->eth0_mac[0],dni_info->eth0_mac[1],dni_info->eth0_mac[2],dni_info->eth0_mac[3],dni_info->eth0_mac[4],dni_info->eth0_mac[5]);
 	printf("eth1   mac: %02x:%02x:%02x:%02x:%02x:%02x\n",dni_info->eth1_mac[0],dni_info->eth1_mac[1],dni_info->eth1_mac[2],dni_info->eth1_mac[3],dni_info->eth1_mac[4],dni_info->eth1_mac[5]);
 	printf("wlan5g mac: %02x:%02x:%02x:%02x:%02x:%02x\n",dni_info->ath1_mac[0],dni_info->ath1_mac[1],dni_info->ath1_mac[2],dni_info->ath1_mac[3],dni_info->ath1_mac[4],dni_info->ath1_mac[5]);
 	printf("wpspin    : %s\n",dni_info->wps_pin);
 	printf("sn	  : %s\n",dni_info->sn);
+	return 0;
 }
 
 U_BOOT_CMD(
