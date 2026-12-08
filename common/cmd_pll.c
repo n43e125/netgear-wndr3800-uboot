@@ -31,8 +31,6 @@
 #include <config.h>
 #include <ar7240_soc.h>
 
-#if (ONFIG_CMD_PLL)
-
 /*-----------------------------------------------------------------------
  * Definitions
  */
@@ -199,5 +197,3 @@ U_BOOT_CMD(
 	"pll    - Set to change CPU/AHB/DDR speeds\n",
 	"<value>  - string pll_300_300_150\n"
 );
-
-#endif	/* CFG_CMD_SPI */

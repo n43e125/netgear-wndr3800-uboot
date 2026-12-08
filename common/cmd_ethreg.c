@@ -28,8 +28,6 @@
 #include <common.h>
 #include <command.h>
 
-#if defined(CONFIG_CMD_ETHREG)
-
 /*-----------------------------------------------------------------------
  * Definitions
  */
@@ -134,5 +132,3 @@ U_BOOT_CMD(
 	"<reg>    - Register offset\n"
 	"<value>  - value to write\n"
 );
-
-#endif	/* CFG_CMD_SPI */

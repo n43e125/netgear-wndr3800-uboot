@@ -25,10 +25,9 @@ include $(TOPDIR)/config.mk
 
 LIB	= $(obj)lib$(CPU).a
 
-ifeq ($(COMRESSED_UBOOT),1)
-START	= start.o start_bootstrap.o
-else
 START	= start.o
+ifeq ($(COMPRESSED_UBOOT),1)
+START	+= start_bootstrap.o
 endif
 
 COBJS	= asc_serial.o au1x00_serial.o au1x00_eth.o au1x00_usb_ohci.o \

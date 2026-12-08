@@ -25,17 +25,34 @@ include $(TOPDIR)/config.mk
 
 LIB	= $(obj)libgeneric.a
 
-ifeq ($(COMPRESSED_UBOOT),1)
-COBJS   = crc32.o ctype.o display_options.o ldiv.o \
-		  string.o vsprintf.o LzmaWrapper.o LzmaDecode.o
-else
-COBJS	= bzlib.o bzlib_crctable.o bzlib_decompress.o \
-		  bzlib_randtable.o bzlib_huffman.o \
-		  crc32.o ctype.o display_options.o div64.o ldiv.o sha1.o \
-		  string.o vsprintf.o zlib.o LzmaDecode.o LzmaWrapper.o
+ifneq ($(COMPRESSED_UBOOT),1)
+COBJS-y += bzlib.o
+COBJS-y += bzlib_crctable.o
+COBJS-y += bzlib_decompress.o
+COBJS-y += bzlib_randtable.o
+COBJS-y += bzlib_huffman.o
 endif
+COBJS-y += crc32.o
+COBJS-y += ctype.o
+COBJS-y += display_options.o
+ifneq ($(COMPRESSED_UBOOT),1)
+COBJS-y += div64.o
+endif
+COBJS-y += ldiv.o
+ifneq ($(COMPRESSED_UBOOT),1)
+COBJS-y += sha1.o
+endif
+COBJS-y += string.o
+COBJS-y += vsprintf.o
+ifneq ($(COMPRESSED_UBOOT),1)
+COBJS-y += zlib.o
+endif
+COBJS-y += LzmaWrapper.o
+COBJS-y += LzmaDecode.o
+
 CFLAGS += -DCONFIG_LZMA=1
 
+COBJS	:= $(COBJS-y)
 SRCS 	:= $(COBJS:.o=.c)
 OBJS	:= $(addprefix $(obj),$(COBJS))
 

@@ -31,8 +31,6 @@
 #include <config.h>
 #include <ar7240_soc.h>
 
-#if defined(CONFIG_CMD_DDR)
-
 /*-----------------------------------------------------------------------
  * Definitions
  */
@@ -113,5 +111,3 @@ U_BOOT_CMD(
 	"<value>  - DDR CONFIG2\n"
 	"<value>  - EXT MOD\n"
 );
-
-#endif	/* CFG_CMD_SPI */

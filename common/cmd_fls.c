@@ -31,8 +31,6 @@
 #include <config.h>
 #include <ar7240_soc.h>
 
-#if defined(CONFIG_CMD_FLS)
-
 /*-----------------------------------------------------------------------
  * Definitions
  */
@@ -103,5 +101,3 @@ U_BOOT_CMD(
 	"<value>  - sector size\n"
 	"<value>  - flash size\n"
 );
-
-#endif	/* CFG_CMD_SPI */

@@ -23,25 +23,30 @@
 
 include $(TOPDIR)/config.mk
 
-LIB	= libsquashfs.a
+LIB	= $(obj)libsquashfs.a
 
 AOBJS	=
-COBJS	= squashfs.o uncompress.o
-OBJS	= $(AOBJS) $(COBJS)
+COBJS-y += squashfs.o
+COBJS-y += uncompress.o
 
-CFLAGS += -I../../lib_generic
+COBJS	:= $(COBJS-y)
+SRCS	:= $(AOBJS:.o=.S) $(COBJS:.o=.c)
+OBJS	:= $(addprefix $(obj),$(AOBJS) $(COBJS))
+
+CFLAGS += -I$(TOPDIR)/lib_generic
+CPPFLAGS += -I$(TOPDIR)/lib_generic
 
 all:	$(LIB) $(AOBJS)
 
-$(LIB):	.depend $(OBJS)
-	$(AR) crv $@ $(OBJS)
+$(LIB):	$(obj).depend $(OBJS)
+	$(AR) $(ARFLAGS) $@ $(OBJS)
 
 
 #########################################################################
 
-.depend:	Makefile $(AOBJS:.o=.S) $(COBJS:.o=.c)
-		$(CC) -M $(CFLAGS) $(AOBJS:.o=.S) $(COBJS:.o=.c) > $@
+# defines $(obj).depend target
+include $(SRCTREE)/rules.mk
 
-sinclude .depend
+sinclude $(obj).depend
 
 #########################################################################

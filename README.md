@@ -4,8 +4,8 @@ A playground for U-Boot on the Netgear WNDR3800 router.
 
 | | |
 | --- | --- |
-| **Version** | 1.3.0 |
-| **Binary** | U-Boot 1.3.0 with Netgear-specific changes merged.<br>Converted Netgear's `CFG_CMD_XXX` definitions to the upstream U-Boot 1.3.0 format.<br>Fixed several compiler warnings in Netgear-specific code. |
+| **Version** | 1.3.2 |
+| **Binary** | U-Boot 1.3.2 with Netgear-specific changes merged.<br>Adapt board/ar7100, cpu/mips, fs/squashfs Makefile style.<br>Adjust the object list of some Netgear modified Makefiles. |
 
 ## Contents
 
@@ -130,13 +130,13 @@ Resetting...
 ## Boot log
 
 ```text
-U-Boot 1.3.0-g47efe2bf (Dec  3 2026 - 22:50:45)
+U-Boot 1.3.2-g1dc9f201 (Dec  8 2026 - 22:23:51)
 
 DNI HW ID: 29763654 flash 16MB RAM 128MB (ar7100) U-boot dni25 V0.1
 DRAM:  b8050000: 0xc0140180
 128 MB
 Top of RAM usable for U-Boot at: 88000000
-Reserving 266k for U-Boot at: 87fbc000
+Reserving 261k for U-Boot at: 87fbc000
 Reserving 192k for malloc() at: 87f8c000
 Reserving 44 Bytes for Board Info at: 87f8bfd4
 Reserving 36 Bytes for Global Data at: 87f8bfb0

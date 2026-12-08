@@ -27,7 +27,6 @@
 #include <config.h>
 #include <ar7240_soc.h>
 
-#if defined(CONFIG_CMD_PLL)
 #ifdef CONFIG_WASP_SUPPORT
 #include <asm/addrspace.h>
 
@@ -199,5 +198,3 @@ U_BOOT_CMD(
 #endif
 );
 #endif /* CONFIG_WASP_SUPPORT */
-
-#endif	/* CFG_CMD_SPI */
