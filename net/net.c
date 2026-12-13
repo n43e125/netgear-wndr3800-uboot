@@ -1309,6 +1309,7 @@ NetReceive(volatile uchar * inpkt, int len)
 	ARP_t	*arp;
 	IPaddr_t tmp;
 	int	x;
+	int	ip_hlen;
 	uchar *pkt;
 #if defined(CFG_ATHRS26_PHY) && defined(CFG_ATHRHDR_EN)
         uint8_t type;
@@ -1596,10 +1597,14 @@ NetReceive(volatile uchar * inpkt, int len)
 		if ((ip->ip_hl_v & 0xf0) != 0x40) {
 			return;
 		}
+		ip_hlen = (ip->ip_hl_v & 0xf) * 4;
+		if (ip_hlen < IP_HDR_SIZE_NO_UDP || ip_hlen > len) {
+			return;
+		}
 		if (ip->ip_off & htons(0x1fff)) { /* Can't deal w/ fragments */
 			return;
 		}
-		if (!NetCksumOk((uchar *)ip, IP_HDR_SIZE_NO_UDP / 2)) {
+		if (!NetCksumOk((uchar *)ip, ip_hlen / 2)) {
 			puts ("checksum bad\n");
 			return;
 		}

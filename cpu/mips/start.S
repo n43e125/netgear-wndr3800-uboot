@@ -445,8 +445,8 @@ rel_start:
 #endif
 
 	/* Initialize caches...
-	 */
-	la      t9, simple_mips_cache_reset
+	 Changed back to official mips_cache_reset from simple_mips_cache_reset since 1.3.3 */
+	la      t9, mips_cache_reset
 	jalr    t9
 	nop
 

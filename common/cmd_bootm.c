@@ -258,20 +258,7 @@ int do_bootm (cmd_tbl_t *cmdtp, int flag, int argc, char *argv[])
     /*
      * Flush everything, restore caches for linux
      */
-    mips_cache_flush();
-#if defined(CONFIG_AP121) || defined(CONFIG_WNR1000V4) || defined(CONFIG_HW29763847P16P64) || defined(CONFIG_WASP)
-    mips_icache_flush_ix();
-#endif
-
-    /* XXX - this causes problems when booting from flash */
-    /* dcache_disable(); */
-#endif
-
-#if defined(CONFIG_AR7100) || defined(CONFIG_AR7240)
-    /*
-     * Flush everything, restore caches for linux
-     */
-    mips_cache_flush();
+    flush_cache(CFG_SDRAM_BASE, CFG_ICACHE_SIZE); // Changed from mips_cache_flush() since 1.3.3
 #if defined(CONFIG_AP121) || defined(CONFIG_WNR1000V4) || defined(CONFIG_HW29763847P16P64) || defined(CONFIG_WASP)
     mips_icache_flush_ix();
 #endif
