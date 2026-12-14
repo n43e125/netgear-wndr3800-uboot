@@ -38,7 +38,9 @@ COBJS-y += display_options.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += div64.o
 endif
+COBJS-y += lmb.o
 COBJS-y += ldiv.o
+COBJS-$(CONFIG_MD5) += md5.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += sha1.o
 endif

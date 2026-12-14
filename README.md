@@ -4,8 +4,8 @@ A playground for U-Boot on the Netgear WNDR3800 router.
 
 | | |
 | --- | --- |
-| **Version** | 1.3.2 |
-| **Binary** | U-Boot 1.3.2 with Netgear-specific changes merged.<br>Adapt board/ar7100, cpu/mips, fs/squashfs Makefile style.<br>Adjust the object list of some Netgear modified Makefiles. |
+| **Version** | 1.3.3 |
+| **Binary** | Rebased to U-Boot 1.3.3 with Netgear-specific changes merged.<br>move some board specific assembler into separate files.<br>Fixed net/net.c: validate IPv4 checksum using actual header length.<br>start.S Changed cache initialization back to mips_cache_reset.<br>cmd_bootm.c Changed the cache flush call in function do_bootm() for AR7100 and AR7240. |
 
 ## Contents
 
@@ -93,8 +93,6 @@ Trying eth0
 : cfg_5: 0x2fffef
 : done cfg2 0x7215 ifctl 0x40605060 miictrl 0x22 
 Using eth0 device
-checksum bad
-checksum bad
 host 192.168.1.2 is alive
 ar7100> <strong>tftp 0x80060000 netgear-wndr3800-uboot.bin</strong>
 Trying eth0
@@ -130,13 +128,13 @@ Resetting...
 ## Boot log
 
 ```text
-U-Boot 1.3.2-g1dc9f201 (Dec  8 2026 - 22:23:51)
+U-Boot 1.3.3-00002-gff16541b283 (Dec 13 2026 - 23:08:02)
 
 DNI HW ID: 29763654 flash 16MB RAM 128MB (ar7100) U-boot dni25 V0.1
 DRAM:  b8050000: 0xc0140180
 128 MB
 Top of RAM usable for U-Boot at: 88000000
-Reserving 261k for U-Boot at: 87fbc000
+Reserving 268k for U-Boot at: 87fbc000
 Reserving 192k for malloc() at: 87f8c000
 Reserving 44 Bytes for Board Info at: 87f8bfd4
 Reserving 36 Bytes for Global Data at: 87f8bfb0

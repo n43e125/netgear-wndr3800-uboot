@@ -34,16 +34,21 @@ COBJS-y += altera.o
 COBJS-y += bedbug.o
 endif
 COBJS-y += circbuf.o
+COBJS-$(CONFIG_CMD_AMBAPP) += cmd_ambapp.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += cmd_autoscript.o
 COBJS-$(CONFIG_CMD_BDI) += cmd_bdinfo.o
 COBJS-$(CONFIG_CMD_BEDBUG) += cmd_bedbug.o
 COBJS-$(CONFIG_CMD_BMP) += cmd_bmp.o
 endif
+COBJS-y += image.o
+COBJS-y += gunzip.o
 COBJS-y += cmd_boot.o
+COBJS-$(CONFIG_CMD_BOOTLDR) += cmd_bootldr.o
 COBJS-y += cmd_bootm.o
 COBJS-$(CONFIG_CMD_CACHE) += cmd_cache.o
 COBJS-$(CONFIG_CMD_CONSOLE) += cmd_console.o
+COBJS-$(CONFIG_CMD_CPLBINFO) += cmd_cplbinfo.o
 COBJS-$(CONFIG_CMD_DATE) += cmd_date.o
 ifeq ($(COMPRESSED_UBOOT),1)
 COBJS-$(CONFIG_CMD_DCR) += cmd_dcr.o
@@ -110,15 +115,17 @@ endif
 COBJS-$(CONFIG_CMD_REGINFO) += cmd_reginfo.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-$(CONFIG_CMD_REISER) += cmd_reiser.o
-COBJS-y += cmd_sata.o
+COBJS-$(CONFIG_CMD_SATA) += cmd_sata.o
 COBJS-$(CONFIG_CMD_SCSI) += cmd_scsi.o
 endif
+COBJS-$(CONFIG_CMD_SETEXPR) += cmd_setexpr.o
 COBJS-$(CONFIG_CMD_SPI) += cmd_spi.o
 COBJS-$(CONFIG_CMD_STRINGS) += cmd_strings.o
 COBJS-$(CONFIG_CMD_TERMINAL) += cmd_terminal.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-$(CONFIG_CMD_UNIVERSE) += cmd_universe.o
 COBJS-$(CONFIG_CMD_USB) += cmd_usb.o
+COBJS-$(CONFIG_CMD_XIMG) += cmd_ximg.o
 COBJS-y += cmd_vfd.o
 COBJS-$(CONFIG_CMD_ETHREG) += cmd_ethreg.o
 COBJS-$(CONFIG_CMD_DDR) += cmd_ddr.o
@@ -128,6 +135,7 @@ COBJS-y += console.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += cyclon2.o
 endif
+COBJS-y += stratixII.o
 COBJS-y += devices.o
 COBJS-y += dlmalloc.o
 COBJS-y += docecc.o
@@ -180,6 +188,7 @@ ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += xyzModem.o
 COBJS-y += cmd_mac.o
 COBJS-$(CONFIG_CMD_MFSL) += cmd_mfsl.o
+COBJS-$(CONFIG_MP) += cmd_mp.o
 ifeq ($(BOARD), db12x)
 COBJS-$(CONFIG_CMD_PLL) += cmd_pll_db12x.o
 else
