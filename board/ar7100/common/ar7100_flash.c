@@ -137,7 +137,7 @@ write_buff(flash_info_t *info, uchar *source, ulong addr, ulong len)
 #if (defined(CONFIG_WNDR3700U_LED) || defined(CONFIG_WNDR3700V1H2_LED) || defined(CONFIG_HW29763654P16P128)) && defined(FIRMWARE_RECOVER_FROM_TFTP_SERVER)
     NetSetTimeout (CFG_HZ/10,Update_LedSet);
 #endif
-    printf ("write addr: %x\n", addr); 
+    printf ("write addr: %lx\n", addr);
     addr = addr - CFG_FLASH_BASE;
 
     while(total < len) {

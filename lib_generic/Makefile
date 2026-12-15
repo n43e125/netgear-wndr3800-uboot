@@ -44,6 +44,7 @@ COBJS-$(CONFIG_MD5) += md5.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += sha1.o
 endif
+COBJS-$(CONFIG_SHA256) += sha256.o
 COBJS-y += string.o
 COBJS-y += vsprintf.o
 ifneq ($(COMPRESSED_UBOOT),1)
@@ -55,7 +56,7 @@ COBJS-y += LzmaDecode.o
 CFLAGS += -DCONFIG_LZMA=1
 
 COBJS	:= $(COBJS-y)
-SRCS 	:= $(COBJS:.o=.c)
+SRCS	:= $(COBJS:.o=.c)
 OBJS	:= $(addprefix $(obj),$(COBJS))
 
 $(LIB):	$(obj).depend $(OBJS)

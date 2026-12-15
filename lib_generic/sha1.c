@@ -31,9 +31,11 @@
 
 #ifndef USE_HOSTCC
 #include <common.h>
+#include <linux/string.h>
+#else
+#include <string.h>
 #endif /* USE_HOSTCC */
 #include <watchdog.h>
-#include <linux/string.h>
 #include "sha1.h"
 
 /*
@@ -383,8 +385,6 @@ void sha1_hmac (unsigned char *key, int keylen,
 	memset (tmpbuf, 0, 20);
 	memset (&ctx, 0, sizeof (sha1_context));
 }
-
-static const char _sha1_src[] = "_sha1_src";
 
 #ifdef SELF_TEST
 /*

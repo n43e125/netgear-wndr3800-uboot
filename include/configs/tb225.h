@@ -49,7 +49,10 @@
 
 #define CONFIG_MEMSIZE_IN_BYTES
 
-#define CFG_HZ          40000000
+#undef CFG_HZ
+#undef CFG_MIPS_TIMER_FREQ
+#define CFG_HZ          1000
+#define CFG_MIPS_TIMER_FREQ	40000000
 
 #define CFG_DDR_REFRESH_VAL 0x4139
 #define CFG_DDR_TRTW_VAL    0x12

@@ -147,6 +147,7 @@ COBJS-y += env_dataflash.o
 COBJS-y += env_flash.o
 COBJS-y += env_eeprom.o
 COBJS-y += env_onenand.o
+COBJS-y += env_sf.o
 COBJS-y += env_nvram.o
 endif
 COBJS-y += env_nowhere.o
@@ -154,7 +155,6 @@ COBJS-y += exports.o
 COBJS-y += flash.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += fpga.o
-COBJS-y += ft_build.o
 endif
 COBJS-y += hush.o
 ifneq ($(COMPRESSED_UBOOT),1)
@@ -189,6 +189,7 @@ COBJS-y += xyzModem.o
 COBJS-y += cmd_mac.o
 COBJS-$(CONFIG_CMD_MFSL) += cmd_mfsl.o
 COBJS-$(CONFIG_MP) += cmd_mp.o
+COBJS-$(CONFIG_CMD_SF) += cmd_sf.o
 ifeq ($(BOARD), db12x)
 COBJS-$(CONFIG_CMD_PLL) += cmd_pll_db12x.o
 else

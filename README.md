@@ -2,10 +2,11 @@
 
 A playground for U-Boot on the Netgear WNDR3800 router.
 
-| | |
+| Version | Details |
 | --- | --- |
-| **Version** | 1.3.3 |
-| **Binary** | Rebased to U-Boot 1.3.3 with Netgear-specific changes merged.<br>move some board specific assembler into separate files.<br>Fixed net/net.c: validate IPv4 checksum using actual header length.<br>start.S Changed cache initialization back to mips_cache_reset.<br>cmd_bootm.c Changed the cache flush call in function do_bootm() for AR7100 and AR7240. |
+| **Current Version** | **1.3.4: Rebased to U-Boot 1.3.4 with Netgear-specific changes merged.**<br>&bull; Fixed several compiler warnings.<br>&bull; Adapted AR7100-series `CFG_HZ` and `CFG_MIPS_TIMER_FREQ`. |
+| **History Versions** | **1.3.3: Rebased to U-Boot 1.3.3 with Netgear-specific changes merged.**<br>&bull; Move some board-specific assembler into separate files.<br>&bull; Fixed net/net.c: validate IPv4 checksum using actual header length.<br>&bull; Changed start.S cache initialization back to mips_cache_reset.<br>&bull; Changed the cache flush call in cmd_bootm.c for AR7100 and AR7240.<br><br>**1.3.2: Rebased OEM source changes to U-Boot 1.3.2.**<br><br>**1.3.1: Rebased OEM source changes to U-Boot 1.3.1.**<br>&bull; Adapted board/ar7100, cpu/mips, and fs/squashfs Makefile style.<br>&bull; Adjusted object lists in some Netgear-modified Makefiles.<br><br>**1.3.0: Rebased OEM source changes to U-Boot 1.3.0.**<br>&bull; Changed the object linking order by moving common/libcommon.a downwards to match official U-Boot linking order.<br>&bull; Removed the unused conditional linking parameter KERNELVER.<br>&bull; Updated Netgear command definitions from CONFIG_COMMANDS and CFG_CMD_ to CONFIG_CMD_XXX.<br>&bull; Fixed compiler warnings in Netgear-specific implementations.<br><br>**1.1.5: Rebased the OEM changes to official U-Boot 1.1.5.** |
+| **Original Version** | **1.1.4: The first build of the initial source.** |
 
 ## Contents
 
@@ -128,7 +129,7 @@ Resetting...
 ## Boot log
 
 ```text
-U-Boot 1.3.3-00002-gff16541b283 (Dec 13 2026 - 23:08:02)
+U-Boot 1.3.4-00001-g6327513e967 (Dec 15 2026 - 21:36:37)
 
 DNI HW ID: 29763654 flash 16MB RAM 128MB (ar7100) U-boot dni25 V0.1
 DRAM:  b8050000: 0xc0140180
@@ -178,5 +179,5 @@ Retry count exceeded; boot the image as usual
 
  nmrp server is stopped or failed !
 Hit any key to stop autoboot:  0 
-ar7100> 
+ar7100>
 ```

@@ -63,7 +63,9 @@
  * is 0.
  */
 
-#define CFG_HZ	(680000000/2)
+#undef CFG_MIPS_TIMER_FREQ
+#define CFG_HZ	1000
+#define CFG_MIPS_TIMER_FREQ	(680000000/2)
 
 /* 
  * timeout values are in ticks 

@@ -69,7 +69,8 @@
 
 #define CONFIG_MEMSIZE_IN_BYTES
 
-#define CFG_HZ          40000000
+#define CFG_HZ          1000
+#define CFG_MIPS_TIMER_FREQ	40000000
 
 #define CFG_RX_ETH_BUFFER   16
 

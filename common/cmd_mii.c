@@ -494,7 +494,7 @@ int do_mac (cmd_tbl_t * cmdtp, int flag, int argc, char *argv[])
     
     if(serno < 0 || serno > 0x1fff)
     {
-        printf("Serno out of range\n",serno);
+        printf("Serno out of range: %d\n", serno);
         return 1;
     }
     
@@ -625,7 +625,7 @@ int do_wndr3700_macset(cmd_tbl_t * cmdtp, int flag, int argc, char *argv[])
     return 0;
 
 error:
-    printf("\nUBOOT-1.3.3 MACSET TOOL copyright.\n");
+    printf("\nUBOOT-1.3.4 MACSET TOOL copyright.\n");
     printf("Usage:\n  macset lan(wan,wlan5g) address\n");
     printf("  For instance : macset lan 00:03:7F:EF:77:87\n");
     printf("  The MAC address can not be all 0x00 or all 0xFF\n");
@@ -715,7 +715,7 @@ int do_macset(cmd_tbl_t * cmdtp, int flag, int argc, char *argv[])
     return 0;
 
 error:
-    printf("\nUBOOT-1.3.3 MACSET TOOL copyright.\n");
+    printf("\nUBOOT-1.3.4 MACSET TOOL copyright.\n");
     printf("Usage:\n  macset lan(wan) address\n");
     printf("  For instance : macset lan 00:03:7F:EF:77:87\n");
     printf("  The MAC address can not be all 0x00 or all 0xFF\n");

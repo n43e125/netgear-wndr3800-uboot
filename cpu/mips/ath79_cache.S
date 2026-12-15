@@ -43,7 +43,7 @@ LEAF(simple_mips_cache_reset)
 	mtc0	zero, $29, 2	# C0_DTagHi
 #endif
 
-        li      t0, K0BASE
+        li      t0, CKSEG0
     	add     t2, t2, t0
 
 _arai_icache_loop:
@@ -51,7 +51,7 @@ _arai_icache_loop:
     	add     t0, t0, t4
     	bne     t0, t2, _arai_icache_loop
 
-        li      t0, K0BASE
+        li      t0, CKSEG0
     	add     t3, t3, t0
 _arai_dcache_loop:
     	cache   Index_Store_Tag_D, 0(t0)

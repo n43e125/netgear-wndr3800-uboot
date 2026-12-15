@@ -64,9 +64,9 @@ ar7100_mem_config(void)
 **  \return Describe return value, or N/A for void
 */
 
-long int initdram(int board_type)
+phys_size_t initdram(int board_type)
 {
-    printf("b8050000: 0x%x\n",* (unsigned long *)(0xb8050000));
+    printf("b8050000: 0x%lx\n",* (unsigned long *)(0xb8050000));
     return (ar7100_mem_config());
 }
 
@@ -238,7 +238,7 @@ void board_upgrade_string_table(unsigned char *load_addr, int table_number, unsi
             NmrpAliveTimerBase = NmrpAliveTimerTimeout / 4;
             NmrpAliveTimerStart = get_timer(0);
         } else {
-            printf("Alive-timer %u\n",(passed / CFG_HZ) + NmrpAliveTimerBase);
+            printf("Alive-timer %lu\n",(passed / CFG_HZ) + NmrpAliveTimerBase);
             /* If passed 1/4 NmrpAliveTimerTimeout,
              * add 1/4 NmrpAliveTimerTimeout to NmrpAliveTimerBase.
              * This is for avoiding "passed" overflow.
@@ -264,7 +264,7 @@ void board_upgrade_string_table(unsigned char *load_addr, int table_number, unsi
             NmrpAliveTimerBase = NmrpAliveTimerTimeout / 4;
             NmrpAliveTimerStart = get_timer(0);
         } else {
-            printf("Alive-timer %u\n",(passed / CFG_HZ) + NmrpAliveTimerBase);
+            printf("Alive-timer %lu\n",(passed / CFG_HZ) + NmrpAliveTimerBase);
             /* If passed 1/4 NmrpAliveTimerTimeout,
              * add 1/4 NmrpAliveTimerTimeout to NmrpAliveTimerBase.
              * This is for avoiding "passed" overflow.

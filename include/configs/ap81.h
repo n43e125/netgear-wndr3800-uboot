@@ -63,6 +63,8 @@
 #endif
 
 #undef CFG_HZ
+#undef CFG_MIPS_TIMER_FREQ
+#define CFG_HZ	1000
 /*
  * MIPS32 24K Processor Core Family Software User's Manual
  *
@@ -76,17 +78,17 @@
 /* Since the count is incremented every other tick, divide by 2 */
 /* XXX derive this from CFG_PLL_FREQ */
 #if (CFG_PLL_FREQ == CFG_PLL_200_200_100)
-#	define CFG_HZ          (200000000/2)
+#	define CFG_MIPS_TIMER_FREQ	(200000000/2)
 #elif (CFG_PLL_FREQ == CFG_PLL_300_300_150)
-#	define CFG_HZ          (200000000/2)
+#	define CFG_MIPS_TIMER_FREQ	(200000000/2)
 #elif (CFG_PLL_FREQ == CFG_PLL_333_333_166)
-#	define CFG_HZ          (333000000/2)
+#	define CFG_MIPS_TIMER_FREQ	(333000000/2)
 #elif (CFG_PLL_FREQ == CFG_PLL_266_266_133)
-#	define CFG_HZ          (266000000/2)
+#	define CFG_MIPS_TIMER_FREQ	(266000000/2)
 #elif (CFG_PLL_FREQ == CFG_PLL_266_266_66)
-#	define CFG_HZ          (266000000/2)
+#	define CFG_MIPS_TIMER_FREQ	(266000000/2)
 #elif (CFG_PLL_FREQ == CFG_PLL_400_400_200) || (CFG_PLL_FREQ == CFG_PLL_400_400_100)
-#	define CFG_HZ          (400000000/2)
+#	define CFG_MIPS_TIMER_FREQ	(400000000/2)
 #endif
 
 
