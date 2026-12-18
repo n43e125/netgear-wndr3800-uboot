@@ -273,7 +273,7 @@ LIBS := $(addprefix $(obj),$(LIBS))
 ifeq ($(COMPRESSED_UBOOT),1)
 LIBS_BOOTSTRAP = lib_bootstrap/libbootstrap.a 
 #LIBS_BOOTSTRAP += lib_$(CPU)/lib$(CPU).a
-LIBS_BOOTSTRAP += board/$(BOARDDIR)/lib$(BOARD).a 
+LIBS_BOOTSTRAP += board/$(BOARDDIR)/libbootstrap_$(BOARD).a 
 LIBS_BOOTSTRAP += cpu/$(CPU)/lib$(CPU).a
 LIBS_BOOTSTRAP += cpu/$(CPU)/$(SOC)/lib$(SOC).a
 endif
@@ -286,6 +286,11 @@ endif
 
 LIBBOARD = board/$(BOARDDIR)/lib$(BOARD).a
 LIBBOARD := $(addprefix $(obj),$(LIBBOARD))
+
+ifeq ($(COMPRESSED_UBOOT),1)
+LIBBOARD_BOOTSTRAP = board/$(BOARDDIR)/libbootstrap_$(BOARD).a
+LIBBOARD_BOOTSTRAP := $(addprefix $(obj),$(LIBBOARD_BOOTSTRAP))
+endif
 
 # Add GCC lib
 PLATFORM_LIBS += -L $(shell dirname `$(CC) $(CFLAGS) -print-libgcc-file-name`) -lgcc
@@ -369,6 +374,9 @@ $(OBJS):	depend $(obj)include/autoconf.mk
 $(LIBS):	depend $(obj)include/autoconf.mk
 		$(MAKE) -C $(dir $(subst $(obj),,$@))
 
+ifeq ($(COMPRESSED_UBOOT),1)
+$(LIBBOARD_BOOTSTRAP):	depend $(obj)include/autoconf.mk
+endif
 $(LIBBOARD):	depend $(LIBS) $(obj)include/autoconf.mk
 		$(MAKE) -C $(dir $(subst $(obj),,$@))
 
@@ -406,17 +414,21 @@ u-boot.lzimg: $(obj)u-boot.bin System.map
 		-e 0x$(shell grep "T _start" $(TOPDIR)/System.map | awk '{ printf "%s", $$1 }') \
 		-n 'u-boot image' -d $(obj)u-boot.bin.lzma $@
 
-bootstrap.bin:	bootstrap
-		$(OBJCOPY) ${OBJCFLAGS} -O binary $< $@
+# bootstrap.bin:	bootstrap
+# 		$(OBJCOPY) ${OBJCFLAGS} -O binary $< $@
 
-bootstrap:	depend version $(SUBDIRS) $(OBJS_BOOTSTRAP) $(LIBS_BOOTSTRAP) $(LDSCRIPT_BOOTSTRAP)
+bootstrap:	depend $(OBJS_BOOTSTRAP) $(LIBS_BOOTSTRAP) $(LDSCRIPT_BOOTSTRAP)
 		UNDEF_SYM=`$(OBJDUMP) -x $(LIBS_BOOTSTRAP) |sed  -n -e 's/.*\(__u_boot_cmd_.*\)/-u\1/p'|sort|uniq`;\
 		$(LD) $(LDFLAGS_BOOTSTRAP) $$UNDEF_SYM $(OBJS_BOOTSTRAP) \
 			--start-group $(LIBS_BOOTSTRAP) --end-group $(PLATFORM_LIBS) \
 			-Map bootstrap.map -o bootstrap
+		$(OBJCOPY) ${OBJCFLAGS} -O binary bootstrap bootstrap.bin
 
-$(LIBS_BOOTSTRAP):
-		$(MAKE) -C `dirname $@`
+lib_bootstrap/libbootstrap.a:
+		$(MAKE) -C lib_bootstrap
+
+board/$(BOARDDIR)/libbootstrap_$(BOARD).a:
+		$(MAKE) -C board/$(BOARDDIR) libbootstrap_$(BOARD).a
 endif
 
 $(VERSION_FILE):

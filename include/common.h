@@ -222,6 +222,9 @@ void	reset_cmd_timeout(void);
 void	board_init_f  (ulong) __attribute__ ((noreturn));
 void	board_init_r  (gd_t *, ulong) __attribute__ ((noreturn));
 #ifdef COMPRESSED_UBOOT
+void    bootstrap_board_init_r (gd_t *id, ulong dest_addr) __attribute__ ((noreturn));
+#endif
+#ifdef COMPRESSED_UBOOT
 int	checkboard    (char *);
 #else
 int	checkboard    (void);

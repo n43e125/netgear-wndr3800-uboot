@@ -238,7 +238,9 @@ init_fnc_t *init_sequence[] = {
 #endif
 	serial_init,		/* serial communications setup */
 	init_func_ram,
+#ifndef CONFIG_BOOTSTRAP_SKIP_PCI
         pci_init_board,
+#endif
 	NULL,
 };
 
@@ -384,10 +386,11 @@ void bootstrap_board_init_r (gd_t *id, ulong dest_addr)
 
 	ulong	addr;
 	ulong	data, len, checksum;
+	ulong	load_addr, output_limit;
 	ulong  *len_ptr;
 	image_header_t header;
 	image_header_t *hdr = &header;
-	unsigned int destLen;
+	int destLen;
 	int (*fn)(int);
 
 	/* initialize malloc() area */
@@ -434,12 +437,18 @@ void bootstrap_board_init_r (gd_t *id, ulong dest_addr)
 	printf ("   Uncompressing UBoot Image ... \n" );
 #endif
 
-	/*
-	 * If we've got less than 4 MB of malloc() space,
-	 * use slower decompression algorithm which requires
-	 * at most 2300 KB of memory.
-	 */
-	destLen = 0x0;
+	load_addr = ntohl(hdr->ih_load);
+	if (dest_addr <= TOTAL_MALLOC_LEN) {
+		printf("Invalid bootstrap memory layout\n");
+		return;
+	}
+	output_limit = dest_addr - TOTAL_MALLOC_LEN;
+	if (load_addr < CFG_SDRAM_BASE || load_addr >= output_limit ||
+	    output_limit - load_addr > 0x7fffffffUL) {
+		printf("Invalid U-Boot load range\n");
+		return;
+	}
+	destLen = output_limit - load_addr;
 
 #ifdef CONFIG_BZIP2
 	i = BZ2_bzBuffToBuffDecompress ((char*)ntohl(hdr->ih_load),
@@ -475,7 +484,7 @@ void bootstrap_board_init_r (gd_t *id, ulong dest_addr)
 #ifdef DEBUG_ENABLE_BOOTSTRAP_PRINTF
 	printf ("U-Boot uncompress address %08x\n ",hdr->ih_load);
 #endif
-	i = lzma_inflate ((unsigned char *)data, len, (unsigned char*)ntohl(hdr->ih_load), &destLen);
+	i = lzma_inflate ((unsigned char *)data, len, (unsigned char *)load_addr, &destLen);
 	if (i != LZMA_RESULT_OK) {
 #ifdef DEBUG_ENABLE_BOOTSTRAP_PRINTF
 		printf ("LZMA ERROR %d - must RESET board to recover\n", i);
