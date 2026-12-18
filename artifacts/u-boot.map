@@ -1,0 +1,1550 @@
+Archive member included because of file (symbol)
+
+cpu/mips/libmips.a(cache.o)   cpu/mips/start.o (mips_cache_reset)
+cpu/mips/libmips.a(ath79_cache.o)
+                              cpu/mips/start.o (mips_cache_lock_24k)
+lib_mips/libmips.a(board.o)   cpu/mips/start.o (board_init_f)
+lib_mips/libmips.a(time.o)    lib_mips/libmips.a(board.o) (timer_init)
+drivers/pci/libpci.a(pci.o)   lib_mips/libmips.a(board.o) (pci_init)
+net/libnet.a(net.o)           lib_mips/libmips.a(board.o) (NetSetTimeout)
+net/libnet.a(tftp.o)          net/libnet.a(net.o) (TftpStart)
+net/libnet.a(bootp.o)         net/libnet.a(net.o) (BootpRequest)
+net/libnet.a(rarp.o)          net/libnet.a(net.o) (RarpRequest)
+net/libnet.a(eth.o)           net/libnet.a(net.o) (eth_get_dev)
+net/libnet.a(nfs.o)           net/libnet.a(net.o) (NfsStart)
+net/libnet.a(nmrp.o)          net/libnet.a(net.o) (overflow_count)
+common/libcommon.a(cmd_autoscript.o)
+                              (__u_boot_cmd_autoscr)
+common/libcommon.a(cmd_bdinfo.o)
+                              (__u_boot_cmd_bdinfo)
+common/libcommon.a(cmd_boot.o)
+                              (__u_boot_cmd_reset)
+common/libcommon.a(cmd_bootm.o)
+                              (__u_boot_cmd_imls)
+common/libcommon.a(cmd_console.o)
+                              (__u_boot_cmd_coninfo)
+common/libcommon.a(cmd_elf.o)
+                              (__u_boot_cmd_bootvx)
+common/libcommon.a(cmd_flash.o)
+                              (__u_boot_cmd_protect)
+common/libcommon.a(cmd_itest.o)
+                              (__u_boot_cmd_itest)
+common/libcommon.a(cmd_jffs2.o)
+                              (__u_boot_cmd_fsinfo)
+common/libcommon.a(cmd_load.o)
+                              (__u_boot_cmd_loady)
+common/libcommon.a(cmd_mem.o)
+                              (__u_boot_cmd_mtest)
+common/libcommon.a(cmd_mii.o)
+                              (__u_boot_cmd_board_passphrase_show)
+common/libcommon.a(cmd_misc.o)
+                              (__u_boot_cmd_sleep)
+common/libcommon.a(cmd_net.o)
+                              (__u_boot_cmd_ping)
+common/libcommon.a(cmd_nvedit.o)
+                              (__u_boot_cmd_run)
+common/libcommon.a(cmd_pci.o)
+                              (__u_boot_cmd_pci)
+common/libcommon.a(cmd_pll.o)
+                              (__u_boot_cmd_pll)
+common/libcommon.a(cmd_ximg.o)
+                              (__u_boot_cmd_imxtract)
+common/libcommon.a(command.o)
+                              (__u_boot_cmd_dnishow)
+common/libcommon.a(console.o)
+                              lib_mips/libmips.a(board.o) (printf)
+common/libcommon.a(devices.o)
+                              common/libcommon.a(cmd_console.o) (stdio_names)
+common/libcommon.a(dlmalloc.o)
+                              lib_mips/libmips.a(board.o) (malloc_bin_reloc)
+common/libcommon.a(env_common.o)
+                              common/libcommon.a(cmd_nvedit.o) (env_crc_update)
+common/libcommon.a(env_flash.o)
+                              common/libcommon.a(env_common.o) (env_ptr)
+common/libcommon.a(exports.o)
+                              lib_mips/libmips.a(board.o) (jumptable_init)
+common/libcommon.a(flash.o)   common/libcommon.a(cmd_load.o) (addr2info)
+common/libcommon.a(hush.o)    common/libcommon.a(cmd_autoscript.o) (parse_string_outer)
+common/libcommon.a(image.o)   common/libcommon.a(cmd_autoscript.o) (image_check_hcrc)
+common/libcommon.a(main.o)    lib_mips/libmips.a(board.o) (main_loop)
+common/libcommon.a(miiphyutil.o)
+                              net/libnet.a(eth.o) (miiphy_init)
+common/libcommon.a(s_record.o)
+                              common/libcommon.a(cmd_load.o) (srec_decode)
+common/libcommon.a(xyzModem.o)
+                              common/libcommon.a(cmd_load.o) (xyzModem_stream_open)
+board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128.o)
+                              lib_mips/libmips.a(board.o) (checkboard)
+board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(memory.o)
+                              lib_mips/libmips.a(board.o) (initdram)
+board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(ar7100_flash.o)
+                              lib_mips/libmips.a(board.o) (flash_init)
+board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(rtl8366s_phy.o)
+                              board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128.o) (GpioSet)
+board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128_pci.o)
+                              drivers/pci/libpci.a(pci.o) (pci_init_board)
+board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(lowlevel_init.o)
+                              cpu/mips/start.o (lowlevel_init)
+lib_generic/libgeneric.a(crc16.o)
+                              common/libcommon.a(xyzModem.o) (cyg_crc16)
+lib_generic/libgeneric.a(crc32.o)
+                              common/libcommon.a(cmd_mem.o) (crc32)
+lib_generic/libgeneric.a(ctype.o)
+                              common/libcommon.a(cmd_jffs2.o) (_ctype)
+lib_generic/libgeneric.a(display_options.o)
+                              lib_mips/libmips.a(board.o) (print_size)
+lib_generic/libgeneric.a(gunzip.o)
+                              common/libcommon.a(cmd_bootm.o) (gunzip)
+lib_generic/libgeneric.a(lmb.o)
+                              common/libcommon.a(cmd_bootm.o) (lmb_init)
+lib_generic/libgeneric.a(string.o)
+                              net/libnet.a(net.o) (strcpy)
+lib_generic/libgeneric.a(vsprintf.o)
+                              lib_mips/libmips.a(board.o) (simple_strtoul)
+lib_generic/libgeneric.a(zlib.o)
+                              lib_generic/libgeneric.a(gunzip.o) (inflateEnd)
+lib_generic/lzma/liblzma.a(LzmaTools.o)
+                              common/libcommon.a(cmd_bootm.o) (lzmaBuffToBuffDecompress)
+lib_generic/lzma/liblzma.a(LzmaDecode.o)
+                              lib_generic/lzma/liblzma.a(LzmaTools.o) (LzmaDecodeProperties)
+cpu/mips/libmips.a(cpu.o)     net/libnet.a(net.o) (do_reset)
+cpu/mips/libmips.a(interrupts.o)
+                              common/libcommon.a(cmd_bootm.o) (enable_interrupts)
+cpu/mips/ar7100/libar7100.a(ar7100_serial.o)
+                              lib_mips/libmips.a(board.o) (serial_init)
+cpu/mips/ar7100/libar7100.a(ag7100.o)
+                              net/libnet.a(eth.o) (ag7100_enet_initialize)
+cpu/mips/ar7100/libar7100.a(meminit.o)
+                              board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(memory.o) (ar7100_ddr_find_size)
+lib_mips/libmips.a(bootm.o)   common/libcommon.a(cmd_bootm.o) (do_bootm_linux)
+fs/jffs2/libjffs2.a(jffs2_1pass.o)
+                              common/libcommon.a(cmd_jffs2.o) (jffs2_1pass_ls)
+fs/jffs2/libjffs2.a(compr_rtime.o)
+                              fs/jffs2/libjffs2.a(jffs2_1pass.o) (rtime_decompress)
+fs/jffs2/libjffs2.a(compr_rubin.o)
+                              fs/jffs2/libjffs2.a(jffs2_1pass.o) (dynrubin_decompress)
+fs/jffs2/libjffs2.a(compr_zlib.o)
+                              fs/jffs2/libjffs2.a(jffs2_1pass.o) (zlib_decompress)
+fs/jffs2/libjffs2.a(mini_inflate.o)
+                              fs/jffs2/libjffs2.a(compr_zlib.o) (decompress_block)
+fs/squashfs/libsquashfs.a(squashfs.o)
+                              common/libcommon.a(cmd_jffs2.o) (squashfs_ls)
+fs/squashfs/libsquashfs.a(uncompress.o)
+                              fs/squashfs/libsquashfs.a(squashfs.o) (squashfs_uncompress_block)
+drivers/rtc/librtc.a(date.o)  common/libcommon.a(image.o) (to_tm)
+
+Allocating common symbols
+Common symbol       size              file
+
+dp_last_size        0x4               common/libcommon.a(cmd_mem.o)
+console_buffer      0x100             common/libcommon.a(main.o)
+NetArpWaitTry       0x4               net/libnet.a(net.o)
+uncompr_size        0x4               fs/squashfs/libsquashfs.a(squashfs.o)
+NetArpWaitPacketMAC
+                    0x4               net/libnet.a(net.o)
+last_reg_hi         0x4               common/libcommon.a(cmd_mii.o)
+flash_info          0x50c             board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(ar7100_flash.o)
+NetOurEther         0x6               net/libnet.a(net.o)
+NetOurIP            0x4               net/libnet.a(net.o)
+NetPingIP           0x4               net/libnet.a(net.o)
+NetServerIP         0x4               net/libnet.a(net.o)
+monitor_flash_len   0x4               lib_mips/libmips.a(board.o)
+___strtok           0x4               lib_generic/libgeneric.a(string.o)
+NetArpWaitTxPacketSize
+                    0x4               net/libnet.a(net.o)
+NetArpWaitReplyIP   0x4               net/libnet.a(net.o)
+NetRxPackets        0x40              net/libnet.a(net.o)
+NetArpWaitTxPacket  0x4               net/libnet.a(net.o)
+ag7100_macs         0x8               cpu/mips/ar7100/libar7100.a(ag7100.o)
+NetArpWaitPacketIP  0x4               net/libnet.a(net.o)
+NmrpFwOption        0x4               net/libnet.a(nmrp.o)
+NetOurPingIP        0x4               net/libnet.a(net.o)
+NetState            0x4               net/libnet.a(net.o)
+BootpTry            0x4               net/libnet.a(bootp.o)
+BootFile            0x80              net/libnet.a(net.o)
+dp_last_addr        0x4               common/libcommon.a(cmd_mem.o)
+his_pad_char        0x1               common/libcommon.a(cmd_load.o)
+last_data           0x4               common/libcommon.a(cmd_mii.o)
+RarpTry             0x4               net/libnet.a(rarp.o)
+last_addr_hi        0x4               common/libcommon.a(cmd_mii.o)
+mm_last_size        0x4               common/libcommon.a(cmd_mem.o)
+os_data_init        0x4               common/libcommon.a(cmd_load.o)
+mm_last_addr        0x4               common/libcommon.a(cmd_mem.o)
+timeDelta           0x4               net/libnet.a(net.o)
+NetPingEther        0x6               net/libnet.a(net.o)
+NetIPID             0x4               net/libnet.a(net.o)
+last_reg_lo         0x4               common/libcommon.a(cmd_mii.o)
+timeHandler         0x4               net/libnet.a(net.o)
+nesting_level       0x4               common/libcommon.a(hush.o)
+send_ptr            0x4               common/libcommon.a(cmd_load.o)
+NmrpOuripaddr       0x4               net/libnet.a(nmrp.o)
+BootpID             0x4               net/libnet.a(bootp.o)
+last_return_code    0x4               common/libcommon.a(hush.o)
+NetRxPkt            0x4               net/libnet.a(net.o)
+NmrpOuripSubnetMask
+                    0x4               net/libnet.a(nmrp.o)
+os_data_char        0x4               common/libcommon.a(cmd_load.o)
+last_op             0x2               common/libcommon.a(cmd_mii.o)
+NetArpWaitPacketBuf
+                    0x620             net/libnet.a(net.o)
+timeStart           0x4               net/libnet.a(net.o)
+his_eol             0x1               common/libcommon.a(cmd_load.o)
+NetRxPktLen         0x4               net/libnet.a(net.o)
+his_quote           0x1               common/libcommon.a(cmd_load.o)
+NetBootFileXferSize
+                    0x4               net/libnet.a(net.o)
+last_addr_lo        0x4               common/libcommon.a(cmd_mii.o)
+PktBuf              0x6620            net/libnet.a(net.o)
+send_parms          0x14              common/libcommon.a(cmd_load.o)
+his_pad_count       0x4               common/libcommon.a(cmd_load.o)
+NetArpWaitTimerStart
+                    0x4               net/libnet.a(net.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000000000000                . = 0x0
+                0x0000000000000000                . = ALIGN (0x4)
+
+.text           0x00000000bf000000    0x2dca0
+ *(.text*)
+ .text          0x00000000bf000000      0x620 cpu/mips/start.o
+                0x00000000bf000538                relocate_code
+                0x00000000bf000000                _start
+ .text          0x00000000bf000620      0x190 cpu/mips/libmips.a(cache.o)
+                0x00000000bf000798                dcache_enable
+                0x00000000bf0006c8                mips_cache_reset
+                0x00000000bf000620                mips_init_icache
+                0x00000000bf000674                mips_init_dcache
+                0x00000000bf000760                dcache_status
+                0x00000000bf000780                dcache_disable
+ .text          0x00000000bf0007b0      0x100 cpu/mips/libmips.a(ath79_cache.o)
+                0x00000000bf0007f8                dcache_flush_range
+                0x00000000bf0007b0                simple_mips_cache_reset
+                0x00000000bf00086c                mips_cache_lock_24k
+                0x00000000bf00081c                mips_cache_flush
+ .text          0x00000000bf0008b0      0x850 lib_mips/libmips.a(board.o)
+                0x00000000bf000a98                hang
+                0x00000000bf0008b0                start_tftp_recovery_mode
+                0x00000000bf000cac                board_init_r
+                0x00000000bf0008fc                sbrk
+                0x00000000bf000ac8                board_init_f
+ .text          0x00000000bf001100      0x170 lib_mips/libmips.a(time.o)
+                0x00000000bf0011c0                set_timer
+                0x00000000bf001130                reset_timer
+                0x00000000bf001268                get_tbclk
+                0x00000000bf00115c                get_timer
+                0x00000000bf001100                timer_init
+                0x00000000bf0011ec                udelay
+                0x00000000bf00122c                get_ticks
+ .text          0x00000000bf001270      0xfd0 drivers/pci/libpci.a(pci.o)
+                0x00000000bf001fa0                pci_cfgfunc_config_device
+                0x00000000bf002000                pci_hose_scan_bus
+                0x00000000bf001b00                pci_hose_phys_to_bus
+                0x00000000bf001fe4                pci_cfgfunc_do_nothing
+                0x00000000bf001288                pci_hose_read_config_dword
+                0x00000000bf0012b8                pci_hose_read_config_byte_via_dword
+                0x00000000bf001c88                pci_hose_config_device
+                0x00000000bf001ed8                pci_find_config
+                0x00000000bf0012a0                pci_hose_write_config_word
+                0x00000000bf0017a0                pci_read_config_dword
+                0x00000000bf001bc0                pci_hose_bus_to_phys
+                0x00000000bf0013b0                pci_hose_write_config_byte_via_dword
+                0x00000000bf001334                pci_hose_read_config_word_via_dword
+                0x00000000bf002224                pci_init
+                0x00000000bf001834                pci_read_config_word
+                0x00000000bf0021f4                pci_hose_scan
+                0x00000000bf001ad4                pci_find_device
+                0x00000000bf00147c                pci_hose_write_config_word_via_dword
+                0x00000000bf001964                pci_find_devices
+                0x00000000bf001548                pci_register_hose
+                0x00000000bf001580                pci_bus_to_hose
+                0x00000000bf001fec                __pci_skip_dev
+                0x00000000bf001fec                pci_skip_dev
+                0x00000000bf001710                pci_write_config_byte
+                0x00000000bf0012ac                pci_hose_write_config_dword
+                0x00000000bf00127c                pci_hose_read_config_word
+                0x00000000bf0018cc                pci_read_config_byte
+                0x00000000bf001294                pci_hose_write_config_byte
+                0x00000000bf001680                pci_write_config_word
+                0x00000000bf0015f0                pci_write_config_dword
+                0x00000000bf001270                pci_hose_read_config_byte
+ .text          0x00000000bf002240     0x26f0 net/libnet.a(net.o)
+                0x00000000bf00376c                getenv_IPaddr
+                0x00000000bf002e40                NetCksumOk
+                0x00000000bf002488                NetSetTimeout
+                0x00000000bf002eb8                copy_filename
+                0x00000000bf002e80                NetEthHdrSize
+                0x00000000bf0040b0                update_firmware
+                0x00000000bf0048bc                StartNmrpClient
+                0x00000000bf002f34                ip_to_string
+                0x00000000bf004598                UpgradeFirmwareFromNmrpServer
+                0x00000000bf002660                ArpTimeoutCheck
+                0x00000000bf002fd8                NetReceive
+                0x00000000bf0036c8                string_to_ip
+                0x00000000bf002898                NetSendUDPPacket
+                0x00000000bf002f94                print_IPaddr
+                0x00000000bf002240                NetSetEther
+                0x00000000bf0038ac                NetLoop
+                0x00000000bf0022f0                ArpRequest
+                0x00000000bf004714                UpgradeStringTableFromNmrpServer
+                0x00000000bf00490c                ResetBootup_usual
+                0x00000000bf0037a8                VLAN_to_string
+                0x00000000bf003868                getenv_VLAN
+                0x00000000bf002738                NetCksum
+                0x00000000bf002780                NetSetIP
+                0x00000000bf003804                string_to_VLAN
+                0x00000000bf0043b4                ResetTftpServer
+                0x00000000bf0043f4                StartTftpServerToRecoveFirmware
+                0x00000000bf00401c                flash_in_which_sec
+                0x00000000bf002504                NetStartAgain
+                0x00000000bf002a64                MyPingReply
+                0x00000000bf0024ec                NetSetHandler
+                0x00000000bf002be4                PingSend
+                0x00000000bf002720                NetSendPacket
+ .text          0x00000000bf004930     0x1280 net/libnet.a(tftp.o)
+                0x00000000bf005a90                TftpServerStart
+                0x00000000bf0050f4                TftpStart
+ .text          0x00000000bf005bb0      0x850 net/libnet.a(bootp.o)
+                0x00000000bf0060e4                BootpRequest
+ .text          0x00000000bf006400      0x260 net/libnet.a(rarp.o)
+                0x00000000bf00649c                RarpRequest
+ .text          0x00000000bf006660      0xa80 net/libnet.a(eth.o)
+                0x00000000bf006680                eth_get_dev_by_name
+                0x00000000bf006f28                eth_halt
+                0x00000000bf006660                cpu_eth_init
+                0x00000000bf006774                eth_register
+                0x00000000bf006668                eth_get_dev
+                0x00000000bf006660                board_eth_init
+                0x00000000bf006d54                eth_try_another
+                0x00000000bf006bfc                eth_set_enetaddr
+                0x00000000bf006850                eth_initialize
+                0x00000000bf006fec                eth_set_current
+                0x00000000bf006fb8                eth_rx
+                0x00000000bf006718                eth_get_dev_index
+                0x00000000bf006e48                eth_init
+                0x00000000bf0070b4                eth_get_name
+                0x00000000bf006f80                eth_send
+ .text          0x00000000bf0070e0     0x1100 net/libnet.a(nfs.o)
+                0x00000000bf007ea0                NfsStart
+ .text          0x00000000bf0081e0      0xef0 net/libnet.a(nmrp.o)
+                0x00000000bf0082fc                NmrpSend
+                0x00000000bf008f98                NmrpStart
+                0x00000000bf0081e0                Nmrp_Led_Flashing_Timeout
+                0x00000000bf008a4c                string_table_bitmask_check
+                0x00000000bf008820                Nmrp_Closing_Timeout
+                0x00000000bf008ab4                NmrpHandler
+                0x00000000bf008278                NmrpSetTimeout
+ .text          0x00000000bf0090d0      0x280 common/libcommon.a(cmd_autoscript.o)
+                0x00000000bf009294                do_autoscript
+                0x00000000bf0090d0                autoscript
+ .text          0x00000000bf009350      0x1a0 common/libcommon.a(cmd_bdinfo.o)
+                0x00000000bf009378                do_bdinfo
+ .text          0x00000000bf0094f0      0x100 common/libcommon.a(cmd_boot.o)
+                0x00000000bf009500                do_go
+                0x00000000bf0094f0                do_go_exec
+ .text          0x00000000bf0095f0      0xfd0 common/libcommon.a(cmd_bootm.o)
+                0x00000000bf0095f8                do_bootd
+                0x00000000bf009980                do_bootm
+                0x00000000bf0095f0                board_lmb_reserve
+                0x00000000bf0095f0                __board_lmb_reserve
+                0x00000000bf009788                do_iminfo
+ .text          0x00000000bf00a5c0      0x130 common/libcommon.a(cmd_console.o)
+                0x00000000bf00a5c0                do_coninfo
+ .text          0x00000000bf00a6f0      0x600 common/libcommon.a(cmd_elf.o)
+                0x00000000bf00abe0                do_bootelf
+                0x00000000bf00a97c                do_bootvx
+                0x00000000bf00a790                valid_elf_image
+                0x00000000bf00a6f0                do_bootelf_exec
+                0x00000000bf00a80c                load_elf_image
+ .text          0x00000000bf00acf0      0xe60 common/libcommon.a(cmd_flash.o)
+                0x00000000bf00b210                do_flinfo
+                0x00000000bf00b314                flash_sect_erase
+                0x00000000bf00b7d0                do_protect
+                0x00000000bf00b440                do_flerase
+                0x00000000bf00b654                flash_sect_protect
+ .text          0x00000000bf00bb50      0x410 common/libcommon.a(cmd_itest.o)
+                0x00000000bf00bc0c                binary_test
+                0x00000000bf00be68                do_itest
+ .text          0x00000000bf00bf60      0x860 common/libcommon.a(cmd_jffs2.o)
+                0x00000000bf00c0cc                mtdparts_init
+                0x00000000bf00bf60                id_parse
+                0x00000000bf00c6d8                do_jffs2_fsinfo
+                0x00000000bf00c5f8                do_jffs2_ls
+                0x00000000bf00c3d8                do_jffs2_fsload
+ .text          0x00000000bf00c7c0     0x12a0 common/libcommon.a(cmd_load.o)
+                0x00000000bf00ce64                k_data_init
+                0x00000000bf00cc88                s1_sendpacket
+                0x00000000bf00cfa8                handle_send_packet
+                0x00000000bf00cec4                k_data_restore
+                0x00000000bf00cd74                send_nack
+                0x00000000bf00d254                do_load_serial_bin
+                0x00000000bf00cf04                k_data_char
+                0x00000000bf00cc50                chk1
+                0x00000000bf00ce84                k_data_save
+                0x00000000bf00cc14                ktrans
+                0x00000000bf00cbbc                send_pad
+                0x00000000bf00cce8                send_ack
+                0x00000000bf00c7c0                do_load_serial
+ .text          0x00000000bf00da60      0xe40 common/libcommon.a(cmd_mem.o)
+                0x00000000bf00e114                do_mem_base
+                0x00000000bf00dbd8                do_mem_mw
+                0x00000000bf00e764                do_mem_crc
+                0x00000000bf00e6d4                do_mem_nm
+                0x00000000bf00e71c                do_mem_mm
+                0x00000000bf00df3c                do_mem_cp
+                0x00000000bf00e308                do_mem_mtest
+                0x00000000bf00dd2c                do_mem_cmp
+                0x00000000bf00e180                do_mem_loop
+                0x00000000bf00da60                do_mem_md
+ .text          0x00000000bf00e8a0     0x1d30 common/libcommon.a(cmd_mii.o)
+                0x00000000bf00f43c                set_board_data
+                0x00000000bf01041c                do_board_passphrase_set
+                0x00000000bf00f8d0                do_wpspinset
+                0x00000000bf00febc                do_rnshow
+                0x00000000bf01003c                get_board_hw_id
+                0x00000000bf00f410                get_board_data
+                0x00000000bf00fa04                do_snset
+                0x00000000bf01005c                do_board_hw_id_show
+                0x00000000bf010208                do_board_model_id_show
+                0x00000000bf0103b4                do_board_ssid_show
+                0x00000000bf0101e8                get_board_model_id
+                0x00000000bf010540                get_board_passphrase
+                0x00000000bf010560                do_board_passphrase_show
+                0x00000000bf00e8a0                MII_dump_0_to_5
+                0x00000000bf00f2d4                do_mac
+                0x00000000bf00ecb4                do_mii
+                0x00000000bf010270                do_board_ssid_set
+                0x00000000bf00ff18                do_board_hw_id_set
+                0x00000000bf00f7d8                do_wndr3700_macshow
+                0x00000000bf00f508                do_wndr3700_macset
+                0x00000000bf0100c4                do_board_model_id_set
+                0x00000000bf010394                get_board_ssid
+                0x00000000bf00fc04                set_region
+                0x00000000bf00fd20                do_rnset
+ .text          0x00000000bf0105d0      0x110 common/libcommon.a(cmd_misc.o)
+                0x00000000bf0105d0                do_sleep
+ .text          0x00000000bf0106e0      0x570 common/libcommon.a(cmd_net.o)
+                0x00000000bf010b10                do_rarpb
+                0x00000000bf010b70                do_ping
+                0x00000000bf010b30                do_tftpb
+                0x00000000bf010b50                do_bootp
+                0x00000000bf010af0                do_nfs
+ .text          0x00000000bf010c50      0xc70 common/libcommon.a(cmd_nvedit.o)
+                0x00000000bf011684                getenv
+                0x00000000bf010f48                _do_setenv
+                0x00000000bf01174c                getenv_r
+                0x00000000bf010cec                do_printenv
+                0x00000000bf0115a4                setenv
+                0x00000000bf011860                do_saveenv
+                0x00000000bf011610                do_setenv
+                0x00000000bf010c50                envmatch
+ .text          0x00000000bf0118c0     0x1970 common/libcommon.a(cmd_pci.o)
+                0x00000000bf011b50                pci_header_show
+                0x00000000bf012928                pciinfo
+                0x00000000bf012cdc                do_pci
+                0x00000000bf011a88                pci_header_show_brief
+ .text          0x00000000bf013230      0x760 common/libcommon.a(cmd_pll.o)
+                0x00000000bf0132d8                do_pll
+ .text          0x00000000bf013990      0x310 common/libcommon.a(cmd_ximg.o)
+                0x00000000bf013990                do_imgextract
+ .text          0x00000000bf013ca0      0xd20 common/libcommon.a(command.o)
+                0x00000000bf013ce0                do_echo
+                0x00000000bf01438c                do_exit
+                0x00000000bf0143e0                find_cmd
+                0x00000000bf014770                cmd_get_data_size
+                0x00000000bf013dc8                do_test
+                0x00000000bf0144e4                do_help
+                0x00000000bf014828                do_dnishow
+                0x00000000bf013ca0                do_version
+ .text          0x00000000bf0149c0      0x820 common/libcommon.a(console.o)
+                0x00000000bf014fc4                console_init_r
+                0x00000000bf014d4c                printf
+                0x00000000bf014f30                console_assign
+                0x00000000bf014c54                getc
+                0x00000000bf014ed0                search_device
+                0x00000000bf014d10                puts
+                0x00000000bf014ec0                dbg
+                0x00000000bf014aa8                serial_printf
+                0x00000000bf014b38                ftstc
+                0x00000000bf014bf4                fprintf
+                0x00000000bf014c90                tstc
+                0x00000000bf014da4                vprintf
+                0x00000000bf014df0                ctrlc
+                0x00000000bf014ccc                putc
+                0x00000000bf014e74                disable_ctrlc
+                0x00000000bf014b00                fgetc
+                0x00000000bf014e90                had_ctrlc
+                0x00000000bf014b70                fputc
+                0x00000000bf014fb4                console_init_f
+                0x00000000bf014ea8                clear_ctrlc
+                0x00000000bf014bb4                fputs
+ .text          0x00000000bf0151e0      0x290 common/libcommon.a(devices.o)
+                0x00000000bf0151e0                device_get_list
+                0x00000000bf015298                device_clone
+                0x00000000bf0151f8                device_get_by_name
+                0x00000000bf015334                device_register
+                0x00000000bf01539c                devices_init
+ .text          0x00000000bf015470     0x14b0 common/libcommon.a(dlmalloc.o)
+                0x00000000bf01586c                malloc
+                0x00000000bf0166e0                pvalloc
+                0x00000000bf016704                calloc
+                0x00000000bf016830                malloc_usable_size
+                0x00000000bf015fb8                realloc
+                0x00000000bf0154d0                malloc_trim
+                0x00000000bf015470                malloc_bin_reloc
+                0x00000000bf016888                mallopt
+                0x00000000bf01652c                memalign
+                0x00000000bf016818                cfree
+                0x00000000bf0166c4                valloc
+                0x00000000bf0155f8                free
+ .text          0x00000000bf016920      0x250 common/libcommon.a(env_common.o)
+                0x00000000bf0169a4                env_get_char
+                0x00000000bf016a14                env_get_addr
+                0x00000000bf016a44                set_default_env
+                0x00000000bf016ac4                env_relocate
+                0x00000000bf016920                env_crc_update
+                0x00000000bf016970                env_get_char_memory
+ .text          0x00000000bf016b70      0x210 common/libcommon.a(env_flash.o)
+                0x00000000bf016d58                env_relocate_spec
+                0x00000000bf016c00                saveenv
+                0x00000000bf016b70                env_get_char_spec
+                0x00000000bf016b80                env_init
+ .text          0x00000000bf016d80       0xf0 common/libcommon.a(exports.o)
+                0x00000000bf016d90                jumptable_init
+                0x00000000bf016d88                get_version
+ .text          0x00000000bf016e70      0x500 common/libcommon.a(flash.o)
+                0x00000000bf017088                flash_write
+                0x00000000bf016e70                flash_protect
+                0x00000000bf017034                addr2info
+                0x00000000bf017238                flash_perror
+ .text          0x00000000bf017370     0x28b0 common/libcommon.a(hush.o)
+                0x00000000bf017db8                new_pipe
+                0x00000000bf0186b4                mapset
+                0x00000000bf019ac8                parse_string_outer
+                0x00000000bf0186f4                update_ifs_map
+                0x00000000bf019a64                parse_file_outer
+                0x00000000bf01756c                simple_itoa
+                0x00000000bf018010                reserved_word
+                0x00000000bf0187a8                u_boot_hush_start
+ .text          0x00000000bf019c20      0xbe0 common/libcommon.a(image.o)
+                0x00000000bf019e8c                getenv_bootm_size
+                0x00000000bf01a040                image_print_contents
+                0x00000000bf01a404                genimg_get_comp_id
+                0x00000000bf01a380                genimg_get_os_id
+                0x00000000bf01a450                genimg_has_config
+                0x00000000bf01a3ac                genimg_get_arch_id
+                0x00000000bf019fe8                genimg_get_arch_name
+                0x00000000bf01a458                boot_get_ramdisk
+                0x00000000bf019c20                image_check_hcrc
+                0x00000000bf01a014                genimg_get_os_name
+                0x00000000bf019fbc                genimg_get_type_name
+                0x00000000bf01a430                genimg_get_format
+                0x00000000bf019f90                genimg_get_comp_name
+                0x00000000bf019c90                image_check_dcrc
+                0x00000000bf019e30                getenv_bootm_low
+                0x00000000bf01a448                genimg_get_image
+                0x00000000bf01a3d8                genimg_get_type_id
+                0x00000000bf019ce8                image_multi_count
+                0x00000000bf019eec                memmove_wd
+                0x00000000bf019d10                image_multi_getimg
+                0x00000000bf019ddc                getenv_yesno
+ .text          0x00000000bf01a800      0xcf0 common/libcommon.a(main.o)
+                0x00000000bf01a800                __show_boot_progress
+                0x00000000bf01af90                run_command
+                0x00000000bf01b408                do_run
+                0x00000000bf01ae80                parse_line
+                0x00000000bf01ae68                readline
+                0x00000000bf01a800                show_boot_progress
+                0x00000000bf01a808                main_loop
+                0x00000000bf01abe8                readline_into_buffer
+ .text          0x00000000bf01b4f0      0xb00 common/libcommon.a(miiphyutil.o)
+                0x00000000bf01bc60                miiphy_speed
+                0x00000000bf01ba0c                miiphy_info
+                0x00000000bf01baf0                miiphy_reset
+                0x00000000bf01b694                miiphy_set_current_dev
+                0x00000000bf01b954                miiphy_listdev
+                0x00000000bf01bbf8                miiphy_is_1000base_x
+                0x00000000bf01b764                miiphy_read
+                0x00000000bf01b73c                miiphy_get_current_dev
+                0x00000000bf01bdbc                miiphy_duplex
+                0x00000000bf01b85c                miiphy_write
+                0x00000000bf01b518                miiphy_register
+                0x00000000bf01b4f0                miiphy_init
+                0x00000000bf01bf50                miiphy_link
+ .text          0x00000000bf01bff0      0x410 common/libcommon.a(s_record.o)
+                0x00000000bf01c0c8                srec_decode
+ .text          0x00000000bf01c400     0x1100 common/libcommon.a(xyzModem.o)
+                0x00000000bf01d454                xyzModem_error
+                0x00000000bf01d1f4                xyzModem_stream_close
+                0x00000000bf01c400                CYGACC_COMM_IF_GETC_TIMEOUT
+                0x00000000bf01c4d0                parse_num
+                0x00000000bf01d270                xyzModem_stream_terminate
+                0x00000000bf01cc24                xyzModem_stream_open
+                0x00000000bf01c4b4                CYGACC_COMM_IF_PUTC
+                0x00000000bf01ce30                xyzModem_stream_read
+ .text          0x00000000bf01d500      0xe60 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128.o)
+                0x00000000bf01d900                board_upgrade_string_table
+                0x00000000bf01d73c                board_reset_default_LedSet
+                0x00000000bf01d86c                board_reset_default
+                0x00000000bf01d6fc                board_reset_button_is_press
+                0x00000000bf01dcd8                board_get_image_info
+                0x00000000bf01de34                board_match_image_hw_id
+                0x00000000bf01e1e4                board_update_image_model_id
+                0x00000000bf01d668                board_test_led
+                0x00000000bf01d500                checkboard
+                0x00000000bf01d53c                flash_get_geom
+                0x00000000bf01d7c8                Update_LedSet
+                0x00000000bf01d5d4                board_power_led
+                0x00000000bf01e0c0                board_match_image_model_id
+ .text          0x00000000bf01e360       0xf0 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(memory.o)
+                0x00000000bf01e404                initdram
+                0x00000000bf01e360                ar7100_mem_config
+ .text          0x00000000bf01e450      0x9f0 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(ar7100_flash.o)
+                0x00000000bf01e748                flash_erase
+                0x00000000bf01e55c                flash_init
+                0x00000000bf01e72c                flash_print_info
+                0x00000000bf01ea08                write_buff
+ .text          0x00000000bf01ee40     0x1100 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(rtl8366s_phy.o)
+                0x00000000bf01f3f0                smi_reset
+                0x00000000bf01f008                _smi_writeBit
+                0x00000000bf01f73c                smi_write
+                0x00000000bf01fb3c                rtl8366s_getAsicLedIndicateInfoConfig
+                0x00000000bf01fe94                rtl8366s_phy_setup
+                0x00000000bf01f134                _smi_readBit
+                0x00000000bf01fbc0                rtl8366s_initChip
+                0x00000000bf01ee40                GpioSet
+                0x00000000bf01fa38                rtl8366s_getAsicReg
+                0x00000000bf01fa90                rtl8366s_setAsicLedIndicateInfoConfig
+                0x00000000bf01f96c                rtl8366s_setAsicReg
+                0x00000000bf01f550                smi_read
+                0x00000000bf01ee78                _smi_start
+                0x00000000bf01ee68                GpioGet
+                0x00000000bf01f250                _smi_stop
+                0x00000000bf01f9ac                rtl8366s_setAsicForceLeds
+                0x00000000bf01f4e0                smi_init
+ .text          0x00000000bf01ff40      0x790 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128_pci.o)
+                0x00000000bf0204c4                pci_init_board
+                0x00000000bf02029c                plat_dev_init
+ .text          0x00000000bf0206d0      0x370 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(lowlevel_init.o)
+                0x00000000bf0206d0                lowlevel_init
+ .text          0x00000000bf020a40       0x60 lib_generic/libgeneric.a(crc16.o)
+                0x00000000bf020a40                cyg_crc16
+ .text          0x00000000bf020aa0      0x340 lib_generic/libgeneric.a(crc32.o)
+                0x00000000bf020aa0                crc32
+                0x00000000bf020dc0                crc32_wd
+                0x00000000bf020c30                crc32_no_comp
+ .text          0x00000000bf020de0      0x390 lib_generic/libgeneric.a(display_options.o)
+                0x00000000bf020f44                print_buffer
+                0x00000000bf020de0                display_options
+                0x00000000bf020e20                print_size
+ .text          0x00000000bf021170      0x210 lib_generic/libgeneric.a(gunzip.o)
+                0x00000000bf0211ac                gunzip
+                0x00000000bf021194                zfree
+                0x00000000bf021170                zalloc
+ .text          0x00000000bf021380      0x870 lib_generic/libgeneric.a(lmb.o)
+                0x00000000bf021918                lmb_overlaps_region
+                0x00000000bf0217b8                lmb_add
+                0x00000000bf021380                lmb_dump_all
+                0x00000000bf0217d4                lmb_free
+                0x00000000bf021b04                lmb_alloc_base
+                0x00000000bf021b80                lmb_alloc
+                0x00000000bf021980                __lmb_alloc_base
+                0x00000000bf021564                lmb_init
+                0x00000000bf021b98                lmb_is_reserved
+                0x00000000bf0218fc                lmb_reserve
+ .text          0x00000000bf021bf0      0x770 lib_generic/libgeneric.a(string.o)
+                0x00000000bf021bf0                strcpy
+                0x00000000bf02223c                memscan
+                0x00000000bf022190                memmove
+                0x00000000bf022160                memcpy
+                0x00000000bf0220a8                strswab
+                0x00000000bf021e08                strnlen
+                0x00000000bf021d90                strrchr
+                0x00000000bf021c40                strcat
+                0x00000000bf022320                memchr
+                0x00000000bf022260                strstr
+                0x00000000bf021cf4                strncmp
+                0x00000000bf021c10                strncpy
+                0x00000000bf022130                bcopy
+                0x00000000bf021f7c                strtok
+                0x00000000bf02220c                memcmp
+                0x00000000bf021c78                strncat
+                0x00000000bf021e44                strdup
+                0x00000000bf022104                memset
+                0x00000000bf021cc4                strcmp
+                0x00000000bf02203c                strsep
+                0x00000000bf021ecc                strspn
+                0x00000000bf021d6c                strlen
+                0x00000000bf021d30                strchr
+                0x00000000bf021f2c                strpbrk
+ .text          0x00000000bf022360      0xa70 lib_generic/libgeneric.a(vsprintf.o)
+                0x00000000bf022750                vsprintf
+                0x00000000bf022448                simple_strtol
+                0x00000000bf022d48                panic
+                0x00000000bf022d0c                sprintf
+                0x00000000bf022360                simple_strtoul
+ .text          0x00000000bf022dd0     0x2f00 lib_generic/libgeneric.a(zlib.o)
+                0x00000000bf023d20                inflate
+                0x00000000bf0231fc                inflateInit2
+                0x00000000bf023438                inflateIncomp
+                0x00000000bf025b0c                adler32
+                0x00000000bf023048                inflateReset
+                0x00000000bf0230bc                inflateSync
+                0x00000000bf0233a4                inflateInit
+                0x00000000bf022f7c                inflateEnd
+ .text          0x00000000bf025cd0      0x330 lib_generic/lzma/liblzma.a(LzmaTools.o)
+                0x00000000bf025cd0                lzmaBuffToBuffDecompress
+ .text          0x00000000bf026000      0xad0 lib_generic/lzma/liblzma.a(LzmaDecode.o)
+                0x00000000bf026000                LzmaDecodeProperties
+                0x00000000bf02607c                LzmaDecode
+ .text          0x00000000bf026ad0       0xc0 cpu/mips/libmips.a(cpu.o)
+                0x00000000bf026ad0                _machine_restart
+                0x00000000bf026b30                flush_cache
+                0x00000000bf026ad8                do_reset
+                0x00000000bf026b60                write_one_tlb
+ .text          0x00000000bf026b90       0x10 cpu/mips/libmips.a(interrupts.o)
+                0x00000000bf026b98                disable_interrupts
+                0x00000000bf026b90                enable_interrupts
+ .text          0x00000000bf026ba0      0x2d0 cpu/mips/ar7100/libar7100.a(ar7100_serial.o)
+                0x00000000bf026e18                serial_setbrg
+                0x00000000bf026d54                serial_tstc
+                0x00000000bf026dac                serial_putc
+                0x00000000bf026ba0                ar7100_sys_frequency
+                0x00000000bf026c84                serial_init
+                0x00000000bf026e20                serial_puts
+                0x00000000bf026d68                serial_getc
+ .text          0x00000000bf026e70     0x1620 cpu/mips/ar7100/libar7100.a(ag7100.o)
+                0x00000000bf027af8                ag7100_enet_initialize
+                0x00000000bf028224                ag7100_miiphy_read
+                0x00000000bf02838c                ag7100_miiphy_write
+                0x00000000bf027af0                ag7100_mac_addr_loc
+                0x00000000bf026e70                ag7100_get_link_status
+                0x00000000bf026eb0                ag7100_unit2mac
+ .text          0x00000000bf028490      0x6e0 cpu/mips/ar7100/libar7100.a(meminit.o)
+                0x00000000bf0287c4                ar7100_ddr_get_width
+                0x00000000bf0289f8                ar7100_ddr_initial_config
+                0x00000000bf028490                ar7100_ddr_tap_set
+                0x00000000bf0284c0                ar7100_ddr_tap_config
+                0x00000000bf028850                sanity_mem_check
+                0x00000000bf028928                ar7100_ddr_find_size
+ .text          0x00000000bf028b70      0x590 lib_mips/libmips.a(bootm.o)
+                0x00000000bf028c94                do_bootm_linux
+ .text          0x00000000bf029100     0x1e10 fs/jffs2/libjffs2.a(jffs2_1pass.o)
+                0x00000000bf02a9d4                jffs2_1pass_load
+                0x00000000bf02ad40                jffs2_1pass_info
+                0x00000000bf02a0cc                jffs2_1pass_ls
+                0x00000000bf029a94                jffs2_1pass_rescan_needed
+                0x00000000bf029710                mkmodestr
+                0x00000000bf029268                jffs2_free_cache
+ .text          0x00000000bf02af10       0xe0 fs/jffs2/libjffs2.a(compr_rtime.o)
+                0x00000000bf02af10                rtime_decompress
+ .text          0x00000000bf02aff0      0x1a0 fs/jffs2/libjffs2.a(compr_rubin.o)
+                0x00000000bf02b128                dynrubin_decompress
+                0x00000000bf02aff0                rubin_do_decompress
+ .text          0x00000000bf02b190       0x30 fs/jffs2/libjffs2.a(compr_zlib.o)
+                0x00000000bf02b190                zlib_decompress
+ .text          0x00000000bf02b1c0     0x1020 fs/jffs2/libjffs2.a(mini_inflate.o)
+                0x00000000bf02b780                decompress_block
+                0x00000000bf02b1ec                pull_bits
+                0x00000000bf02b254                pull_bit
+                0x00000000bf02b1c0                cramfs_memset
+ .text          0x00000000bf02c1e0     0x15b0 fs/squashfs/libsquashfs.a(squashfs.o)
+                0x00000000bf02d268                squashfs_ls
+                0x00000000bf02d6a8                squashfs_check
+                0x00000000bf02c674                squashfs_read_super
+                0x00000000bf02d5fc                squashfs_load
+                0x00000000bf02c4ec                read_fragment_table
+                0x00000000bf02d328                squashfs_info
+ .text          0x00000000bf02d790      0x140 fs/squashfs/libsquashfs.a(uncompress.o)
+                0x00000000bf02d810                squashfs_uncompress_init
+                0x00000000bf02d894                squashfs_uncompress_exit
+                0x00000000bf02d790                squashfs_uncompress_block
+ .text          0x00000000bf02d8d0      0x3d0 drivers/rtc/librtc.a(date.o)
+                0x00000000bf02d8d0                GregorianDay
+                0x00000000bf02dbbc                mktime
+                0x00000000bf02da48                to_tm
+                0x00000000bf02dca0                . = ALIGN (0x4)
+
+.rodata         0x00000000bf02dca0     0x99f0
+ *(.rodata*)
+ .rodata        0x00000000bf02dca0       0x40 lib_mips/libmips.a(board.o)
+                0x00000000bf02dca0                version_string
+ .rodata.str1.4
+                0x00000000bf02dce0      0x239 lib_mips/libmips.a(board.o)
+                                        0x240 (size before relaxing)
+ *fill*         0x00000000bf02df19        0x3 00
+ .rodata.str1.4
+                0x00000000bf02df1c       0xe4 drivers/pci/libpci.a(pci.o)
+ .rodata.str1.4
+                0x00000000bf02e000      0x4f2 net/libnet.a(net.o)
+                                        0x4f4 (size before relaxing)
+ *fill*         0x00000000bf02e4f2        0xe 00
+ .rodata        0x00000000bf02e500       0x70 net/libnet.a(net.o)
+ .rodata.str1.4
+                0x00000000bf02e570      0x3a5 net/libnet.a(tftp.o)
+                                        0x3c8 (size before relaxing)
+ *fill*         0x00000000bf02e915        0xb 00
+ .rodata        0x00000000bf02e920       0x20 net/libnet.a(tftp.o)
+ .rodata.str1.4
+                0x00000000bf02e940       0xf0 net/libnet.a(bootp.o)
+                                        0x124 (size before relaxing)
+ .rodata.str1.4
+                0x00000000bf02ea30       0x23 net/libnet.a(rarp.o)
+                                         0x5c (size before relaxing)
+ *fill*         0x00000000bf02ea53        0x1 00
+ .rodata.str1.4
+                0x00000000bf02ea54      0x184 net/libnet.a(eth.o)
+                                        0x19c (size before relaxing)
+ *fill*         0x00000000bf02ebd8        0x8 00
+ .rodata        0x00000000bf02ebe0       0x10 net/libnet.a(eth.o)
+ .rodata.str1.4
+                0x00000000bf02ebf0      0x101 net/libnet.a(nfs.o)
+                                        0x1a0 (size before relaxing)
+ *fill*         0x00000000bf02ecf1        0xf 00
+ .rodata        0x00000000bf02ed00       0x40 net/libnet.a(nfs.o)
+ .rodata.str1.4
+                0x00000000bf02ed40      0x2a6 net/libnet.a(nmrp.o)
+                                        0x2b0 (size before relaxing)
+ *fill*         0x00000000bf02efe6        0xa 00
+ .rodata        0x00000000bf02eff0       0x20 net/libnet.a(nmrp.o)
+ .rodata.str1.4
+                0x00000000bf02f010      0x18e common/libcommon.a(cmd_autoscript.o)
+                                        0x190 (size before relaxing)
+ *fill*         0x00000000bf02f19e        0x2 00
+ .rodata.str1.4
+                0x00000000bf02f1a0       0xd7 common/libcommon.a(cmd_bdinfo.o)
+                                         0xd8 (size before relaxing)
+ *fill*         0x00000000bf02f277        0x1 00
+ .rodata.str1.4
+                0x00000000bf02f278      0x117 common/libcommon.a(cmd_boot.o)
+                                        0x118 (size before relaxing)
+ *fill*         0x00000000bf02f38f        0x1 00
+ .rodata.str1.4
+                0x00000000bf02f390      0x887 common/libcommon.a(cmd_bootm.o)
+                                        0x8a8 (size before relaxing)
+ *fill*         0x00000000bf02fc17        0x1 00
+ .rodata.str1.4
+                0x00000000bf02fc18       0x70 common/libcommon.a(cmd_console.o)
+                                         0x74 (size before relaxing)
+ .rodata.str1.4
+                0x00000000bf02fc88      0x2bb common/libcommon.a(cmd_elf.o)
+                                        0x2c8 (size before relaxing)
+ *fill*         0x00000000bf02ff43        0x1 00
+ .rodata.str1.4
+                0x00000000bf02ff44      0x7d7 common/libcommon.a(cmd_flash.o)
+                                        0x7e8 (size before relaxing)
+ *fill*         0x00000000bf03071b        0x1 00
+ .rodata.str1.4
+                0x00000000bf03071c       0xca common/libcommon.a(cmd_itest.o)
+                                         0xdc (size before relaxing)
+ *fill*         0x00000000bf0307e6        0xa 00
+ .rodata        0x00000000bf0307f0       0x30 common/libcommon.a(cmd_itest.o)
+ .rodata.str1.4
+                0x00000000bf030820      0x36f common/libcommon.a(cmd_jffs2.o)
+                                        0x38c (size before relaxing)
+ *fill*         0x00000000bf030b8f        0x1 00
+ .rodata.str1.4
+                0x00000000bf030b90      0x378 common/libcommon.a(cmd_load.o)
+                                        0x398 (size before relaxing)
+ .rodata.str1.4
+                0x00000000bf030f08      0x5ed common/libcommon.a(cmd_mem.o)
+                                        0x614 (size before relaxing)
+ *fill*         0x00000000bf0314f5        0x3 00
+ .rodata.str1.4
+                0x00000000bf0314f8     0x13ff common/libcommon.a(cmd_mii.o)
+                                       0x1434 (size before relaxing)
+ *fill*         0x00000000bf0328f7        0x9 00
+ .rodata        0x00000000bf032900       0x10 common/libcommon.a(cmd_mii.o)
+ .rodata.str1.4
+                0x00000000bf032910       0x70 common/libcommon.a(cmd_misc.o)
+                                         0x7c (size before relaxing)
+ .rodata.str1.4
+                0x00000000bf032980      0x21a common/libcommon.a(cmd_net.o)
+                                        0x25c (size before relaxing)
+ *fill*         0x00000000bf032b9a        0x2 00
+ .rodata.str1.4
+                0x00000000bf032b9c      0x361 common/libcommon.a(cmd_nvedit.o)
+                                        0x3e0 (size before relaxing)
+ *fill*         0x00000000bf032efd        0x3 00
+ .rodata        0x00000000bf032f00       0x10 common/libcommon.a(cmd_nvedit.o)
+ .rodata.str1.4
+                0x00000000bf032f10      0xddf common/libcommon.a(cmd_pci.o)
+                                        0xe18 (size before relaxing)
+ *fill*         0x00000000bf033cef        0x1 00
+ .rodata.str1.4
+                0x00000000bf033cf0      0x18e common/libcommon.a(cmd_pll.o)
+                                        0x198 (size before relaxing)
+ *fill*         0x00000000bf033e7e        0x2 00
+ .rodata.str1.4
+                0x00000000bf033e80      0x125 common/libcommon.a(cmd_ximg.o)
+                                        0x1c8 (size before relaxing)
+ *fill*         0x00000000bf033fa5        0x3 00
+ .rodata.str1.4
+                0x00000000bf033fa8      0x427 common/libcommon.a(command.o)
+                                        0x47c (size before relaxing)
+ *fill*         0x00000000bf0343cf        0x1 00
+ .rodata.str1.4
+                0x00000000bf0343d0       0x75 common/libcommon.a(console.o)
+                                         0x7c (size before relaxing)
+ *fill*         0x00000000bf034445        0x3 00
+ .rodata.str1.4
+                0x00000000bf034448        0x7 common/libcommon.a(devices.o)
+                                         0x20 (size before relaxing)
+ *fill*         0x00000000bf03444f        0x1 00
+ .rodata.str1.4
+                0x00000000bf034450       0x33 common/libcommon.a(env_common.o)
+                                         0x34 (size before relaxing)
+ *fill*         0x00000000bf034483        0x1 00
+ .rodata.str1.4
+                0x00000000bf034484       0x51 common/libcommon.a(env_flash.o)
+                                         0x5c (size before relaxing)
+ *fill*         0x00000000bf0344d5        0x3 00
+ .rodata.str1.4
+                0x00000000bf0344d8      0x171 common/libcommon.a(flash.o)
+                                        0x178 (size before relaxing)
+ *fill*         0x00000000bf034649        0x3 00
+ .rodata.str1.4
+                0x00000000bf03464c      0x1d5 common/libcommon.a(hush.o)
+                                        0x1f4 (size before relaxing)
+ *fill*         0x00000000bf034821        0x3 00
+ .rodata.str1.4
+                0x00000000bf034824      0x593 common/libcommon.a(image.o)
+                                        0x628 (size before relaxing)
+ *fill*         0x00000000bf034db7        0x1 00
+ .rodata.str1.4
+                0x00000000bf034db8       0x82 common/libcommon.a(main.o)
+                                        0x158 (size before relaxing)
+ *fill*         0x00000000bf034e3a        0x2 00
+ .rodata.str1.4
+                0x00000000bf034e3c      0x1e8 common/libcommon.a(miiphyutil.o)
+                                        0x1ec (size before relaxing)
+ *fill*         0x00000000bf035024        0xc 00
+ .rodata        0x00000000bf035030       0x30 common/libcommon.a(s_record.o)
+ .rodata.str1.4
+                0x00000000bf035060      0x241 common/libcommon.a(xyzModem.o)
+                                        0x24c (size before relaxing)
+ *fill*         0x00000000bf0352a1        0xf 00
+ .rodata        0x00000000bf0352b0       0x20 common/libcommon.a(xyzModem.o)
+ .rodata.str1.4
+                0x00000000bf0352d0      0x3ef board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128.o)
+                                        0x428 (size before relaxing)
+ *fill*         0x00000000bf0356bf        0x1 00
+ .rodata.str1.4
+                0x00000000bf0356c0       0x11 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(memory.o)
+                                         0x14 (size before relaxing)
+ *fill*         0x00000000bf0356d1        0x3 00
+ .rodata.str1.4
+                0x00000000bf0356d4       0x75 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(ar7100_flash.o)
+                                         0x7c (size before relaxing)
+ *fill*         0x00000000bf035749        0x7 00
+ .rodata        0x00000000bf035750      0x370 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(rtl8366s_phy.o)
+ .rodata.str1.4
+                0x00000000bf035ac0       0x58 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(rtl8366s_phy.o)
+ .rodata.str1.4
+                0x00000000bf035b18       0x78 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128_pci.o)
+ .rodata        0x00000000bf035b90       0x10 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128_pci.o)
+ .rodata        0x00000000bf035ba0      0x200 lib_generic/libgeneric.a(crc16.o)
+ .rodata        0x00000000bf035da0      0x400 lib_generic/libgeneric.a(crc32.o)
+ .rodata.str1.4
+                0x00000000bf0361a0       0x17 lib_generic/libgeneric.a(display_options.o)
+                                         0x48 (size before relaxing)
+ *fill*         0x00000000bf0361b7        0x1 00
+ .rodata.str1.4
+                0x00000000bf0361b8       0x86 lib_generic/libgeneric.a(gunzip.o)
+                                         0x88 (size before relaxing)
+ *fill*         0x00000000bf03623e        0x2 00
+ .rodata.str1.4
+                0x00000000bf036240      0x140 lib_generic/libgeneric.a(lmb.o)
+ .rodata.str1.4
+                0x00000000bf036380       0x57 lib_generic/libgeneric.a(vsprintf.o)
+                                         0x58 (size before relaxing)
+ *fill*         0x00000000bf0363d7        0x1 00
+ .rodata.str1.4
+                0x00000000bf0363d8      0x20d lib_generic/libgeneric.a(zlib.o)
+                                        0x214 (size before relaxing)
+ *fill*         0x00000000bf0365e5        0xb 00
+ .rodata        0x00000000bf0365f0       0x80 lib_generic/libgeneric.a(zlib.o)
+ .rodata.str1.4
+                0x00000000bf036670      0x1c1 lib_generic/lzma/liblzma.a(LzmaTools.o)
+                                        0x1c8 (size before relaxing)
+ *fill*         0x00000000bf036831        0x3 00
+ .rodata.str1.4
+                0x00000000bf036834        0xf cpu/mips/libmips.a(cpu.o)
+                                         0x10 (size before relaxing)
+ *fill*         0x00000000bf036843        0x1 00
+ .rodata.str1.4
+                0x00000000bf036844      0x247 cpu/mips/ar7100/libar7100.a(ag7100.o)
+                                        0x250 (size before relaxing)
+ *fill*         0x00000000bf036a8b        0x5 00
+ .rodata        0x00000000bf036a90       0x30 cpu/mips/ar7100/libar7100.a(ag7100.o)
+ .rodata.str1.4
+                0x00000000bf036ac0       0xee cpu/mips/ar7100/libar7100.a(meminit.o)
+                                         0xf0 (size before relaxing)
+ *fill*         0x00000000bf036bae        0x2 00
+ .rodata.str1.4
+                0x00000000bf036bb0       0xd3 lib_mips/libmips.a(bootm.o)
+                                         0xf8 (size before relaxing)
+ *fill*         0x00000000bf036c83        0x1 00
+ .rodata.str1.4
+                0x00000000bf036c84      0x377 fs/jffs2/libjffs2.a(jffs2_1pass.o)
+                                        0x38c (size before relaxing)
+ *fill*         0x00000000bf036ffb        0x5 00
+ .rodata        0x00000000bf037000       0xc0 fs/jffs2/libjffs2.a(jffs2_1pass.o)
+ .rodata.str1.4
+                0x00000000bf0370c0      0x54b fs/squashfs/libsquashfs.a(squashfs.o)
+                                        0x554 (size before relaxing)
+ *fill*         0x00000000bf03760b        0x1 00
+ .rodata.str1.4
+                0x00000000bf03760c       0x4f fs/squashfs/libsquashfs.a(uncompress.o)
+                                         0x50 (size before relaxing)
+ *fill*         0x00000000bf03765b        0x5 00
+ .rodata        0x00000000bf037660       0x30 drivers/rtc/librtc.a(date.o)
+
+.reginfo        0x00000000bf037690       0x18
+ .reginfo       0x00000000bf037690       0x18 cpu/mips/start.o
+                0x00000000bf0376a8                . = ALIGN (0x4)
+
+.data           0x00000000bf0376b0     0x1170
+ *(.data*)
+ .data          0x00000000bf0376b0       0x10 lib_mips/libmips.a(board.o)
+                0x00000000bf0376b0                mips_io_port_base
+ .data.rel      0x00000000bf0376c0       0x24 lib_mips/libmips.a(board.o)
+                0x00000000bf0376c0                init_sequence
+ .data.rel.local
+                0x00000000bf0376e4        0x4 lib_mips/libmips.a(board.o)
+ *fill*         0x00000000bf0376e8        0x8 00
+ .data          0x00000000bf0376f0       0x10 net/libnet.a(net.o)
+                0x00000000bf0376f0                NetOurTftpIP
+                0x00000000bf0376f8                NetBcastAddr
+                0x00000000bf0376f4                NetOurNativeVLAN
+                0x00000000bf0376f6                NetOurVLAN
+ .data          0x00000000bf037700       0x10 net/libnet.a(tftp.o)
+                0x00000000bf037700                TestNmrpIP
+ .data          0x00000000bf037710       0x10 net/libnet.a(nfs.o)
+ .data          0x00000000bf037720       0x10 net/libnet.a(nmrp.o)
+                0x00000000bf037720                NmrpAliveTimerTimeout
+ .data          0x00000000bf037730       0x10 common/libcommon.a(cmd_bootm.o)
+                0x00000000bf037730                load_addr
+ .data.rel.local
+                0x00000000bf037740       0x68 common/libcommon.a(cmd_itest.o)
+                0x00000000bf037740                op_table
+ *fill*         0x00000000bf0377a8        0x8 00
+ .data          0x00000000bf0377b0       0x10 common/libcommon.a(cmd_load.o)
+ .data          0x00000000bf0377c0       0x10 common/libcommon.a(cmd_mem.o)
+                0x00000000bf0377c0                dp_last_length
+ .data.rel      0x00000000bf0377d0       0x30 common/libcommon.a(cmd_mii.o)
+                0x00000000bf0377d0                desc_and_len_tbl
+ .data.rel.local
+                0x00000000bf037800      0x2b8 common/libcommon.a(cmd_mii.o)
+                0x00000000bf037920                reg_3_desc_tbl
+                0x00000000bf037a10                reg_0_desc_tbl
+                0x00000000bf037890                reg_4_desc_tbl
+                0x00000000bf037a88                reg_0_5_desc_tbl
+                0x00000000bf037800                reg_5_desc_tbl
+                0x00000000bf037950                reg_1_desc_tbl
+                0x00000000bf037944                reg_2_desc_tbl
+ *fill*         0x00000000bf037ab8        0x8 00
+ .data          0x00000000bf037ac0       0x10 common/libcommon.a(cmd_pci.o)
+                0x00000000bf037ac0                ShortPCIListing
+ .data.rel.local
+                0x00000000bf037ad0        0xc common/libcommon.a(devices.o)
+                0x00000000bf037ad0                stdio_names
+ *fill*         0x00000000bf037adc        0x4 00
+ .data          0x00000000bf037ae0       0x10 common/libcommon.a(dlmalloc.o)
+ .data.rel.local
+                0x00000000bf037af0      0x408 common/libcommon.a(dlmalloc.o)
+ *fill*         0x00000000bf037ef8        0x8 00
+ .data          0x00000000bf037f00      0x140 common/libcommon.a(env_common.o)
+                0x00000000bf037f00                default_environment
+ .data          0x00000000bf038040       0x10 common/libcommon.a(env_flash.o)
+                0x00000000bf038040                env_ptr
+ .data.rel.local
+                0x00000000bf038050        0x4 common/libcommon.a(env_flash.o)
+                0x00000000bf038050                env_name_spec
+ *fill*         0x00000000bf038054        0xc 00
+ .data          0x00000000bf038060       0x30 common/libcommon.a(hush.o)
+ .data.rel.local
+                0x00000000bf038090       0x84 common/libcommon.a(hush.o)
+ *fill*         0x00000000bf038114        0xc 00
+ .data.rel.local
+                0x00000000bf038120      0x204 common/libcommon.a(image.o)
+ *fill*         0x00000000bf038324        0xc 00
+ .data          0x00000000bf038330       0x10 common/libcommon.a(main.o)
+ .data          0x00000000bf038340       0x10 common/libcommon.a(xyzModem.o)
+ .data          0x00000000bf038350       0x10 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128.o)
+ .data          0x00000000bf038360       0x20 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128_pci.o)
+ .data          0x00000000bf038380      0x100 lib_generic/libgeneric.a(ctype.o)
+                0x00000000bf038380                _ctype
+ .data          0x00000000bf038480      0x280 lib_generic/libgeneric.a(zlib.o)
+ .data.rel.local
+                0x00000000bf038700       0x24 lib_generic/libgeneric.a(zlib.o)
+                0x00000000bf038720                zlib_version
+                0x00000000bf038700                z_errmsg
+ *fill*         0x00000000bf038724        0xc 00
+ .data          0x00000000bf038730       0x10 cpu/mips/ar7100/libar7100.a(ag7100.o)
+                0x00000000bf038730                fifo_5
+                0x00000000bf038734                gige_pll
+                0x00000000bf038738                fifo_3
+ .data.rel.local
+                0x00000000bf038740       0x34 cpu/mips/ar7100/libar7100.a(ag7100.o)
+                0x00000000bf038740                dup_str
+                0x00000000bf038754                mii_str
+                0x00000000bf038748                spd_str
+ *fill*         0x00000000bf038774        0xc 00
+ .data          0x00000000bf038780       0x20 cpu/mips/ar7100/libar7100.a(meminit.o)
+                0x00000000bf038788                tap_settings
+                0x00000000bf038780                tap_pattern
+ .data          0x00000000bf0387a0       0x10 fs/jffs2/libjffs2.a(jffs2_1pass.o)
+ .data.rel.local
+                0x00000000bf0387b0       0x20 fs/jffs2/libjffs2.a(jffs2_1pass.o)
+ .data          0x00000000bf0387d0       0x20 fs/jffs2/libjffs2.a(mini_inflate.o)
+ .data          0x00000000bf0387f0       0x30 drivers/rtc/librtc.a(date.o)
+                0x00000000bf038820                . = ALIGN (0x4)
+
+.sdata
+ *(.sdata*)
+ *(.sdata*)
+                0x00000000bf038820                . = ALIGN (0x10)
+                0x00000000bf038820                _gp = .
+                0x00000000bf038820                __got_start = .
+
+.got            0x00000000bf038820      0x8a0
+ *(.got)
+ .got           0x00000000bf038820      0x8a0 cpu/mips/start.o
+                0x00000000bf038820                _GLOBAL_OFFSET_TABLE_
+                0x00000000bf0390c0                __got_end = .
+                0x00000000bf0390c0                __u_boot_cmd_start = .
+
+.u_boot_cmd     0x00000000bf0390c0      0x660
+ *(.u_boot_cmd)
+ .u_boot_cmd    0x00000000bf0390c0       0x18 common/libcommon.a(cmd_autoscript.o)
+                0x00000000bf0390c0                __u_boot_cmd_autoscr
+ .u_boot_cmd    0x00000000bf0390d8       0x18 common/libcommon.a(cmd_bdinfo.o)
+                0x00000000bf0390d8                __u_boot_cmd_bdinfo
+ .u_boot_cmd    0x00000000bf0390f0       0x30 common/libcommon.a(cmd_boot.o)
+                0x00000000bf0390f0                __u_boot_cmd_reset
+                0x00000000bf039108                __u_boot_cmd_go
+ .u_boot_cmd    0x00000000bf039120       0x78 common/libcommon.a(cmd_bootm.o)
+                0x00000000bf039180                __u_boot_cmd_bootm
+                0x00000000bf039138                __u_boot_cmd_iminfo
+                0x00000000bf039150                __u_boot_cmd_bootd
+                0x00000000bf039168                __u_boot_cmd_boot
+                0x00000000bf039120                __u_boot_cmd_imls
+ .u_boot_cmd    0x00000000bf039198       0x18 common/libcommon.a(cmd_console.o)
+                0x00000000bf039198                __u_boot_cmd_coninfo
+ .u_boot_cmd    0x00000000bf0391b0       0x30 common/libcommon.a(cmd_elf.o)
+                0x00000000bf0391b0                __u_boot_cmd_bootvx
+                0x00000000bf0391c8                __u_boot_cmd_bootelf
+ .u_boot_cmd    0x00000000bf0391e0       0x48 common/libcommon.a(cmd_flash.o)
+                0x00000000bf039210                __u_boot_cmd_flinfo
+                0x00000000bf0391f8                __u_boot_cmd_erase
+                0x00000000bf0391e0                __u_boot_cmd_protect
+ .u_boot_cmd    0x00000000bf039228       0x18 common/libcommon.a(cmd_itest.o)
+                0x00000000bf039228                __u_boot_cmd_itest
+ .u_boot_cmd    0x00000000bf039240       0x48 common/libcommon.a(cmd_jffs2.o)
+                0x00000000bf039240                __u_boot_cmd_fsinfo
+                0x00000000bf039270                __u_boot_cmd_fsload
+                0x00000000bf039258                __u_boot_cmd_ls
+ .u_boot_cmd    0x00000000bf039288       0x48 common/libcommon.a(cmd_load.o)
+                0x00000000bf039288                __u_boot_cmd_loady
+                0x00000000bf0392a0                __u_boot_cmd_loadb
+                0x00000000bf0392b8                __u_boot_cmd_loads
+ .u_boot_cmd    0x00000000bf0392d0       0xf0 common/libcommon.a(cmd_mem.o)
+                0x00000000bf0393a8                __u_boot_cmd_md
+                0x00000000bf039330                __u_boot_cmd_cmp
+                0x00000000bf039360                __u_boot_cmd_mw
+                0x00000000bf0392e8                __u_boot_cmd_loop
+                0x00000000bf039300                __u_boot_cmd_base
+                0x00000000bf039390                __u_boot_cmd_mm
+                0x00000000bf039318                __u_boot_cmd_crc32
+                0x00000000bf039378                __u_boot_cmd_nm
+                0x00000000bf0392d0                __u_boot_cmd_mtest
+                0x00000000bf039348                __u_boot_cmd_cp
+ .u_boot_cmd    0x00000000bf0393c0      0x180 common/libcommon.a(cmd_mii.o)
+                0x00000000bf0394f8                __u_boot_cmd_macset
+                0x00000000bf039438                __u_boot_cmd_board_model_id_set
+                0x00000000bf039420                __u_boot_cmd_board_model_id_show
+                0x00000000bf039408                __u_boot_cmd_board_ssid_set
+                0x00000000bf039480                __u_boot_cmd_rnshow
+                0x00000000bf0394c8                __u_boot_cmd_wpspinset
+                0x00000000bf0394b0                __u_boot_cmd_snset
+                0x00000000bf0393c0                __u_boot_cmd_board_passphrase_show
+                0x00000000bf039498                __u_boot_cmd_rnset
+                0x00000000bf039528                __u_boot_cmd_mii
+                0x00000000bf0393d8                __u_boot_cmd_board_passphrase_set
+                0x00000000bf039450                __u_boot_cmd_board_hw_id_show
+                0x00000000bf039468                __u_boot_cmd_board_hw_id_set
+                0x00000000bf0393f0                __u_boot_cmd_board_ssid_show
+                0x00000000bf0394e0                __u_boot_cmd_macshow
+                0x00000000bf039510                __u_boot_cmd_progmac
+ .u_boot_cmd    0x00000000bf039540       0x18 common/libcommon.a(cmd_misc.o)
+                0x00000000bf039540                __u_boot_cmd_sleep
+ .u_boot_cmd    0x00000000bf039558       0x78 common/libcommon.a(cmd_net.o)
+                0x00000000bf039570                __u_boot_cmd_nfs
+                0x00000000bf039558                __u_boot_cmd_ping
+                0x00000000bf039588                __u_boot_cmd_rarpboot
+                0x00000000bf0395a0                __u_boot_cmd_tftpboot
+                0x00000000bf0395b8                __u_boot_cmd_bootp
+ .u_boot_cmd    0x00000000bf0395d0       0x60 common/libcommon.a(cmd_nvedit.o)
+                0x00000000bf0395d0                __u_boot_cmd_run
+                0x00000000bf0395e8                __u_boot_cmd_saveenv
+                0x00000000bf039618                __u_boot_cmd_printenv
+                0x00000000bf039600                __u_boot_cmd_setenv
+ .u_boot_cmd    0x00000000bf039630       0x18 common/libcommon.a(cmd_pci.o)
+                0x00000000bf039630                __u_boot_cmd_pci
+ .u_boot_cmd    0x00000000bf039648       0x18 common/libcommon.a(cmd_pll.o)
+                0x00000000bf039648                __u_boot_cmd_pll
+ .u_boot_cmd    0x00000000bf039660       0x18 common/libcommon.a(cmd_ximg.o)
+                0x00000000bf039660                __u_boot_cmd_imxtract
+ .u_boot_cmd    0x00000000bf039678       0xa8 common/libcommon.a(command.o)
+                0x00000000bf0396c0                __u_boot_cmd_exit
+                0x00000000bf0396f0                __u_boot_cmd_echo
+                0x00000000bf039690                __u_boot_cmd_question_mark
+                0x00000000bf039708                __u_boot_cmd_version
+                0x00000000bf039678                __u_boot_cmd_dnishow
+                0x00000000bf0396a8                __u_boot_cmd_help
+                0x00000000bf0396d8                __u_boot_cmd_test
+                0x00000000bf039720                __u_boot_cmd_end = .
+                0x00000000bf039720                uboot_end_data = .
+                0x0000000000000228                num_got_entries = ((__got_end - __got_start) >> 0x2)
+                0x00000000bf039720                . = ALIGN (0x4)
+
+.sbss
+ *(.sbss*)
+
+.bss            0x00000000bf039720     0xa230
+ *(.bss*)
+ .bss           0x00000000bf039720       0x10 lib_mips/libmips.a(board.o)
+ .bss           0x00000000bf039730       0x10 lib_mips/libmips.a(time.o)
+ .bss           0x00000000bf039740       0x20 drivers/pci/libpci.a(pci.o)
+ .bss           0x00000000bf039760       0xd0 net/libnet.a(net.o)
+                0x00000000bf0397e8                NetOurNISDomain
+                0x00000000bf039780                NetServerEther
+                0x00000000bf039810                NetOurSubnetMask
+                0x00000000bf039786                NetBootFileSize
+                0x00000000bf0397c8                NetOurHostName
+                0x00000000bf03980c                NetOurGatewayIP
+                0x00000000bf039778                NetEtherNullAddr
+                0x00000000bf039774                NetRestartWrap
+                0x00000000bf039768                TftpClientEther
+                0x00000000bf039760                NetTxPacket
+                0x00000000bf039808                NetOurDNSIP
+                0x00000000bf039770                NetRunTftpServer
+                0x00000000bf039788                NetOurRootPath
+                0x00000000bf039764                TftpClientIP
+ .bss           0x00000000bf039830       0xd0 net/libnet.a(tftp.o)
+ .bss           0x00000000bf039900       0x10 net/libnet.a(eth.o)
+ .bss           0x00000000bf039910      0x8b0 net/libnet.a(nfs.o)
+ .bss           0x00000000bf03a1c0      0x100 net/libnet.a(nmrp.o)
+                0x00000000bf03a1fc                NmrpSTUPOption
+                0x00000000bf03a1c8                NmrpAliveTimerBase
+                0x00000000bf03a1ec                Nmrp_active_start
+                0x00000000bf03a1f4                NmrpStringTableUpdateIndex
+                0x00000000bf03a1c0                overflow_count
+                0x00000000bf03a1e4                Nmrp_REQ_TimeoutCount
+                0x00000000bf03a1f8                NmrpStringTableUpdateCount
+                0x00000000bf03a1cc                NmrpAliveTimerStart
+                0x00000000bf03a1c4                NmrpAliveWaitACK
+                0x00000000bf03a200                NmrpFwUPOption
+                0x00000000bf03a1e8                Nmrp_Listen_TimeoutCount
+                0x00000000bf03a1d8                NmrpClientEther
+                0x00000000bf03a1f0                NmrpState
+                0x00000000bf03a1d0                NmrpServerEther
+                0x00000000bf03a1e0                NmrpClientIP
+ .bss           0x00000000bf03a2c0      0x120 common/libcommon.a(cmd_bootm.o)
+ .bss           0x00000000bf03a3e0       0x10 common/libcommon.a(cmd_jffs2.o)
+ .bss           0x00000000bf03a3f0       0x40 common/libcommon.a(cmd_load.o)
+ .bss           0x00000000bf03a430       0x10 common/libcommon.a(cmd_mem.o)
+ .bss           0x00000000bf03a440       0x10 common/libcommon.a(console.o)
+ .bss           0x00000000bf03a450       0x50 common/libcommon.a(devices.o)
+                0x00000000bf03a450                stdio_devices
+ .bss           0x00000000bf03a4a0       0x40 common/libcommon.a(dlmalloc.o)
+ .bss           0x00000000bf03a4e0      0x250 common/libcommon.a(hush.o)
+ .bss           0x00000000bf03a730       0x10 common/libcommon.a(miiphyutil.o)
+ .bss           0x00000000bf03a740      0xc40 common/libcommon.a(xyzModem.o)
+ .bss           0x00000000bf03b380       0x10 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(rtl8366s_phy.o)
+ .bss           0x00000000bf03b390       0xe0 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128_pci.o)
+ .bss           0x00000000bf03b470     0x10b0 lib_generic/libgeneric.a(zlib.o)
+ .bss           0x00000000bf03c520       0x20 lib_mips/libmips.a(bootm.o)
+ .bss           0x00000000bf03c540       0x10 fs/jffs2/libjffs2.a(jffs2_1pass.o)
+ .bss           0x00000000bf03c550       0x10 fs/squashfs/libsquashfs.a(uncompress.o)
+ COMMON         0x00000000bf03c560        0x4 lib_mips/libmips.a(board.o)
+                0x00000000bf03c560                monitor_flash_len
+ COMMON         0x00000000bf03c564     0x6d5c net/libnet.a(net.o)
+                0x00000000bf03c564                NetArpWaitTry
+                0x00000000bf03c568                NetArpWaitPacketMAC
+                0x00000000bf03c56c                NetOurEther
+                0x00000000bf03c574                NetOurIP
+                0x00000000bf03c578                NetPingIP
+                0x00000000bf03c57c                NetServerIP
+                0x00000000bf03c580                NetArpWaitTxPacketSize
+                0x00000000bf03c584                NetArpWaitReplyIP
+                0x00000000bf03c588                NetRxPackets
+                0x00000000bf03c5c8                NetArpWaitTxPacket
+                0x00000000bf03c5cc                NetArpWaitPacketIP
+                0x00000000bf03c5d0                NetOurPingIP
+                0x00000000bf03c5d4                NetState
+                0x00000000bf03c5d8                BootFile
+                0x00000000bf03c658                timeDelta
+                0x00000000bf03c65c                NetPingEther
+                0x00000000bf03c664                NetIPID
+                0x00000000bf03c668                timeHandler
+                0x00000000bf03c66c                NetRxPkt
+                0x00000000bf03c670                NetArpWaitPacketBuf
+                0x00000000bf03cc90                timeStart
+                0x00000000bf03cc94                NetRxPktLen
+                0x00000000bf03cc98                NetBootFileXferSize
+                0x00000000bf03cc9c                PktBuf
+                0x00000000bf0432bc                NetArpWaitTimerStart
+ COMMON         0x00000000bf0432c0        0x8 net/libnet.a(bootp.o)
+                0x00000000bf0432c0                BootpTry
+                0x00000000bf0432c4                BootpID
+ COMMON         0x00000000bf0432c8        0x4 net/libnet.a(rarp.o)
+                0x00000000bf0432c8                RarpTry
+ COMMON         0x00000000bf0432cc        0xc net/libnet.a(nmrp.o)
+                0x00000000bf0432cc                NmrpFwOption
+                0x00000000bf0432d0                NmrpOuripaddr
+                0x00000000bf0432d4                NmrpOuripSubnetMask
+ COMMON         0x00000000bf0432d8       0x2c common/libcommon.a(cmd_load.o)
+                0x00000000bf0432d8                his_pad_char
+                0x00000000bf0432dc                os_data_init
+                0x00000000bf0432e0                send_ptr
+                0x00000000bf0432e4                os_data_char
+                0x00000000bf0432e8                his_eol
+                0x00000000bf0432e9                his_quote
+                0x00000000bf0432ec                send_parms
+                0x00000000bf043300                his_pad_count
+ COMMON         0x00000000bf043304       0x10 common/libcommon.a(cmd_mem.o)
+                0x00000000bf043304                dp_last_size
+                0x00000000bf043308                dp_last_addr
+                0x00000000bf04330c                mm_last_size
+                0x00000000bf043310                mm_last_addr
+ COMMON         0x00000000bf043314       0x18 common/libcommon.a(cmd_mii.o)
+                0x00000000bf043314                last_reg_hi
+                0x00000000bf043318                last_data
+                0x00000000bf04331c                last_addr_hi
+                0x00000000bf043320                last_reg_lo
+                0x00000000bf043324                last_op
+                0x00000000bf043328                last_addr_lo
+ COMMON         0x00000000bf04332c        0x8 common/libcommon.a(hush.o)
+                0x00000000bf04332c                nesting_level
+                0x00000000bf043330                last_return_code
+ COMMON         0x00000000bf043334      0x100 common/libcommon.a(main.o)
+                0x00000000bf043334                console_buffer
+ COMMON         0x00000000bf043434      0x50c board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(ar7100_flash.o)
+                0x00000000bf043434                flash_info
+ COMMON         0x00000000bf043940        0x4 lib_generic/libgeneric.a(string.o)
+                0x00000000bf043940                ___strtok
+ COMMON         0x00000000bf043944        0x8 cpu/mips/ar7100/libar7100.a(ag7100.o)
+                0x00000000bf043944                ag7100_macs
+ COMMON         0x00000000bf04394c        0x4 fs/squashfs/libsquashfs.a(squashfs.o)
+                0x00000000bf04394c                uncompr_size
+                0x00000000bf043950                uboot_end = .
+
+.rel.dyn
+Address of section .text set to 0xbf000000
+LOAD cpu/mips/start.o
+START GROUP
+LOAD lib_generic/libgeneric.a
+LOAD lib_generic/lzma/liblzma.a
+LOAD cpu/mips/libmips.a
+LOAD cpu/mips/ar7100/libar7100.a
+LOAD lib_mips/libmips.a
+LOAD fs/cramfs/libcramfs.a
+LOAD fs/fat/libfat.a
+LOAD fs/fdos/libfdos.a
+LOAD fs/jffs2/libjffs2.a
+LOAD fs/reiserfs/libreiserfs.a
+LOAD fs/ext2/libext2fs.a
+LOAD fs/yaffs2/libyaffs2.a
+LOAD fs/squashfs/libsquashfs.a
+LOAD disk/libdisk.a
+LOAD drivers/net/sk98lin/libsk98lin.a
+LOAD drivers/bios_emulator/libatibiosemu.a
+LOAD drivers/block/libblock.a
+LOAD drivers/dma/libdma.a
+LOAD drivers/hwmon/libhwmon.a
+LOAD drivers/i2c/libi2c.a
+LOAD drivers/input/libinput.a
+LOAD drivers/misc/libmisc.a
+LOAD drivers/mmc/libmmc.a
+LOAD drivers/mtd/libmtd.a
+LOAD drivers/mtd/nand/libnand.a
+LOAD drivers/mtd/nand_legacy/libnand_legacy.a
+LOAD drivers/mtd/onenand/libonenand.a
+LOAD drivers/mtd/spi/libspi_flash.a
+LOAD drivers/net/libnet.a
+LOAD drivers/net/phy/libphy.a
+LOAD drivers/pci/libpci.a
+LOAD drivers/pcmcia/libpcmcia.a
+LOAD drivers/spi/libspi.a
+LOAD drivers/rtc/librtc.a
+LOAD drivers/serial/libserial.a
+LOAD net/libnet.a
+LOAD drivers/usb/libusb.a
+LOAD drivers/video/libvideo.a
+LOAD common/libcommon.a
+LOAD libfdt/libfdt.a
+LOAD api/libapi.a
+LOAD post/libpost.a
+LOAD board/ar7100/hw29763654p16p128/libhw29763654p16p128.a
+END GROUP
+LOAD /home/vvgao/repo/staging_dir_mips-gcc-3.4.4-uclibc-0.9.28/bin/../lib/gcc/mips-linux-uclibc/3.4.4/libgcc.a
+OUTPUT(u-boot elf32-tradbigmips)
+
+.pdr            0x0000000000000000     0x4c00
+ .pdr           0x0000000000000000       0x20 cpu/mips/start.o
+ .pdr           0x0000000000000020       0xc0 cpu/mips/libmips.a(cache.o)
+ .pdr           0x00000000000000e0       0x80 cpu/mips/libmips.a(ath79_cache.o)
+ .pdr           0x0000000000000160      0x100 lib_mips/libmips.a(board.o)
+ .pdr           0x0000000000000260       0xe0 lib_mips/libmips.a(time.o)
+ .pdr           0x0000000000000340      0x3c0 drivers/pci/libpci.a(pci.o)
+ .pdr           0x0000000000000700      0x480 net/libnet.a(net.o)
+ .pdr           0x0000000000000b80       0xe0 net/libnet.a(tftp.o)
+ .pdr           0x0000000000000c60       0x80 net/libnet.a(bootp.o)
+ .pdr           0x0000000000000ce0       0x60 net/libnet.a(rarp.o)
+ .pdr           0x0000000000000d40      0x1c0 net/libnet.a(eth.o)
+ .pdr           0x0000000000000f00      0x140 net/libnet.a(nfs.o)
+ .pdr           0x0000000000001040      0x140 net/libnet.a(nmrp.o)
+ .pdr           0x0000000000001180       0x40 common/libcommon.a(cmd_autoscript.o)
+ .pdr           0x00000000000011c0       0x40 common/libcommon.a(cmd_bdinfo.o)
+ .pdr           0x0000000000001200       0x40 common/libcommon.a(cmd_boot.o)
+ .pdr           0x0000000000001240       0xc0 common/libcommon.a(cmd_bootm.o)
+ .pdr           0x0000000000001300       0x20 common/libcommon.a(cmd_console.o)
+ .pdr           0x0000000000001320       0xa0 common/libcommon.a(cmd_elf.o)
+ .pdr           0x00000000000013c0      0x100 common/libcommon.a(cmd_flash.o)
+ .pdr           0x00000000000014c0       0x80 common/libcommon.a(cmd_itest.o)
+ .pdr           0x0000000000001540       0xc0 common/libcommon.a(cmd_jffs2.o)
+ .pdr           0x0000000000001600      0x200 common/libcommon.a(cmd_load.o)
+ .pdr           0x0000000000001800      0x160 common/libcommon.a(cmd_mem.o)
+ .pdr           0x0000000000001960      0x320 common/libcommon.a(cmd_mii.o)
+ .pdr           0x0000000000001c80       0x20 common/libcommon.a(cmd_misc.o)
+ .pdr           0x0000000000001ca0       0xc0 common/libcommon.a(cmd_net.o)
+ .pdr           0x0000000000001d60      0x100 common/libcommon.a(cmd_nvedit.o)
+ .pdr           0x0000000000001e60       0xe0 common/libcommon.a(cmd_pci.o)
+ .pdr           0x0000000000001f40       0x40 common/libcommon.a(cmd_pll.o)
+ .pdr           0x0000000000001f80       0x20 common/libcommon.a(cmd_ximg.o)
+ .pdr           0x0000000000001fa0      0x100 common/libcommon.a(command.o)
+ .pdr           0x00000000000020a0      0x2c0 common/libcommon.a(console.o)
+ .pdr           0x0000000000002360       0xa0 common/libcommon.a(devices.o)
+ .pdr           0x0000000000002400      0x200 common/libcommon.a(dlmalloc.o)
+ .pdr           0x0000000000002600       0xc0 common/libcommon.a(env_common.o)
+ .pdr           0x00000000000026c0       0x80 common/libcommon.a(env_flash.o)
+ .pdr           0x0000000000002740       0x60 common/libcommon.a(exports.o)
+ .pdr           0x00000000000027a0       0x80 common/libcommon.a(flash.o)
+ .pdr           0x0000000000002820      0x3e0 common/libcommon.a(hush.o)
+ .pdr           0x0000000000002c00      0x300 common/libcommon.a(image.o)
+ .pdr           0x0000000000002f00      0x100 common/libcommon.a(main.o)
+ .pdr           0x0000000000003000      0x1a0 common/libcommon.a(miiphyutil.o)
+ .pdr           0x00000000000031a0       0x60 common/libcommon.a(s_record.o)
+ .pdr           0x0000000000003200      0x1e0 common/libcommon.a(xyzModem.o)
+ .pdr           0x00000000000033e0      0x1a0 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128.o)
+ .pdr           0x0000000000003580       0x40 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(memory.o)
+ .pdr           0x00000000000035c0       0xc0 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(ar7100_flash.o)
+ .pdr           0x0000000000003680      0x220 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(rtl8366s_phy.o)
+ .pdr           0x00000000000038a0      0x100 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128_pci.o)
+ .pdr           0x00000000000039a0       0x20 lib_generic/libgeneric.a(crc16.o)
+ .pdr           0x00000000000039c0       0x60 lib_generic/libgeneric.a(crc32.o)
+ .pdr           0x0000000000003a20       0x60 lib_generic/libgeneric.a(display_options.o)
+ .pdr           0x0000000000003a80       0x60 lib_generic/libgeneric.a(gunzip.o)
+ .pdr           0x0000000000003ae0      0x1c0 lib_generic/libgeneric.a(lmb.o)
+ .pdr           0x0000000000003ca0      0x300 lib_generic/libgeneric.a(string.o)
+ .pdr           0x0000000000003fa0       0xe0 lib_generic/libgeneric.a(vsprintf.o)
+ .pdr           0x0000000000004080      0x200 lib_generic/libgeneric.a(zlib.o)
+ .pdr           0x0000000000004280       0x20 lib_generic/lzma/liblzma.a(LzmaTools.o)
+ .pdr           0x00000000000042a0       0x40 lib_generic/lzma/liblzma.a(LzmaDecode.o)
+ .pdr           0x00000000000042e0       0x80 cpu/mips/libmips.a(cpu.o)
+ .pdr           0x0000000000004360       0x40 cpu/mips/libmips.a(interrupts.o)
+ .pdr           0x00000000000043a0       0xe0 cpu/mips/ar7100/libar7100.a(ar7100_serial.o)
+ .pdr           0x0000000000004480      0x180 cpu/mips/ar7100/libar7100.a(ag7100.o)
+ .pdr           0x0000000000004600       0xc0 cpu/mips/ar7100/libar7100.a(meminit.o)
+ .pdr           0x00000000000046c0       0x40 lib_mips/libmips.a(bootm.o)
+ .pdr           0x0000000000004700      0x180 fs/jffs2/libjffs2.a(jffs2_1pass.o)
+ .pdr           0x0000000000004880       0x20 fs/jffs2/libjffs2.a(compr_rtime.o)
+ .pdr           0x00000000000048a0       0x40 fs/jffs2/libjffs2.a(compr_rubin.o)
+ .pdr           0x00000000000048e0       0x20 fs/jffs2/libjffs2.a(compr_zlib.o)
+ .pdr           0x0000000000004900      0x100 fs/jffs2/libjffs2.a(mini_inflate.o)
+ .pdr           0x0000000000004a00      0x140 fs/squashfs/libsquashfs.a(squashfs.o)
+ .pdr           0x0000000000004b40       0x60 fs/squashfs/libsquashfs.a(uncompress.o)
+ .pdr           0x0000000000004ba0       0x60 drivers/rtc/librtc.a(date.o)
+
+.mdebug.abi32   0x0000000000000000        0x0
+
+.comment        0x0000000000000000      0x900
+ .comment       0x0000000000000000       0x20 lib_mips/libmips.a(board.o)
+ .comment       0x0000000000000020       0x20 lib_mips/libmips.a(time.o)
+ .comment       0x0000000000000040       0x20 drivers/pci/libpci.a(pci.o)
+ .comment       0x0000000000000060       0x20 net/libnet.a(net.o)
+ .comment       0x0000000000000080       0x20 net/libnet.a(tftp.o)
+ .comment       0x00000000000000a0       0x20 net/libnet.a(bootp.o)
+ .comment       0x00000000000000c0       0x20 net/libnet.a(rarp.o)
+ .comment       0x00000000000000e0       0x20 net/libnet.a(eth.o)
+ .comment       0x0000000000000100       0x20 net/libnet.a(nfs.o)
+ .comment       0x0000000000000120       0x20 net/libnet.a(nmrp.o)
+ .comment       0x0000000000000140       0x20 common/libcommon.a(cmd_autoscript.o)
+ .comment       0x0000000000000160       0x20 common/libcommon.a(cmd_bdinfo.o)
+ .comment       0x0000000000000180       0x20 common/libcommon.a(cmd_boot.o)
+ .comment       0x00000000000001a0       0x20 common/libcommon.a(cmd_bootm.o)
+ .comment       0x00000000000001c0       0x20 common/libcommon.a(cmd_console.o)
+ .comment       0x00000000000001e0       0x20 common/libcommon.a(cmd_elf.o)
+ .comment       0x0000000000000200       0x20 common/libcommon.a(cmd_flash.o)
+ .comment       0x0000000000000220       0x20 common/libcommon.a(cmd_itest.o)
+ .comment       0x0000000000000240       0x20 common/libcommon.a(cmd_jffs2.o)
+ .comment       0x0000000000000260       0x20 common/libcommon.a(cmd_load.o)
+ .comment       0x0000000000000280       0x20 common/libcommon.a(cmd_mem.o)
+ .comment       0x00000000000002a0       0x20 common/libcommon.a(cmd_mii.o)
+ .comment       0x00000000000002c0       0x20 common/libcommon.a(cmd_misc.o)
+ .comment       0x00000000000002e0       0x20 common/libcommon.a(cmd_net.o)
+ .comment       0x0000000000000300       0x20 common/libcommon.a(cmd_nvedit.o)
+ .comment       0x0000000000000320       0x20 common/libcommon.a(cmd_pci.o)
+ .comment       0x0000000000000340       0x20 common/libcommon.a(cmd_pll.o)
+ .comment       0x0000000000000360       0x20 common/libcommon.a(cmd_ximg.o)
+ .comment       0x0000000000000380       0x20 common/libcommon.a(command.o)
+ .comment       0x00000000000003a0       0x20 common/libcommon.a(console.o)
+ .comment       0x00000000000003c0       0x20 common/libcommon.a(devices.o)
+ .comment       0x00000000000003e0       0x20 common/libcommon.a(dlmalloc.o)
+ .comment       0x0000000000000400       0x20 common/libcommon.a(env_common.o)
+ .comment       0x0000000000000420       0x20 common/libcommon.a(env_flash.o)
+ .comment       0x0000000000000440       0x20 common/libcommon.a(exports.o)
+ .comment       0x0000000000000460       0x20 common/libcommon.a(flash.o)
+ .comment       0x0000000000000480       0x20 common/libcommon.a(hush.o)
+ .comment       0x00000000000004a0       0x20 common/libcommon.a(image.o)
+ .comment       0x00000000000004c0       0x20 common/libcommon.a(main.o)
+ .comment       0x00000000000004e0       0x20 common/libcommon.a(miiphyutil.o)
+ .comment       0x0000000000000500       0x20 common/libcommon.a(s_record.o)
+ .comment       0x0000000000000520       0x20 common/libcommon.a(xyzModem.o)
+ .comment       0x0000000000000540       0x20 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128.o)
+ .comment       0x0000000000000560       0x20 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(memory.o)
+ .comment       0x0000000000000580       0x20 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(ar7100_flash.o)
+ .comment       0x00000000000005a0       0x20 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(rtl8366s_phy.o)
+ .comment       0x00000000000005c0       0x20 board/ar7100/hw29763654p16p128/libhw29763654p16p128.a(hw29763654p16p128_pci.o)
+ .comment       0x00000000000005e0       0x20 lib_generic/libgeneric.a(crc16.o)
+ .comment       0x0000000000000600       0x20 lib_generic/libgeneric.a(crc32.o)
+ .comment       0x0000000000000620       0x20 lib_generic/libgeneric.a(ctype.o)
+ .comment       0x0000000000000640       0x20 lib_generic/libgeneric.a(display_options.o)
+ .comment       0x0000000000000660       0x20 lib_generic/libgeneric.a(gunzip.o)
+ .comment       0x0000000000000680       0x20 lib_generic/libgeneric.a(lmb.o)
+ .comment       0x00000000000006a0       0x20 lib_generic/libgeneric.a(string.o)
+ .comment       0x00000000000006c0       0x20 lib_generic/libgeneric.a(vsprintf.o)
+ .comment       0x00000000000006e0       0x20 lib_generic/libgeneric.a(zlib.o)
+ .comment       0x0000000000000700       0x20 lib_generic/lzma/liblzma.a(LzmaTools.o)
+ .comment       0x0000000000000720       0x20 lib_generic/lzma/liblzma.a(LzmaDecode.o)
+ .comment       0x0000000000000740       0x20 cpu/mips/libmips.a(cpu.o)
+ .comment       0x0000000000000760       0x20 cpu/mips/libmips.a(interrupts.o)
+ .comment       0x0000000000000780       0x20 cpu/mips/ar7100/libar7100.a(ar7100_serial.o)
+ .comment       0x00000000000007a0       0x20 cpu/mips/ar7100/libar7100.a(ag7100.o)
+ .comment       0x00000000000007c0       0x20 cpu/mips/ar7100/libar7100.a(meminit.o)
+ .comment       0x00000000000007e0       0x20 lib_mips/libmips.a(bootm.o)
+ .comment       0x0000000000000800       0x20 fs/jffs2/libjffs2.a(jffs2_1pass.o)
+ .comment       0x0000000000000820       0x20 fs/jffs2/libjffs2.a(compr_rtime.o)
+ .comment       0x0000000000000840       0x20 fs/jffs2/libjffs2.a(compr_rubin.o)
+ .comment       0x0000000000000860       0x20 fs/jffs2/libjffs2.a(compr_zlib.o)
+ .comment       0x0000000000000880       0x20 fs/jffs2/libjffs2.a(mini_inflate.o)
+ .comment       0x00000000000008a0       0x20 fs/squashfs/libsquashfs.a(squashfs.o)
+ .comment       0x00000000000008c0       0x20 fs/squashfs/libsquashfs.a(uncompress.o)
+ .comment       0x00000000000008e0       0x20 drivers/rtc/librtc.a(date.o)
