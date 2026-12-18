@@ -25,16 +25,13 @@ include $(TOPDIR)/config.mk
 
 LIB	= $(obj)libbootstrap.a
 
-#OBJS_PRINTF_ENABLED	= bootstrap_board.o time.o console.o LzmaWrapper.o LzmaDecode.o crc32.o ctype.o display_options.o string.o vsprintf.o lists.o devices.o
-#OBJS_PRINTF_DISBALED	= bootstrap_board.o LzmaDecode.o string.o crc32.o LzmaWrapper.o 
-
-COBJS	= bootstrap_board.o LzmaDecode.o string.o crc32.o LzmaWrapper.o time.o
+COBJS	= bootstrap_board.o LzmaDecode.o string.o crc32.o ctype.o LzmaWrapper.o time.o printf.o vsprintf.o
 
 #BOOTSTRAP_PRINTF_STATUS = BOOTSTRAP_PRINTF_ENABLED
 
 ifeq ($(BOOTSTRAP_PRINTF_STATUS), BOOTSTRAP_PRINTF_ENABLED)
 #overwrite objs
-COBJS	= console.o ctype.o display_options.o vsprintf.o lists.o devices.o
+COBJS  += console.o display_options.o devices.o
 CFLAGS += -DDEBUG_ENABLE_BOOTSTRAP_PRINTF
 endif
 

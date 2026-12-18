@@ -32,12 +32,14 @@ COBJS-y += bzlib_decompress.o
 COBJS-y += bzlib_randtable.o
 COBJS-y += bzlib_huffman.o
 endif
+COBJS-y += crc16.o
 COBJS-y += crc32.o
 COBJS-y += ctype.o
 COBJS-y += display_options.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += div64.o
 endif
+COBJS-y += gunzip.o
 COBJS-y += lmb.o
 COBJS-y += ldiv.o
 COBJS-$(CONFIG_MD5) += md5.o
@@ -46,15 +48,11 @@ COBJS-y += sha1.o
 endif
 COBJS-$(CONFIG_SHA256) += sha256.o
 COBJS-y += string.o
+COBJS-y	+= strmhz.o
 COBJS-y += vsprintf.o
 ifneq ($(COMPRESSED_UBOOT),1)
 COBJS-y += zlib.o
 endif
-COBJS-y += LzmaWrapper.o
-COBJS-y += LzmaDecode.o
-
-CFLAGS += -DCONFIG_LZMA=1
-
 COBJS	:= $(COBJS-y)
 SRCS	:= $(COBJS:.o=.c)
 OBJS	:= $(addprefix $(obj),$(COBJS))

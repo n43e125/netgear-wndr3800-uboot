@@ -330,21 +330,21 @@
 #define CFG_INIT_SP_OFFSET	0x1000
 
 #ifndef COMPRESSED_UBOOT
-#define	CFG_ENV_IS_IN_FLASH    1
+#define	CONFIG_ENV_IS_IN_FLASH    1
 #undef CFG_ENV_IS_NOWHERE
 #else
-#undef  CFG_ENV_IS_IN_FLASH
+#undef  CONFIG_ENV_IS_IN_FLASH
 #define CFG_ENV_IS_NOWHERE  1
 #endif
 
 /* Address and size of Primary Environment Sector	*/
-#define CFG_ENV_SIZE		CFG_FLASH_SECTOR_SIZE
+#define CONFIG_ENV_SIZE		CFG_FLASH_SECTOR_SIZE
 
 #ifdef CONFIG_ATH_NAND_FL
 #define CONFIG_BOOTCOMMAND "bootm 0x80000"
-#define CFG_ENV_ADDR		0x00040000
+#define CONFIG_ENV_ADDR		0x00040000
 #else  /* CONFIG_ATH_NAND_FL */
-#define CFG_ENV_ADDR		0x9f040000
+#define CONFIG_ENV_ADDR		0x9f040000
 #if (FLASH_SIZE == 16)
 #define CONFIG_BOOTCOMMAND "bootm 0x9f550000"
 #else  /* FLASH_SIZE == 16 */

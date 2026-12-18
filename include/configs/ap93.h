@@ -83,12 +83,12 @@
  */
 #define CFG_INIT_SP_OFFSET	0x1000
 
-#define	CFG_ENV_IS_IN_FLASH    1
+#define	CONFIG_ENV_IS_IN_FLASH    1
 #undef CFG_ENV_IS_NOWHERE  
 
 /* Address and size of Primary Environment Sector	*/
-#define CFG_ENV_ADDR		0x9f040000
-#define CFG_ENV_SIZE		0x10000
+#define CONFIG_ENV_ADDR		0x9f040000
+#define CONFIG_ENV_SIZE		0x10000
 
 #define CONFIG_BOOTCOMMAND "bootm 0x9f300000"
 //#define CONFIG_FLASH_16BIT

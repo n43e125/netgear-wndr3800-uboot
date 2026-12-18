@@ -43,7 +43,7 @@
 static const char *kCantReadMessage = "Can not read from source buffer";
 static const char *kCantAllocateMessage = "Not enough buffer for decompression";
 
-static size_t rpos=0, dpos=0;
+static size_t rpos=0;
 
 static int MyReadFileAndCheck(unsigned char *src, void *dest, size_t size)
 {
@@ -75,6 +75,12 @@ int lzma_inflate(unsigned char *source, int s_len, unsigned char *dest, int *d_l
   unsigned char properties[LZMA_PROPERTIES_SIZE];
 
   int res;
+
+  if (source == 0 || dest == 0 || d_len == 0 ||
+      s_len < LZMA_PROPERTIES_SIZE + 8 || *d_len < 0)
+    return LZMA_RESULT_DATA_ERROR;
+
+  rpos = 0;
 
   if (sizeof(UInt32) < 4)
   {
@@ -166,7 +172,7 @@ int lzma_inflate(unsigned char *source, int s_len, unsigned char *dest, int *d_l
     outStream = 0;
   else
   {
-    if (outSizeFull > d_len)
+    if (outSizeFull > (SizeT)*d_len)
       outStream = 0;
     else
       outStream = dest;

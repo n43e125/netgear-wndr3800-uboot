@@ -34,12 +34,12 @@
 #define CFG_FLASH_ERASE_TOUT	(2 * CFG_HZ) /* Timeout for Flash Erase */
 #define CFG_FLASH_WRITE_TOUT	(2 * CFG_HZ) /* Timeout for Flash Write */
 
-//#define	CFG_ENV_IS_IN_FLASH    1
+//#define	CONFIG_ENV_IS_IN_FLASH    1
 #define CFG_ENV_IS_NOWHERE  1
 
 /* Address and size of Primary Environment Sector	*/
-//#define CFG_ENV_ADDR		0xbfc30000
-#define CFG_ENV_SIZE		0x10000
+//#define CONFIG_ENV_ADDR		0xbfc30000
+#define CONFIG_ENV_SIZE		0x10000
 
 //#define CONFIG_FLASH_16BIT
 

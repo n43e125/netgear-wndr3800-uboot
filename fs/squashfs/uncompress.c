@@ -18,7 +18,7 @@
 #if defined(CONFIG_FS_SQUASHFS)
 
 #ifdef CONFIG_SQUASHFS_LZMA
-#include "LzmaDecode.h"
+#include <lzma/LzmaDecode.h>
 //#include "LzmaDecode.c"
 static CLzmaDecoderState state;
 #else

@@ -35,6 +35,13 @@
  * We boot from this flash
  */
 #define CFG_FLASH_BASE          0xbf000000
+
+#ifdef COMPRESSED_UBOOT
+#define BOOTSTRAP_TEXT_BASE         CFG_FLASH_BASE
+#define BOOTSTRAP_CFG_MONITOR_BASE  BOOTSTRAP_TEXT_BASE
+#define CONFIG_BOOTSTRAP_SKIP_PCI
+#endif
+
 #define FIRMWARE_INTEGRITY_CHECK 1
 #define FIRMWARE_RECOVER_FROM_TFTP_SERVER 1
 
@@ -117,12 +124,12 @@
  */
 #define CFG_INIT_SP_OFFSET  0x1000
 
-#define CFG_ENV_IS_IN_FLASH    1
+#define CONFIG_ENV_IS_IN_FLASH    1
 #undef CFG_ENV_IS_NOWHERE  
 
 /* Address and size of Primary Environment Sector   */
-#define CFG_ENV_ADDR        0xbf050000
-#define CFG_ENV_SIZE        0x10000
+#define CONFIG_ENV_ADDR        0xbf050000
+#define CONFIG_ENV_SIZE        0x10000
 
 #define CONFIG_BOOTCOMMAND "fsload 80800000 image/uImage;bootm 80800000"
 

@@ -360,7 +360,11 @@ ar7100_pci_write_config(struct pci_controller *hose, pci_dev_t dev, int offset, 
 **  \return N/A
 */
 
+#ifdef COMPRESSED_UBOOT
+int pci_init_board (void)
+#else
 void pci_init_board (void)
+#endif
 {
     uint32_t cmd;
 
@@ -428,6 +432,9 @@ void pci_init_board (void)
 		ar7100_pci_write_config);
 
     plat_dev_init();
+#ifdef COMPRESSED_UBOOT
+    return 0;
+#endif
 }
 
 
